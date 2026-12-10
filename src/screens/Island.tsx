@@ -13,9 +13,11 @@ import { emptyIsland } from '../logic/session';
 import { LoadError } from '../ui/LoadError';
 import { PieceIcon } from '../ui/PieceIcon';
 
-type Drag =
+/** One drag at a time, by the finger (pointer) that started it; other fingers are ignored. */
+type Drag = { pointerId: number } & (
   | { kind: 'move'; index: number; startX: number; startY: number; moved: boolean }
-  | { kind: 'new'; inventoryIndex: number; pieceId: string; clientX: number; clientY: number };
+  | { kind: 'new'; inventoryIndex: number; pieceId: string; clientX: number; clientY: number }
+);
 
 interface Loaded {
   island: IslandState;
@@ -102,7 +104,7 @@ export function Island({ profileId }: { profileId: string }) {
     const onMove = (e: PointerEvent) => {
       const d = dragRef.current;
       const current = dataRef.current;
-      if (!d || !current) return;
+      if (!d || !current || e.pointerId !== d.pointerId) return;
       if (d.kind === 'new') {
         setDrag({ ...d, clientX: e.clientX, clientY: e.clientY });
         return;
@@ -118,6 +120,7 @@ export function Island({ profileId }: { profileId: string }) {
     const onUp = (e: PointerEvent) => {
       const d = dragRef.current;
       const current = dataRef.current;
+      if (d && e.pointerId !== d.pointerId) return;
       setDrag(null);
       if (!d || !current) return;
       const island = current.island;
@@ -136,7 +139,8 @@ export function Island({ profileId }: { profileId: string }) {
       const inventory = island.inventory.filter((_, i) => i !== d.inventoryIndex);
       save({ ...island, inventory, placed: [...island.placed, { pieceId: d.pieceId, ...pos }] });
     };
-    const onCancel = () => {
+    const onCancel = (e: PointerEvent) => {
+      if (dragRef.current && e.pointerId !== dragRef.current.pointerId) return;
       if (dragRef.current?.kind === 'move' && dragRef.current.moved && dataRef.current) save(dataRef.current.island);
       setDrag(null);
     };
@@ -192,7 +196,8 @@ export function Island({ profileId }: { profileId: string }) {
             data-placed={p.pieceId}
             onPointerDown={(e) => {
               e.preventDefault();
-              setDrag({ kind: 'move', index: i, startX: e.clientX, startY: e.clientY, moved: false });
+              if (dragRef.current) return; // another finger is already dragging
+              setDrag({ pointerId: e.pointerId, kind: 'move', index: i, startX: e.clientX, startY: e.clientY, moved: false });
             }}
             style={{
               position: 'absolute', left: `${p.x}%`, top: `${p.y}%`, transform: 'translate(-50%, -50%)',
@@ -254,7 +259,8 @@ export function Island({ profileId }: { profileId: string }) {
             data-inventory={id}
             onPointerDown={(e) => {
               e.preventDefault();
-              setDrag({ kind: 'new', inventoryIndex: i, pieceId: id, clientX: e.clientX, clientY: e.clientY });
+              if (dragRef.current) return; // another finger is already dragging
+              setDrag({ pointerId: e.pointerId, kind: 'new', inventoryIndex: i, pieceId: id, clientX: e.clientX, clientY: e.clientY });
             }}
             style={{
               flex: '0 0 auto', width: '96px', height: '96px', display: 'flex', alignItems: 'center', justifyContent: 'center',

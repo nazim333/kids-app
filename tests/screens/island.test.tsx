@@ -78,6 +78,24 @@ describe('island', () => {
     expect(container.querySelector('[data-placed="cat"]')).not.toBeNull();
   });
 
+  it('a second finger neither moves nor drops the piece being dragged, nor starts its own drag', async () => {
+    await seed({ placed: [{ pieceId: 'palm', x: 20, y: 30 }, { pieceId: 'cat', x: 80, y: 80 }] });
+    const { container } = await renderIsland();
+    const palm = container.querySelector('[data-placed="palm"]') as HTMLElement;
+    fireEvent.pointerDown(palm, { clientX: 200, clientY: 150, pointerId: 1 });
+    fireEvent.pointerMove(window, { clientX: 400, clientY: 200, pointerId: 1 });
+    // Another finger lands on the cat, moves, and lifts while the palm is still held.
+    fireEvent.pointerDown(container.querySelector('[data-placed="cat"]')!, { clientX: 800, clientY: 400, pointerId: 2 });
+    fireEvent.pointerMove(window, { clientX: 100, clientY: 450, pointerId: 2 });
+    fireEvent.pointerUp(window, { clientX: 100, clientY: 450, pointerId: 2 });
+    fireEvent.pointerCancel(window, { pointerId: 2 });
+    fireEvent.pointerMove(window, { clientX: 500, clientY: 250, pointerId: 1 });
+    fireEvent.pointerUp(window, { clientX: 500, clientY: 250, pointerId: 1 });
+    await waitFor(async () => expect((await get('island', 'p'))?.placed).toEqual([
+      { pieceId: 'palm', x: 50, y: 50 }, { pieceId: 'cat', x: 80, y: 80 },
+    ]));
+  });
+
   it('shows a sign only for enabled areas, and a sign opens that area', async () => {
     await seed({}, ['quran', 'stories']);
     const { container } = await renderIsland();
