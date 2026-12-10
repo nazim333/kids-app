@@ -1,4 +1,6 @@
 import { signal } from '@preact/signals';
+import { ProfileEdit } from './screens/ProfileEdit';
+import { WhoIsPlaying } from './screens/WhoIsPlaying';
 
 export type Screen =
   | { name: 'who' }
@@ -18,5 +20,7 @@ export function go(s: Screen): void {
 
 export function App() {
   const s = screen.value;
+  if (s.name === 'who') return <WhoIsPlaying />;
+  if (s.name === 'profileEdit') return <ProfileEdit />;
   return <div data-screen={s.name}>{s.name}</div>;
 }

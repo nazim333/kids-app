@@ -26,3 +26,9 @@ button {
   min-width: 60px;
   min-height: 60px;
 }
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
