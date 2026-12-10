@@ -16,7 +16,7 @@ vi.mock('../../src/audio/speech', () => ({
 import '../../src/activities';
 import { registry, type ActivityResult } from '../../src/activities/types';
 import { LISTEN_ROUNDS, ListenDo, makeRounds, type ListenRound } from '../../src/activities/ListenDo';
-import { describeSteps, type Step } from '../../src/content/listenDo';
+import { describeSteps, isMovable, objectById, type Step } from '../../src/content/listenDo';
 
 const nodeImmediate = (globalThis as unknown as { setImmediate?: (f: () => void) => void }).setImmediate;
 const realTimeout = globalThis.setTimeout;
@@ -179,13 +179,75 @@ describe('listen and do', { timeout: 60_000 }, () => {
     expect(q(container, '[data-listendo]')!.dataset.lang).toBe('ar');
     const ar = describeSteps(rounds[0].steps, rounds[0].scene, 'ar', 'girl').spoken;
     expect(ar).toMatch(/^أَوَّلًا، /);
-    expect(ar).toMatch(/اِلْمِسِي|لَوِّنِي|ضَعِي/);
+    expect(ar).toMatch(/اِلْمِسِي|الْمِسِي|لَوِّنِي|ضَعِي/);
+    // The language name is said as العَرَبِيَّة.
+    expect(said.some((s) => s.text === 'العَرَبِيَّة' && s.lang === 'ar')).toBe(true);
     expect(said.some((s) => s.text === ar && s.lang === 'ar')).toBe(true);
     // And back to English for the next instruction.
     for (const s of rounds[0].steps) perform(container, s);
     fireEvent.click(q(container, '[data-lang-toggle]')!);
     await waitToDo(container, 1);
     expect(said.some((s) => s.text === describeSteps(rounds[1].steps, rounds[1].scene, 'en').spoken)).toBe(true);
+  });
+
+  it('a wrong tap on a movable thing is judged: it gives the hint (no sweeping through things unjudged)', async () => {
+    for (const level of [1, 3]) {
+      said.length = 0;
+      const rounds = makeRounds(level, seeded(level * 7));
+      const want = rounds[0].steps[0];
+      const other = rounds[0].scene.objects.find((o) => isMovable(o) && o.id !== want.target)!;
+      const v = render(<ListenDo profileId="p" level={level} lang="en" onDone={onDoneSpy()} rand={seeded(level * 7)} />);
+      await waitToDo(v.container, 0);
+      fireEvent.click(q(v.container, `[data-obj="${other.id}"]`)!);
+      await tick();
+      expect(phase(v.container), `level ${level}`).toBe('hint');
+      expect(q(v.container, '[data-held]')).toBeNull();
+      v.unmount();
+    }
+  });
+
+  it('after a move, the asked tap on a place still counts (nothing stays lifted by accident)', async () => {
+    const fits = (r: ListenRound) => r.steps.some((s, i) => i > 0 && s.verb === 'tap' && objectById(s.target).kind === 'place'
+      && r.steps.slice(0, i).some((p) => p.verb === 'move'));
+    let seed = 1;
+    for (; seed < 3000; seed++) if (fits(makeRounds(7, seeded(seed))[0])) break;
+    const rounds = makeRounds(7, seeded(seed));
+    expect(fits(rounds[0])).toBe(true);
+    const onDone = onDoneSpy();
+    const { container } = render(<ListenDo profileId="p" level={7} lang="en" onDone={onDone} rand={seeded(seed)} />);
+    await waitToDo(container, 0);
+    for (const s of rounds[0].steps) {
+      perform(container, s);
+      expect(phase(container)).not.toBe('hint');
+    }
+    expect(phase(container)).toBe('feedback');
+    for (let r = 1; r < LISTEN_ROUNDS; r++) {
+      await waitToDo(container, r);
+      for (const s of rounds[r].steps) perform(container, s);
+    }
+    await until(() => onDone.mock.calls.length > 0, 'done');
+    expect(onDone.mock.calls[0][0].correct).toBe(LISTEN_ROUNDS);
+  });
+
+  it('tapping the armed colour again puts the brush down, so a later asked tap still counts', async () => {
+    let seed = 1;
+    for (; seed < 3000; seed++) {
+      const s = makeRounds(1, seeded(seed))[0].steps[0];
+      if (s.verb === 'tap' && objectById(s.target).kind === 'colorable') break;
+    }
+    const step = makeRounds(1, seeded(seed))[0].steps[0];
+    expect(step.verb === 'tap' && objectById(step.target).kind === 'colorable').toBe(true);
+    const { container } = render(<ListenDo profileId="p" level={1} lang="en" onDone={onDoneSpy()} rand={seeded(seed)} />);
+    await waitToDo(container, 0);
+    const red = q(container, '[data-color="red"]')!;
+    fireEvent.click(red);
+    expect(red.hasAttribute('data-armed')).toBe(true);
+    fireEvent.click(red);
+    expect(red.hasAttribute('data-armed')).toBe(false);
+    fireEvent.click(q(container, `[data-obj="${step.target}"]`)!);
+    await tick();
+    expect(phase(container)).toBe('feedback');
+    expect(q(container, `[data-obj="${step.target}"]`)!.dataset.fill).toBeUndefined();
   });
 
   it('closing the game mid-instruction stops its timers (no report later)', async () => {

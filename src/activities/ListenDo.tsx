@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
-  COLORS, type ColorId, colorById, describeSteps, isMovable, makeScene, makeSteps, objectById, sameStep,
+  COLORS, type ColorId, colorById, describeSteps, makeScene, makeSteps, objectById, sameStep,
   type Scene, type SceneObject, type SceneObjectId, type Step,
 } from '../content/listenDo';
 import type { Lang } from '../data/types';
@@ -35,7 +35,7 @@ const INTRO = {
   girl: 'اِسْمَعِي جَيِّدًا، ثُمَّ افْعَلِي مَا أَقُولُ.',
 };
 const NICE_TRY = { en: 'Nice try! Here is what I asked.', ar: 'مُحَاوَلَةٌ جَمِيلَةٌ! هَذَا مَا طَلَبْتُ.' };
-const LANG_NAME = { en: 'English', ar: 'عَرَبِي' };
+const LANG_NAME = { en: 'English', ar: 'العَرَبِيَّة' };
 
 /** Simple original drawings of the things that can be coloured (white until coloured). */
 function ObjectArt({ id, fill }: { id: SceneObjectId; fill: string }) {
@@ -221,13 +221,10 @@ export function ListenDo({ profileId, level, onDone, rand = Math.random }: GameP
         return;
       }
     }
+    // The asked step decides: only the thing to be moved lifts up (the next tap on a place puts it
+    // there); every other tap is a judged tap, so wrong taps can't be swept through unjudged.
     const want = rd.steps[s.pos];
-    if (want.verb === 'tap' && want.target === o.id) {
-      act({ verb: 'tap', target: o.id });
-      return;
-    }
-    if (isMovable(o)) {
-      // Picked up: the next tap on a place puts it there.
+    if (want.verb === 'move' && want.target === o.id) {
       s.held = o.id;
       redraw();
       return;
@@ -238,6 +235,12 @@ export function ListenDo({ profileId, level, onDone, rand = Math.random }: GameP
   const tapColor = (c: ColorId) => {
     if (finished.current || s.phase !== 'do') return;
     s.held = null;
+    if (s.brush === c) {
+      // Tapping the armed colour again puts the brush down.
+      s.brush = null;
+      redraw();
+      return;
+    }
     s.brush = c;
     redraw();
     const def = colorById(c);

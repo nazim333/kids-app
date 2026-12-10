@@ -132,19 +132,20 @@ export function makeSteps(level: number, scene: Scene, rand: () => number = Math
 }
 
 /** Imperatives addressed to the child, as said before "ال" (the sukun becomes a kasra to join the words). */
+/** `tapJoined`: after ثُمَّ the hamzat al-wasl of اِلْمِسْ is silent and written bare (ثُمَّ الْمِسِ). */
 const VERBS = {
-  boy: { tap: 'اِلْمِسِ', color: 'لَوِّنِ', move: 'ضَعِ' },
-  girl: { tap: 'اِلْمِسِي', color: 'لَوِّنِي', move: 'ضَعِي' },
+  boy: { tap: 'اِلْمِسِ', tapJoined: 'الْمِسِ', color: 'لَوِّنِ', move: 'ضَعِ' },
+  girl: { tap: 'اِلْمِسِي', tapJoined: 'الْمِسِي', color: 'لَوِّنِي', move: 'ضَعِي' },
 };
 
-function phrase(s: Step, lang: Lang, gender?: Gender): string {
+function phrase(s: Step, lang: Lang, gender?: Gender, joined = false): string {
   const o = objectById(s.target);
   const to = s.to ? objectById(s.to) : undefined;
   if (s.verb === 'move' && !to?.place) throw new Error(`"${s.to}" is not a place`);
   if (s.verb === 'color' && !s.color) throw new Error('A colouring step needs a colour');
   if (lang === 'ar') {
     const v = VERBS[gender === 'girl' ? 'girl' : 'boy'];
-    if (s.verb === 'tap') return `${v.tap} ${o.ar}`;
+    if (s.verb === 'tap') return `${joined ? v.tapJoined : v.tap} ${o.ar}`;
     if (s.verb === 'color') return `${v.color} ${o.ar} بِاللَّوْنِ ${colorById(s.color!).arGen}`;
     return `${v.move} ${o.ar} ${to!.place!.ar} ${to!.place!.arGen}`;
   }
@@ -158,11 +159,13 @@ function phrase(s: Step, lang: Lang, gender?: Gender): string {
  * "أَوَّلًا، …", "ثُمَّ …") and `spoken`, the whole sentence. One step is said on its own ("Tap the door.").
  */
 export function describeSteps(steps: Step[], _scene: Scene, lang: Lang, gender?: Gender): { parts: string[]; spoken: string } {
-  const raw = steps.map((s) => phrase(s, lang, gender));
   if (lang === 'ar') {
-    const parts = raw.length === 1 ? raw : raw.map((p, i) => (i === 0 ? `أَوَّلًا، ${p}` : `ثُمَّ ${p}`));
+    const parts = steps.length === 1
+      ? [phrase(steps[0], lang, gender)]
+      : steps.map((s, i) => (i === 0 ? `أَوَّلًا، ${phrase(s, lang, gender)}` : `ثُمَّ ${phrase(s, lang, gender, true)}`));
     return { parts, spoken: `${parts.join('، ')}.` };
   }
+  const raw = steps.map((s) => phrase(s, lang, gender));
   const parts = raw.length === 1
     ? [raw[0][0].toUpperCase() + raw[0].slice(1)]
     : raw.map((p, i) => (i === 0 ? `First, ${p}` : `then ${p}`));

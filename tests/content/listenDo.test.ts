@@ -116,13 +116,23 @@ describe('listen and do: instructions', () => {
   });
 
   it('Arabic imperatives are masculine for a boy (or unknown) and feminine for a girl', () => {
-    const boy = 'أَوَّلًا، لَوِّنِ القُبَّعَةَ بِاللَّوْنِ الأَزْرَقِ، ثُمَّ ضَعِ القِطَّةَ عَلَى الكُرْسِيِّ، ثُمَّ اِلْمِسِ البَابَ.';
-    const girl = 'أَوَّلًا، لَوِّنِي القُبَّعَةَ بِاللَّوْنِ الأَزْرَقِ، ثُمَّ ضَعِي القِطَّةَ عَلَى الكُرْسِيِّ، ثُمَّ اِلْمِسِي البَابَ.';
+    const boy = 'أَوَّلًا، لَوِّنِ القُبَّعَةَ بِاللَّوْنِ الأَزْرَقِ، ثُمَّ ضَعِ القِطَّةَ عَلَى الكُرْسِيِّ، ثُمَّ الْمِسِ البَابَ.';
+    const girl = 'أَوَّلًا، لَوِّنِي القُبَّعَةَ بِاللَّوْنِ الأَزْرَقِ، ثُمَّ ضَعِي القِطَّةَ عَلَى الكُرْسِيِّ، ثُمَّ الْمِسِي البَابَ.';
     expect(describeSteps(THREE, ROOM, 'ar', 'boy').spoken).toBe(boy);
     expect(describeSteps(THREE, ROOM, 'ar').spoken).toBe(boy);
     expect(describeSteps(THREE, ROOM, 'ar', 'girl').spoken).toBe(girl);
     expect(describeSteps([{ verb: 'move', target: 'fish', to: 'box' }], ROOM, 'ar', 'girl').spoken).toBe('ضَعِي السَّمَكَةَ فِي الصُّنْدُوقِ.');
     expect(describeSteps([{ verb: 'color', target: 'ball', color: 'red' }], ROOM, 'ar', 'girl').spoken).toBe('لَوِّنِي الكُرَةَ بِاللَّوْنِ الأَحْمَرِ.');
+    // "Touch" opening the sentence (or after أَوَّلًا،) keeps the kasra on its hamzat al-wasl;
+    // after ثُمَّ the hamzat al-wasl is silent and written bare.
+    const taps = describeSteps([{ verb: 'tap', target: 'door' }, { verb: 'tap', target: 'star' }], ROOM, 'ar', 'girl').spoken;
+    expect(taps).toBe('أَوَّلًا، اِلْمِسِي البَابَ، ثُمَّ الْمِسِي النَّجْمَةَ.');
+    for (const g of ['boy', 'girl'] as const) {
+      for (let seed = 1; seed <= 20; seed++) {
+        const r = seeded(seed);
+        expect(makeInstruction(9, makeScene(9, r), 'ar', r, g).spoken).not.toContain('ثُمَّ اِلْمِسِ');
+      }
+    }
     // Same steps, either language: the language only changes the words.
     const r1 = seeded(4);
     const r2 = seeded(4);
