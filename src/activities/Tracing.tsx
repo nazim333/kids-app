@@ -178,6 +178,11 @@ function TraceBox({ script, item, phase, demo, accepted, fading, fadeKey, freeIn
     pts.current.push(p);
     drawLive();
   };
+  /**
+   * The finger's stroke ends on pointerup, and also when the box loses it: pointercancel (thrown away),
+   * lost capture or leaving the box (kept), so a missed pointerup can never leave the box stuck on a
+   * finger that is gone.
+   */
   const end = (e: PointerEvent, keep: boolean) => {
     if (e.pointerId !== active.current) return;
     active.current = null;
@@ -193,6 +198,7 @@ function TraceBox({ script, item, phase, demo, accepted, fading, fadeKey, freeIn
   return (
     <svg ref={svg} data-trace-box viewBox="0 0 100 100"
       onPointerDown={down} onPointerMove={move} onPointerUp={(e) => end(e, true)} onPointerCancel={(e) => end(e, false)}
+      onLostPointerCapture={(e) => end(e, true)} onPointerLeave={(e) => end(e, true)}
       style={{ width: BOX_SIZE, height: BOX_SIZE, minWidth: '280px', minHeight: '280px', touchAction: 'none', display: 'block', background: '#fff', borderRadius: '24px', border: '5px solid #ffb703' }}>
       <defs>
         <marker id="trace-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto">
@@ -324,7 +330,10 @@ export function Tracing({ script, profileId, level, reviewItemIds, onDone }: Act
     } else {
       finished.current = true;
       setPhase({ k: 'end' });
-      void atMost(play(before), 3000).then(() => report(items));
+      // Report in every case, even if the voice fails.
+      void atMost(play(before), 3000)
+        .catch((err) => console.error('The last words of the tracing game failed', err))
+        .finally(() => report(items));
     }
   };
 

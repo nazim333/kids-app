@@ -5,8 +5,13 @@ import { defaultSettings, put } from '../../src/data/db';
 import { mkProfile, wipe } from '../data/helpers';
 
 const said = vi.hoisted(() => [] as { clipId?: string; text?: string; lang: string }[]);
+/** A clip id whose `say` rejects (to test a voice that fails), or null. */
+const voice = vi.hoisted(() => ({ failClip: null as string | null }));
 vi.mock('../../src/audio/clips', () => ({
-  say: vi.fn(async (x: { clipId?: string; text?: string; lang: string }) => { said.push(x); }),
+  say: vi.fn(async (x: { clipId?: string; text?: string; lang: string }) => {
+    said.push(x);
+    if (x.clipId && x.clipId === voice.failClip) throw new Error('no voice');
+  }),
   unlockAudio: vi.fn(async () => true),
 }));
 vi.mock('../../src/audio/speech', () => ({
@@ -31,6 +36,7 @@ const glyph = (list: StrokeGlyph[], id: string) => list.find((g) => g.id === id)
 beforeEach(async () => {
   await wipe();
   said.length = 0;
+  voice.failClip = null;
   await put('settings', defaultSettings('p'));
   // The box is 100 px square at the page origin, so client pixels are box units.
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
@@ -169,6 +175,49 @@ describe('tracing activities', () => {
     fireEvent.pointerUp(el, { pointerId: 2, clientX: 5, clientY: 95 });
     fireEvent.pointerUp(el, { pointerId: 1, clientX: pts[pts.length - 1][0], clientY: pts[pts.length - 1][1] });
     await waitFor(() => expect(container.querySelector('[data-guide="1"]')).not.toBeNull());
+  });
+
+  it('a finger that leaves the box or loses capture ends its stroke, so the next finger is followed', async () => {
+    const { container } = run(TraceDigits, 1, { reviewItemIds: ['trace-d:4'] });
+    await waitItem(container, 'trace-d:4');
+    const el = box(container);
+    const [s1, s2] = glyph(DIGIT_STROKES, '4').strokes.map((s) => s.points);
+    // Finger 1 traces stroke 1 and slides off the box: no pointerup ever arrives.
+    fireEvent.pointerDown(el, { pointerId: 1, clientX: s1[0][0], clientY: s1[0][1] });
+    for (let i = 1; i < s1.length; i++) {
+      for (let t = 0.25; t <= 1.0001; t += 0.25) {
+        fireEvent.pointerMove(el, { pointerId: 1, clientX: s1[i - 1][0] + (s1[i][0] - s1[i - 1][0]) * t, clientY: s1[i - 1][1] + (s1[i][1] - s1[i - 1][1]) * t });
+      }
+    }
+    fireEvent.pointerLeave(el, { pointerId: 1, clientX: s1[s1.length - 1][0], clientY: s1[s1.length - 1][1] });
+    await waitFor(() => expect(container.querySelector('[data-guide="1"]')).not.toBeNull()); // stroke 1 was scored
+    // Finger 2 draws stroke 2 and the capture is lost before any pointerup: the stroke still ends.
+    fireEvent.pointerDown(el, { pointerId: 2, clientX: s2[0][0], clientY: s2[0][1] });
+    for (let y = s2[0][1]; y <= s2[1][1]; y += 4) fireEvent.pointerMove(el, { pointerId: 2, clientX: s2[0][0], clientY: y });
+    fireEvent.pointerMove(el, { pointerId: 2, clientX: s2[1][0], clientY: s2[1][1] });
+    fireEvent.lostPointerCapture(el, { pointerId: 2 });
+    await waitFor(() => expect(container.querySelector('[data-tracing]')?.getAttribute('data-phase')).toBe('end'));
+  });
+
+  it('a new finger is followed after a cancelled touch', async () => {
+    const { container } = run(TraceDigits, 1, { reviewItemIds: ['trace-d:7'] });
+    await waitItem(container, 'trace-d:7');
+    const el = box(container);
+    fireEvent.pointerDown(el, { pointerId: 5, clientX: 31, clientY: 13 });
+    fireEvent.pointerCancel(el, { pointerId: 5 });
+    trace(container, glyph(DIGIT_STROKES, '7').strokes[0].points, 6);
+    await waitFor(() => expect(container.querySelector('[data-tracing]')?.getAttribute('data-phase')).toBe('end'));
+  });
+
+  it('reports the run even when the last words cannot be said', async () => {
+    voice.failClip = 'ui-well-done';
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { container, onDone } = run(TraceDigits, 1, { reviewItemIds: ['trace-d:7'] });
+    await waitItem(container, 'trace-d:7');
+    trace(container, glyph(DIGIT_STROKES, '7').strokes[0].points);
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect(onDone.mock.calls[0][0].itemResults).toEqual([{ itemId: 'trace-d:7', correct: true }]);
+    expect(err).toHaveBeenCalledWith('The last words of the tracing game failed', expect.any(Error));
   });
 
   it('after three misses the stroke is done for the child and the glyph counts as missed', async () => {
