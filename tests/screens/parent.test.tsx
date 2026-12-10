@@ -457,8 +457,13 @@ describe('backup and credits', () => {
     expect(importAll).toHaveBeenCalledWith(file);
   });
 
-  it('credits shows a friendly note when empty', async () => {
+  it('credits list the bundled fonts and their licence', async () => {
     const { container } = await openParent('credits');
-    await waitFor(() => expect(container.querySelector('[data-credits-empty]')).not.toBeNull());
+    await waitFor(() => expect(container.querySelector('[data-credits]')).not.toBeNull());
+    const text = container.querySelector('[data-credits]')!.textContent ?? '';
+    expect(text).toContain('Noto Naskh Arabic');
+    expect(text).toContain('Andika');
+    expect(text).toContain('SIL Open Font License 1.1');
+    expect(container.querySelector('[data-credits-empty]')).toBeNull();
   });
 });

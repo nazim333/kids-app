@@ -13,6 +13,7 @@ export const ARABIC_PHRASES_FROM = 3;
 const PHRASES = {
   listen: { boy: 'اِسْمَعْ', girl: 'اِسْمَعِي', en: 'Listen!' },
   touch: { boy: 'اِلْمِسْ', girl: 'اِلْمِسِي', en: 'Touch!' },
+  write: { boy: 'اُكْتُبْ', girl: 'اُكْتُبِي', en: 'Write!' },
 };
 const AHSANT = {
   boy: { clipId: 'ui-ahsanta', text: 'أَحْسَنْتَ' },
@@ -20,8 +21,8 @@ const AHSANT = {
 };
 
 /**
- * An English instruction; from level 3 it starts with اِسْمَعْ / اِلْمِسْ (اِسْمَعِي / اِلْمِسِي for a girl)
- * and its English ("Listen! …").
+ * An English instruction; from level 3 it starts with اِسْمَعْ / اِلْمِسْ / اُكْتُبْ (اِسْمَعِي / اِلْمِسِي / اُكْتُبِي
+ * for a girl) and its English ("Listen! …").
  */
 export function instruction(level: number, kind: keyof typeof PHRASES, en: string, gender?: Gender): Utt[] {
   if (level < ARABIC_PHRASES_FROM) return [{ text: en, lang: 'en' }];

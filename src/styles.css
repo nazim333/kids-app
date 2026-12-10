@@ -32,3 +32,63 @@ textarea {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* Finger tracing: no scrolling or zooming from the drawing box. */
+[data-trace-box],
+[data-trace-box] * {
+  touch-action: none;
+}
+
+@keyframes trace-demo {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trace-demo {
+  stroke-dasharray: 100;
+  animation: trace-demo 1.6s ease-in-out 2 both;
+}
+
+@keyframes trace-fade {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.trace-fade {
+  animation: trace-fade 0.9s ease-out forwards;
+}
+
+@keyframes trace-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.trace-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trace-pulse 1.2s ease-in-out infinite;
+}
+
+/* Tracing controls sit above the box in portrait and beside it in landscape. */
+[data-trace-controls] {
+  flex-direction: row;
+}
+
+@media (orientation: landscape) {
+  [data-trace-controls] {
+    flex-direction: column;
+  }
+}
