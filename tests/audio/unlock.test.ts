@@ -31,3 +31,25 @@ describe('unlockAudio retry', () => {
     expect(await unlockAudio()).toBe(true); // no further play() needed
   });
 });
+
+describe('unlockAudio speech priming', () => {
+  it('speaks the silent utterance synchronously inside the tap, before awaiting the audio', async () => {
+    vi.resetModules();
+    const fresh = await import('../../src/audio/clips');
+    const calls: string[] = [];
+    let finishPlay!: () => void;
+    plays.push(() => {
+      calls.push('audio.play');
+      return new Promise<void>((r) => { finishPlay = r; });
+    });
+    vi.stubGlobal('SpeechSynthesisUtterance', class { volume = 1; constructor(public text: string) {} });
+    vi.stubGlobal('speechSynthesis', { speak: vi.fn(() => calls.push('speech.speak')) });
+    const p = fresh.unlockAudio();
+    // Still inside the same synchronous tap handler: the speech must already be issued.
+    expect(calls).toContain('speech.speak');
+    expect(calls[0]).toBe('speech.speak');
+    finishPlay();
+    expect(await p).toBe(true);
+    expect(calls).toEqual(['speech.speak', 'audio.play']);
+  });
+});

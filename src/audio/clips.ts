@@ -93,16 +93,22 @@ let unlocking: Promise<boolean> | null = null;
 export function unlockAudio(): Promise<boolean> {
   if (unlocked) return Promise.resolve(true);
   if (unlocking) return unlocking;
+  // iOS only lets speech start from a speak() made inside the tap itself, so this silent one is
+  // issued synchronously, before anything is awaited.
+  try {
+    if (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
+      const u = new SpeechSynthesisUtterance('');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    }
+  } catch (e) {
+    console.warn('Could not prime speech; it may stay silent until the next tap', e);
+  }
   unlocking = (async () => {
     try {
       const a = new Audio();
       a.src = SILENT_WAV;
       await a.play();
-      if (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
-        const u = new SpeechSynthesisUtterance('');
-        u.volume = 0;
-        speechSynthesis.speak(u);
-      }
       unlocked = true;
     } catch (e) {
       console.warn('Audio unlock was blocked; will retry on the next tap', e);
