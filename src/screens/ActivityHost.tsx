@@ -1,0 +1,160 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { go } from '../app';
+import { registry, type ActivityDef, type ActivityResult } from '../activities/types';
+import { MoveBreak } from '../activities/MoveBreak';
+import { speak } from '../audio/speech';
+import { get } from '../data/db';
+import { today } from '../logic/dates';
+import {
+  choosePiece, completeActivity, currentLevel, needsMoveBreak, noteActivityDone, warmUpGroups, warmUpItems,
+} from '../logic/session';
+import { Celebrate } from '../ui/Celebrate';
+import { LoadError } from '../ui/LoadError';
+
+interface WarmUp { def: ActivityDef; level: number; itemIds: string[] }
+
+type Phase =
+  | { k: 'loading' }
+  | { k: 'error' }
+  | { k: 'warmup'; index: number }
+  | { k: 'play' }
+  | { k: 'saving' }
+  | { k: 'celebrate'; choices: string[]; stickers: string[]; bonus: boolean; busy: boolean }
+  | { k: 'move' };
+
+/**
+ * Runs one activity: a short warm-up review of due items first (if any), then the chosen
+ * activity, then the celebration where the child picks a piece, and every 4th time a move break.
+ */
+export function ActivityHost({ profileId, activityId }: { profileId: string; activityId: string }) {
+  const def = registry[activityId] as ActivityDef | undefined;
+  const [phase, setPhase] = useState<Phase>({ k: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  const setup = useRef<{ rate: number; level: number; warmUps: WarmUp[] }>({ rate: 0.9, level: 1, warmUps: [] });
+  const warmResults = useRef<ActivityResult['itemResults']>([]);
+  const startedAt = useRef(0);
+  /** This app session's activity count for the child, noted when the activity was saved. */
+  const sessionCount = useRef(0);
+
+  const startPlay = () => {
+    startedAt.current = Date.now();
+    setPhase({ k: 'play' });
+  };
+
+  useEffect(() => {
+    let alive = true;
+    if (!def) {
+      console.error(`Unknown activity "${activityId}"`);
+      setPhase({ k: 'error' });
+      return;
+    }
+    setPhase({ k: 'loading' });
+    warmResults.current = [];
+    (async () => {
+      const [settings, level, due] = await Promise.all([
+        get('settings', profileId), currentLevel(profileId, def), warmUpItems(profileId, today()),
+      ]);
+      const warmUps = await Promise.all(
+        warmUpGroups(due).map(async (g) => {
+          const d = registry[g.activityId];
+          return { def: d, level: await currentLevel(profileId, d), itemIds: g.itemIds };
+        }),
+      );
+      return { rate: settings?.voiceRate ?? 0.9, level, warmUps };
+    })()
+      .then((s) => {
+        if (!alive) return;
+        setup.current = s;
+        if (s.warmUps.length > 0) {
+          void speak("Let's warm up!", 'en', { rate: s.rate });
+          setPhase({ k: 'warmup', index: 0 });
+        } else startPlay();
+      })
+      .catch((err) => {
+        console.error('Could not start the activity', err);
+        if (alive) setPhase({ k: 'error' });
+      });
+    return () => { alive = false; };
+  }, [profileId, activityId, attempt]);
+
+  const onWarmUpDone = (index: number, r: ActivityResult) => {
+    warmResults.current = [...warmResults.current, ...r.itemResults];
+    if (index + 1 < setup.current.warmUps.length) setPhase({ k: 'warmup', index: index + 1 });
+    else startPlay();
+  };
+
+  const onPlayDone = (r: ActivityResult) => {
+    if (!def) return;
+    setPhase({ k: 'saving' });
+    // Warm-up answers are saved with this activity (one transaction); they do not change its score.
+    const merged = { ...r, itemResults: [...warmResults.current, ...r.itemResults] };
+    completeActivity(profileId, def, merged, startedAt.current, Date.now())
+      .then((out) => {
+        sessionCount.current = noteActivityDone(profileId);
+        setPhase({ k: 'celebrate', choices: out.newPieceChoices, stickers: out.stickers, bonus: out.planBonus, busy: false });
+      })
+      .catch((err) => {
+        console.error('Could not save the activity', err);
+        setPhase({ k: 'error' });
+      });
+  };
+
+  const afterReward = () => {
+    if (needsMoveBreak(sessionCount.current)) setPhase({ k: 'move' });
+    else go({ name: 'island', profileId });
+  };
+
+  const onPick = (pieceId: string | null) => {
+    if (phase.k !== 'celebrate' || phase.busy) return;
+    setPhase({ ...phase, busy: true });
+    (pieceId ? choosePiece(profileId, pieceId) : Promise.resolve())
+      .then(afterReward)
+      .catch((err) => {
+        console.error('Could not keep the chosen piece', err);
+        setPhase({ k: 'error' });
+      });
+  };
+
+  const home = () => go({ name: 'island', profileId });
+
+  if (phase.k === 'error') {
+    return <LoadError screen="activity" onRetry={def ? () => setAttempt((n) => n + 1) : undefined} />;
+  }
+
+  const quit = (
+    <button data-quit aria-label="Back to my island" onClick={home}
+      style={{ position: 'fixed', top: '16px', left: '16px', width: '76px', height: '76px', borderRadius: '50%', border: '4px solid #fff', background: '#ffb703', fontSize: '40px', zIndex: 5 }}>
+      {'\u{1F3DD}️'}
+    </button>
+  );
+
+  let body = null;
+  if (phase.k === 'warmup') {
+    const w = setup.current.warmUps[phase.index];
+    const C = w.def.component;
+    body = (
+      <div data-warmup>
+        <div aria-hidden="true" style={{ textAlign: 'center', fontSize: '64px' }}>{'☀️'}</div>
+        <C key={`warm-${phase.index}`} profileId={profileId} level={w.level} lang="en" reviewItemIds={w.itemIds}
+          onDone={(r) => onWarmUpDone(phase.index, r)} />
+      </div>
+    );
+  } else if (phase.k === 'play' && def) {
+    const C = def.component;
+    body = <C key="play" profileId={profileId} level={setup.current.level} lang="en" onDone={onPlayDone} />;
+  } else if (phase.k === 'celebrate') {
+    body = (
+      <Celebrate choices={phase.choices} stickers={phase.stickers} planBonus={phase.bonus}
+        rate={setup.current.rate} busy={phase.busy} onPick={onPick} />
+    );
+  } else if (phase.k === 'move') {
+    body = <MoveBreak rate={setup.current.rate} onDone={home} />;
+  }
+
+  return (
+    <div data-screen="activity" style={{ minHeight: '100vh', padding: '100px 24px 24px' }}>
+      {(phase.k === 'warmup' || phase.k === 'play' || phase.k === 'move') && quit}
+      {body}
+    </div>
+  );
+}

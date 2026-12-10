@@ -1,0 +1,97 @@
+import 'fake-indexeddb/auto';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { go, screen } from '../../src/app';
+import { defaultSettings, get, putMany } from '../../src/data/db';
+import { register, registry, type ActivityProps } from '../../src/activities/types';
+import { resetSessions } from '../../src/logic/session';
+import { wipe } from '../data/helpers';
+
+vi.mock('../../src/audio/clips', () => ({ say: vi.fn(async () => {}), unlockAudio: vi.fn(async () => true) }));
+vi.mock('../../src/audio/speech', () => ({ speak: vi.fn(async () => {}) }));
+
+import { ActivityHost } from '../../src/screens/ActivityHost';
+
+function Dummy(p: ActivityProps) {
+  const ids = p.reviewItemIds ?? ['d:new'];
+  return (
+    <div data-dummy data-review={(p.reviewItemIds ?? []).join(',')}>
+      <button
+        data-finish
+        onClick={() => p.onDone({ correct: ids.length, total: ids.length, itemResults: ids.map((itemId) => ({ itemId, correct: true })) })}
+      >
+        finish
+      </button>
+    </div>
+  );
+}
+
+describe('activity host', () => {
+  beforeEach(async () => {
+    await wipe();
+    resetSessions();
+    go({ name: 'activity', profileId: 'p', activityId: 'dummy' });
+    register({
+      id: 'dummy', area: 'math', skillId: 'math.dummy', maxLevel: 3, icon: '\u{1F3B2}',
+      titleClip: { text: 'Dummy game', lang: 'en' }, reviewPrefix: 'd:', component: Dummy,
+    });
+  });
+  afterEach(() => {
+    cleanup();
+    delete registry.dummy;
+  });
+
+  it('activity host shows the warm-up first when review items are due, then the chosen activity, then the celebration with piece choices', async () => {
+    await putMany([
+      { store: 'settings', value: defaultSettings('p') },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'd:1', box: 0, due: '2000-01-01' } },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'zz:1', box: 0, due: '2000-01-01' } },
+    ]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).not.toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-review')).toBe('d:1');
+    fireEvent.click(container.querySelector('[data-finish]')!);
+
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-review')).toBe('');
+    fireEvent.click(container.querySelector('[data-finish]')!);
+
+    await waitFor(() => expect(container.querySelector('[data-celebrate]')).not.toBeNull());
+    const choices = container.querySelectorAll('[data-choice]');
+    expect(choices.length).toBe(3);
+    expect((await get('reviews', ['p', 'd:1']))?.box).toBe(1);
+    expect((await get('island', 'p'))?.activitiesDone).toBe(1);
+
+    const picked = choices[0].getAttribute('data-choice')!;
+    fireEvent.click(choices[0]);
+    await waitFor(() => expect(screen.value).toEqual({ name: 'island', profileId: 'p' }));
+    expect((await get('island', 'p'))?.inventory).toEqual([picked]);
+  });
+
+  it('goes straight to the activity when nothing is due, and shows a move break after the 4th', async () => {
+    await putMany([{ store: 'settings', value: defaultSettings('p') }]);
+    for (let n = 1; n <= 4; n++) {
+      const { container, unmount } = render(<ActivityHost profileId="p" activityId="dummy" />);
+      await waitFor(() => expect(container.querySelector('[data-dummy]')).not.toBeNull());
+      expect(container.querySelector('[data-warmup]')).toBeNull();
+      fireEvent.click(container.querySelector('[data-finish]')!);
+      await waitFor(() => expect(container.querySelector('[data-choice]')).not.toBeNull());
+      fireEvent.click(container.querySelector('[data-choice]')!);
+      if (n < 4) {
+        await waitFor(() => expect(screen.value.name).toBe('island'));
+        go({ name: 'activity', profileId: 'p', activityId: 'dummy' });
+      } else {
+        await waitFor(() => expect(container.querySelector('[data-move-break]')).not.toBeNull());
+      }
+      unmount();
+    }
+  });
+
+  it('an unknown activity shows "ask a grown-up"', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { container } = render(<ActivityHost profileId="p" activityId="nope" />);
+    await waitFor(() => expect(container.querySelector('[data-error]')).not.toBeNull());
+    err.mockRestore();
+  });
+});
