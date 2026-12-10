@@ -47,6 +47,7 @@ export async function completeActivity(
     profileId, activityId: def.id, area: def.area, skillId: def.skillId,
     startedAt, durationSec: Math.max(0, Math.round((now - startedAt) / 1000)),
     correct: r.correct, total: r.total, level: skill.level,
+    wrongItemIds: r.itemResults.filter((x) => !x.correct).map((x) => x.itemId),
   };
   writes.push({ store: 'logs', value: log });
 

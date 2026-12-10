@@ -39,6 +39,16 @@ describe('session', () => {
     for (const id of out!.newPieceChoices) expect(PIECES.some((p) => p.id === id)).toBe(true);
   });
 
+  it('the log remembers which items were answered wrong (for the parent progress page)', async () => {
+    const r = {
+      correct: 1, total: 3,
+      itemResults: [{ itemId: 'n:1', correct: false }, { itemId: 'n:2', correct: true }, { itemId: 'n:1', correct: false }],
+    };
+    await completeActivity('p', def, r, 0, 1000);
+    const [log] = await all('logs');
+    expect(log.wrongItemIds).toEqual(['n:1', 'n:1']);
+  });
+
   it('a poor result counts as not correct for the skill', async () => {
     await completeActivity('p', def, { correct: 3, total: 5, itemResults: [] }, 0, 1000);
     expect(await get('skills', ['p', 'math.count'])).toMatchObject({ level: 1, upStreak: 0, downStreak: 1 });

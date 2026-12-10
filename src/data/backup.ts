@@ -74,7 +74,8 @@ const CHECKS: Record<StoreName, (r: Row) => boolean> = {
     str(r.profileId) && str(r.itemId) && [0, 1, 2, 3, 4].includes(r.box as number) && str(r.due),
   logs: (r) =>
     str(r.id) && str(r.profileId) && str(r.activityId) && str(r.area) && str(r.skillId) &&
-    num(r.startedAt) && num(r.durationSec) && num(r.correct) && num(r.total) && num(r.level),
+    num(r.startedAt) && num(r.durationSec) && num(r.correct) && num(r.total) && num(r.level) &&
+    (r.wrongItemIds === undefined || strArr(r.wrongItemIds)),
   island: (r) =>
     str(r.profileId) && Array.isArray(r.placed) && strArr(r.inventory) && strArr(r.stickers) && num(r.activitiesDone) &&
     r.placed.every((p) => obj(p) && str(p.pieceId) && num(p.x) && num(p.y)),

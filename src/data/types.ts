@@ -21,6 +21,8 @@ export interface ReviewItem { profileId: string; itemId: string; box: 0 | 1 | 2 
 export interface ActivityLog {
   id: string; profileId: string; activityId: string; area: AreaId; skillId: string;
   startedAt: number; durationSec: number; correct: number; total: number; level: number;
+  /** Review item ids answered wrong in this activity (once per wrong answer); for the parent's "hard" list. */
+  wrongItemIds?: string[];
 }
 export interface IslandState {
   profileId: string;
