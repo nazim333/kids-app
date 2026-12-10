@@ -14,20 +14,49 @@ export function Backup({ onImported }: { onImported(): void }) {
   const [msg, setMsg] = useState<{ text: string; error?: boolean }>({ text: '' });
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  /** A prepared backup the share sheet refused to open (the tap went stale); one more tap shares it. */
+  const [unshared, setUnshared] = useState<File | null>(null);
+
+  /** iPad: the share sheet (→ Save to Files). Elsewhere: a normal download. */
+  const deliver = async (backup: File) => {
+    if (navigator.canShare?.({ files: [backup] })) {
+      try {
+        await navigator.share({ files: [backup], title: backup.name });
+        setUnshared(null);
+        setMsg({ text: 'Backup file made. Keep it somewhere safe (for example in Files or iCloud Drive).' });
+      } catch (err) {
+        const name = (err as { name?: string })?.name;
+        if (name === 'AbortError') {
+          setUnshared(null);
+          setMsg({ text: 'The backup was not saved (the share sheet was closed).' });
+        } else if (name === 'NotAllowedError') {
+          setUnshared(backup);
+          setMsg({ text: 'The backup is ready. Tap “Save the backup file” to choose where to keep it.' });
+        } else {
+          console.error('Could not share the backup', err);
+          setMsg({ text: 'Could not save the backup file. Please try again.', error: true });
+        }
+      }
+      return;
+    }
+    const url = URL.createObjectURL(backup);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = backup.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setMsg({ text: 'Backup file made. Keep it somewhere safe (for example in Files or iCloud Drive).' });
+  };
 
   const doExport = async () => {
     setBusy(true);
     setMsg({ text: '' });
+    setUnshared(null);
     try {
-      const url = URL.createObjectURL(await exportAll());
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `kids-app-backup-${today()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      setMsg({ text: 'Backup file made. Keep it somewhere safe (for example in Files or iCloud Drive).' });
+      const backup = new File([await exportAll()], `kids-app-backup-${today()}.json`, { type: 'application/json' });
+      await deliver(backup);
     } catch (err) {
       console.error('Could not export', err);
       setMsg({ text: 'Could not make the backup file. Please try again.', error: true });
@@ -61,6 +90,11 @@ export function Backup({ onImported }: { onImported(): void }) {
       <Section title="Export">
         <p style={{ marginTop: 0 }}>Saves all profiles, progress, islands and your recordings into one file.</p>
         <button data-export disabled={busy} onClick={() => void doExport()} style={primaryBtn}>Export backup</button>
+        {unshared && (
+          <button data-share-again disabled={busy} onClick={() => void deliver(unshared)} style={{ ...btn, marginLeft: '8px' }}>
+            Save the backup file
+          </button>
+        )}
       </Section>
       <Section title="Import">
         <p style={{ marginTop: 0 }}>Restoring a backup replaces everything on this iPad with what is in the file.</p>

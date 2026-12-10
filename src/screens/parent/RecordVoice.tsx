@@ -8,6 +8,11 @@ import { btn, dangerBtn, Message, primaryBtn } from './parentUi';
 
 const GROUPS = Object.keys(CLIP_GROUP_NAMES) as ClipGroup[];
 
+/** Stops a recording only to turn the microphone off; the audio is thrown away. */
+function releaseMic(r: { stop(): Promise<Blob> } | null): void {
+  r?.stop().catch((err) => console.error('Could not stop the recording', err));
+}
+
 /** Replace any sound clip with the parent's own recording (stored as an AudioOverride). */
 export function RecordVoice() {
   const [overrides, setOverrides] = useState<Set<string> | null>(null);
@@ -17,9 +22,14 @@ export function RecordVoice() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ text: string; error?: boolean }>({ text: '' });
   const listenUrl = useRef<string | null>(null);
+  const listenAudio = useRef<HTMLAudioElement | null>(null);
+  /** The live recording, so leaving the page can always turn the microphone off. */
+  const recRef = useRef<{ stop(): Promise<Blob> } | null>(null);
+  const mounted = useRef(true);
 
   useEffect(() => {
     let alive = true;
+    mounted.current = true;
     all('audio')
       .then((rows) => alive && setOverrides(new Set(rows.map((r) => r.clipId))))
       .catch((err) => {
@@ -28,6 +38,10 @@ export function RecordVoice() {
       });
     return () => {
       alive = false;
+      mounted.current = false;
+      releaseMic(recRef.current);
+      recRef.current = null;
+      listenAudio.current?.pause();
       if (listenUrl.current) URL.revokeObjectURL(listenUrl.current);
     };
   }, []);
@@ -57,7 +71,13 @@ export function RecordVoice() {
   const start = async () => {
     setMsg({ text: '' });
     try {
-      setRecording(await record());
+      const r = await record();
+      if (!mounted.current) {
+        releaseMic(r); // the page was left while the microphone was starting
+        return;
+      }
+      recRef.current = r;
+      setRecording(r);
     } catch (err) {
       fail('Could not start recording. Please allow the microphone for this app.', err);
     }
@@ -65,6 +85,7 @@ export function RecordVoice() {
 
   const stop = async () => {
     const r = recording;
+    recRef.current = null;
     setRecording(null);
     if (!r) return;
     try {
@@ -79,8 +100,10 @@ export function RecordVoice() {
     stopAll();
     if (listenUrl.current) URL.revokeObjectURL(listenUrl.current);
     listenUrl.current = URL.createObjectURL(pending);
+    listenAudio.current?.pause();
+    listenAudio.current = new Audio(listenUrl.current);
     try {
-      await new Audio(listenUrl.current).play();
+      await listenAudio.current.play();
     } catch (err) {
       fail('Could not play the recording back.', err);
     }

@@ -46,9 +46,18 @@ vi.mock('../../src/audio/speech', () => ({
   speak: vi.fn(async () => {}),
   voiceStatus: vi.fn(async () => ({ en: true, ar: true })),
 }));
-const rec = vi.hoisted(() => ({ blob: null as Blob | null }));
+/** A fake microphone: `micOn` is true from record() until stop(). */
+const rec = vi.hoisted(() => ({ blob: null as Blob | null, micOn: false }));
 vi.mock('../../src/audio/recorder', () => ({
-  record: vi.fn(async () => ({ stop: async () => rec.blob! })),
+  record: vi.fn(async () => {
+    rec.micOn = true;
+    return {
+      stop: async () => {
+        rec.micOn = false;
+        return rec.blob!;
+      },
+    };
+  }),
 }));
 vi.mock('../../src/data/backup', () => ({
   exportAll: vi.fn(async () => new Blob(['{}'], { type: 'application/json' })),
@@ -99,6 +108,7 @@ beforeEach(() => {
   mem.stores.clear();
   mem.fail.put = false;
   rec.blob = null;
+  rec.micOn = false;
   parentUnlocked.value = false;
   go({ name: 'who' });
   vi.stubGlobal('Audio', FakeAudio);
@@ -331,6 +341,27 @@ describe('record voice', () => {
     await waitFor(() => expect(mem.s('audio').has(mem.k('ar-letter-ba'))).toBe(false));
   });
 
+  it('leaving the page while recording turns the microphone off', async () => {
+    rec.blob = new Blob(['x'], { type: 'audio/mp4' });
+    const { container } = await openParent('voice');
+    await waitFor(() => expect(container.querySelector('[data-record]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-record]')!);
+    await waitFor(() => expect(container.querySelector('[data-stop]')).not.toBeNull());
+    expect(rec.micOn).toBe(true);
+    fireEvent.click(container.querySelector('[data-leave]')!);
+    expect(screen.value).toEqual({ name: 'who' });
+    await waitFor(() => expect(rec.micOn).toBe(false));
+  });
+
+  it('switching tab while recording turns the microphone off', async () => {
+    const { container } = await openParent('voice');
+    await waitFor(() => expect(container.querySelector('[data-record]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-record]')!);
+    await waitFor(() => expect(container.querySelector('[data-stop]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-tab="credits"]')!);
+    await waitFor(() => expect(rec.micOn).toBe(false));
+  });
+
   it('shows a message when the sound cannot play', async () => {
     FakeAudio.prototype.play = function (this: FakeAudio) {
       queueMicrotask(() => this.dispatchEvent(new Event('error')));
@@ -349,19 +380,69 @@ describe('record voice', () => {
 });
 
 describe('backup and credits', () => {
-  it('export downloads kids-app-backup-<date>.json', async () => {
-    const clicked: string[] = [];
-    const orig = HTMLAnchorElement.prototype.click;
+  const backupName = () => `kids-app-backup-${today()}.json`;
+  let clicked: string[] = [];
+  const origClick = HTMLAnchorElement.prototype.click;
+  /** Gives navigator a share sheet (or none) for one test. */
+  function stubShare(share: ((d: { files: File[] }) => Promise<void>) | null) {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: share ? () => true : undefined });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share ?? undefined });
+  }
+  beforeEach(() => {
+    vi.mocked(exportAll).mockClear();
+    vi.mocked(importAll).mockClear();
+    clicked = [];
     HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) { clicked.push(this.download); };
-    try {
-      const { container } = await openParent('backup');
-      await waitFor(() => expect(container.querySelector('[data-export]')).not.toBeNull());
-      fireEvent.click(container.querySelector('[data-export]')!);
-      await waitFor(() => expect(clicked).toEqual([`kids-app-backup-${today()}.json`]));
-      expect(exportAll).toHaveBeenCalled();
-    } finally {
-      HTMLAnchorElement.prototype.click = orig;
-    }
+  });
+  afterEach(() => {
+    HTMLAnchorElement.prototype.click = origClick;
+    stubShare(null);
+  });
+  async function exportNow() {
+    const view = await openParent('backup');
+    await waitFor(() => expect(view.container.querySelector('[data-export]')).not.toBeNull());
+    fireEvent.click(view.container.querySelector('[data-export]')!);
+    return view;
+  }
+  const message = (c: Element) => c.querySelector('[data-backup-message]')!.textContent!;
+
+  it('export without a share sheet downloads kids-app-backup-<date>.json', async () => {
+    stubShare(null);
+    const { container } = await exportNow();
+    await waitFor(() => expect(clicked).toEqual([backupName()]));
+    expect(exportAll).toHaveBeenCalled();
+    expect(message(container)).toMatch(/backup file made/i);
+  });
+
+  it('export on iPad opens the share sheet with the backup file', async () => {
+    const share = vi.fn(async (_d: { files: File[] }) => {});
+    stubShare(share);
+    const { container } = await exportNow();
+    await waitFor(() => expect(message(container)).toMatch(/backup file made/i));
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(share.mock.calls[0][0].files[0].name).toBe(backupName());
+    expect(clicked).toEqual([]);
+  });
+
+  it('closing the share sheet says the backup was not saved', async () => {
+    stubShare(async () => { throw new DOMException('cancelled', 'AbortError'); });
+    const { container } = await exportNow();
+    await waitFor(() => expect(message(container)).toMatch(/not saved/i));
+    expect(message(container)).not.toMatch(/backup file made/i);
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(clicked).toEqual([]);
+  });
+
+  it('when the share sheet needs a fresh tap, a second button shares the prepared file', async () => {
+    const share = vi.fn(async (_d: { files: File[] }) => {});
+    share.mockRejectedValueOnce(new DOMException('no activation', 'NotAllowedError'));
+    stubShare(share);
+    const { container } = await exportNow();
+    await waitFor(() => expect(container.querySelector('[data-share-again]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-share-again]')!);
+    await waitFor(() => expect(message(container)).toMatch(/backup file made/i));
+    expect(share).toHaveBeenCalledTimes(2);
+    expect(exportAll).toHaveBeenCalledTimes(1);
   });
 
   it('import shows the refusal reason', async () => {
