@@ -2,7 +2,15 @@ import preact from '@preact/preset-vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/** Site path, e.g. '/kids-app/' on GitHub Pages (set by the deploy workflow); '/' for local dev and tests. */
+function siteBase(): string {
+  const raw = process.env.BASE_PATH?.trim();
+  if (!raw) return '/';
+  return `/${raw.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
+}
+
 export default defineConfig({
+  base: siteBase(),
   plugins: [
     preact(),
     VitePWA({

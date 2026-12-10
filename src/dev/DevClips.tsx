@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { clipUrl } from '../audio/clips';
 import { CLIP_GROUP_NAMES, CLIP_IDS, type ClipGroup } from '../content/clipIds';
 
 /**
@@ -61,7 +62,7 @@ export function DevClips() {
 
   const playOne = (id: string) => new Promise<void>((resolve, reject) => {
     audio.current?.pause();
-    const a = new Audio(`/audio/clips/${id}.mp3`);
+    const a = new Audio(clipUrl(id));
     audio.current = a;
     a.onended = () => resolve();
     a.onpause = () => resolve();

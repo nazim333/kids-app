@@ -12,6 +12,7 @@ import { ParentHome } from './screens/parent/ParentHome';
 import { ParentLock } from './screens/parent/ParentLock';
 import { parentUnlocked } from './logic/parentLock';
 import { limit, startUsageClock } from './logic/timeLimit';
+import { OfflineToast } from './ui/OfflineToast';
 import { Timer } from './ui/Timer';
 
 export type Screen =
@@ -63,6 +64,7 @@ export function App() {
   return (
     <>
       {warn && <Timer />}
+      <OfflineToast />
       <Screens s={s} />
     </>
   );

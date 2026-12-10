@@ -4,6 +4,11 @@ import { speak } from './speech';
 import { registerStopper, stopAll } from './stop';
 
 let audio: HTMLAudioElement | null = null;
+/** Where a bundled clip lives; follows the site's base path (e.g. /kids-app/ on GitHub Pages). */
+export function clipUrl(clipId: string): string {
+  return `${import.meta.env.BASE_URL}audio/clips/${clipId}.mp3`;
+}
+
 /** Settles the clip currently playing (resolves it), so a new sound can take over. */
 let stopCurrent: (() => void) | null = null;
 
@@ -15,7 +20,7 @@ function el(): HTMLAudioElement {
 registerStopper(() => stopCurrent?.());
 
 /**
- * Plays a clip: the parent's recording if stored, else /audio/clips/<clipId>.mp3.
+ * Plays a clip: the parent's recording if stored, else the bundled clipUrl(clipId).
  * Stops any current sound first (the stopped one resolves). Resolves when playback ends.
  * REJECTS (never hangs) if the file cannot load or play, including iOS autoplay blocks.
  */
@@ -23,7 +28,7 @@ export async function playClip(clipId: string): Promise<void> {
   const override = await get('audio', clipId);
   stopAll(); // stops the current clip and any speech
   const a = el();
-  const url = override ? URL.createObjectURL(override.blob) : `/audio/clips/${clipId}.mp3`;
+  const url = override ? URL.createObjectURL(override.blob) : clipUrl(clipId);
   return new Promise<void>((resolve, reject) => {
     let finished = false;
     const finish = (err?: Error) => {

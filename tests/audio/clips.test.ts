@@ -41,6 +41,13 @@ describe('playClip', () => {
     expect(FakeAudio.last.src).toBe('/audio/clips/letter-b.mp3');
   });
 
+  it('follows the site base path (GitHub Pages subpath)', async () => {
+    vi.stubEnv('BASE_URL', '/kids-app/');
+    await playClip('letter-b');
+    expect(FakeAudio.last.src).toBe('/kids-app/audio/clips/letter-b.mp3');
+    vi.unstubAllEnvs();
+  });
+
   it('uses the parent override blob when one is stored', async () => {
     const blob = new Blob(['x'], { type: 'audio/mp4' });
     vi.mocked(get).mockResolvedValue({ clipId: 'letter-b', blob });

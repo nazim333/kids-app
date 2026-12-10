@@ -6,6 +6,7 @@ import '@fontsource/noto-naskh-arabic/arabic-400.css';
 import '@fontsource/andika/latin-400.css';
 import './activities';
 import { App } from './app';
+import { notifyOfflineReady } from './logic/offlineReady';
 import './styles.css';
 
 const root = document.getElementById('app')!;
@@ -23,6 +24,6 @@ if (import.meta.env.DEV && location.hash.startsWith('#/dev/strokes')) {
     (err) => console.error('Could not open the clips dev page', err),
   );
 } else {
-  registerSW({ immediate: true });
+  registerSW({ immediate: true, onOfflineReady: notifyOfflineReady });
   render(<App />, root);
 }
