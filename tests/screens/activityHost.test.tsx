@@ -5,6 +5,8 @@ import { go, screen } from '../../src/app';
 import { all, defaultSettings, get, putMany } from '../../src/data/db';
 import { register, registry, type ActivityProps } from '../../src/activities/types';
 import { resetSessions } from '../../src/logic/session';
+import { limit } from '../../src/logic/timeLimit';
+import { today } from '../../src/logic/dates';
 import { wipe } from '../data/helpers';
 
 vi.mock('../../src/audio/clips', () => ({ say: vi.fn(async () => {}), unlockAudio: vi.fn(async () => true) }));
@@ -27,6 +29,7 @@ describe('activity host', () => {
   beforeEach(async () => {
     await wipe();
     resetSessions();
+    limit.value = null;
     go({ name: 'activity', profileId: 'p', activityId: 'dummy' });
     register({
       id: 'dummy', area: 'math', skillId: 'math.dummy', maxLevel: 3, icon: '\u{1F3B2}',
@@ -113,6 +116,30 @@ describe('activity host', () => {
       }
       unmount();
     }
+  });
+
+  it('when time is over during an activity, the host lets it finish and then shows see-you-tomorrow', async () => {
+    await putMany([{ store: 'settings', value: defaultSettings('p') }]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(container.querySelector('[data-dummy]')).not.toBeNull());
+    limit.value = { profileId: 'p', state: 'over' };
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.value.name).toBe('activity');
+    expect(container.querySelector('[data-dummy]')).not.toBeNull();
+    fireEvent.click(container.querySelector('[data-finish]')!);
+    await waitFor(() => expect(container.querySelector('[data-choice]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-choice]')!);
+    await waitFor(() => expect(screen.value).toEqual({ name: 'tomorrow', profileId: 'p' }));
+  });
+
+  it('when already over at load, goes straight to tomorrow without starting', async () => {
+    await putMany([
+      { store: 'settings', value: defaultSettings('p') },
+      { store: 'usage', value: { profileId: 'p', date: today(), secondsUsed: 99999, extraMin: 0 } },
+    ]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(screen.value).toEqual({ name: 'tomorrow', profileId: 'p' }));
+    expect(container.querySelector('[data-dummy]')).toBeNull();
   });
 
   it('an unknown activity shows "ask a grown-up"', async () => {

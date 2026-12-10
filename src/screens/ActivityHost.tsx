@@ -5,6 +5,7 @@ import { MoveBreak } from '../activities/MoveBreak';
 import { speak } from '../audio/speech';
 import { get } from '../data/db';
 import { today } from '../logic/dates';
+import { limit, loadLimitState } from '../logic/timeLimit';
 import {
   choosePiece, completeActivity, currentLevel, needsMoveBreak, noteActivityDone, warmUpGroups, warmUpItems,
 } from '../logic/session';
@@ -67,6 +68,12 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
     step.current = null;
     warmResults.current = [];
     (async () => {
+      // Already out of time: no new activity starts.
+      const st = await loadLimitState(profileId).catch((err) => {
+        console.error('Could not check play time', err);
+        return 'ok' as const;
+      });
+      if (st === 'over') return null;
       const [settings, level, due] = await Promise.all([
         get('settings', profileId), currentLevel(profileId, def), warmUpItems(profileId, today()),
       ]);
@@ -80,6 +87,10 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
     })()
       .then((s) => {
         if (!alive) return;
+        if (!s) {
+          go({ name: 'tomorrow', profileId });
+          return;
+        }
         setup.current = s;
         if (s.warmUps.length > 0) {
           void speak("Let's warm up!", 'en', { rate: s.rate });
@@ -119,7 +130,7 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
 
   const afterReward = () => {
     if (needsMoveBreak(sessionCount.current)) setPhase({ k: 'move' });
-    else go({ name: 'island', profileId });
+    else leave();
   };
 
   const onPick = (pieceId: string | null) => {
@@ -133,7 +144,12 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
       });
   };
 
-  const home = () => go({ name: 'island', profileId });
+  /** Where a finished activity leads: the island, or goodbye if the time ran out meanwhile. */
+  const leave = () => {
+    const l = limit.peek();
+    go(l?.profileId === profileId && l.state === 'over' ? { name: 'tomorrow', profileId } : { name: 'island', profileId });
+  };
+  const home = leave;
 
   if (phase.k === 'error') {
     return <LoadError screen="activity" onRetry={def ? () => setAttempt((n) => n + 1) : undefined} />;
