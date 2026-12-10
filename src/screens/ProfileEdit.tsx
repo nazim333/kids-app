@@ -106,15 +106,19 @@ export function ProfileEdit() {
         style={{ width: '100%', fontSize: '32px', padding: '12px', borderRadius: '12px', border: '3px solid #ccc' }}
       />
       <label style={{ display: 'block', margin: '16px 0', fontSize: '24px' }}>
-        First language{' '}
+        Learning that comes first{' '}
         <select
           value={firstLang}
           onChange={(e) => setFirstLang((e.target as HTMLSelectElement).value as Lang)}
           style={{ fontSize: '24px', minHeight: '60px' }}
         >
-          <option value="en">English</option>
-          <option value="ar">Arabic</option>
+          <option value="en">English first</option>
+          <option value="ar">Arabic first</option>
         </select>
+        <span style={{ display: 'block', fontSize: '16px', color: '#555' }}>
+          Puts this language&apos;s games first in today&apos;s plan and in each area, and is the language Listen and do and the
+          memory word cards start in. The app itself still speaks English.
+        </span>
       </label>
       <div role="group" aria-label="Boy or girl" style={{ display: 'flex', gap: '24px', justifyContent: 'center', margin: '16px 0' }}>
         {([['boy', '\u{1F466}', 'Boy'], ['girl', '\u{1F467}', 'Girl']] as const).map(([g, emoji, label]) => (

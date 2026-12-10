@@ -30,11 +30,11 @@ register({
 });
 register({
   id: 'write.trace.arabic', area: 'write', skillId: 'write.arabic', maxLevel: TRACE_MAX_LEVEL, icon: 'ب',
-  titleClip: { text: 'Trace Arabic letters', lang: 'en' }, reviewPrefix: TRACE_PREFIX.arabic, component: TraceArabic,
+  titleClip: { text: 'Trace Arabic letters', lang: 'en' }, reviewPrefix: TRACE_PREFIX.arabic, teaches: 'ar', component: TraceArabic,
 });
 register({
   id: 'write.trace.latin', area: 'write', skillId: 'write.latin', maxLevel: TRACE_MAX_LEVEL, icon: 'a',
-  titleClip: { text: 'Trace English letters', lang: 'en' }, reviewPrefix: TRACE_PREFIX.latin, component: TraceLatin,
+  titleClip: { text: 'Trace English letters', lang: 'en' }, reviewPrefix: TRACE_PREFIX.latin, teaches: 'en', component: TraceLatin,
 });
 register({
   id: 'write.trace.digits', area: 'write', skillId: 'write.digits', maxLevel: TRACE_MAX_LEVEL, icon: '3',

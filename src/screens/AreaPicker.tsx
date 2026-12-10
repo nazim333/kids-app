@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
 import { go } from '../app';
-import { registry } from '../activities/types';
+import { firstLangFirst, registry } from '../activities/types';
 import { say } from '../audio/clips';
 import { speak } from '../audio/speech';
 import { AREAS } from '../content/areas';
 import { get } from '../data/db';
-import type { AreaId } from '../data/types';
+import type { AreaId, Lang } from '../data/types';
 import { LoadError } from '../ui/LoadError';
 
 const round = { width: '76px', height: '76px', borderRadius: '50%', border: '4px solid #fff', background: '#ffb703', fontSize: '40px', cursor: 'pointer' };
@@ -13,6 +13,7 @@ const round = { width: '76px', height: '76px', borderRadius: '50%', border: '4px
 /** The activities of one learning area as big pictures; each speaks its title and opens it. */
 export function AreaPicker({ profileId, areaId }: { profileId: string; areaId: AreaId }) {
   const [rate, setRate] = useState<number | null>(null);
+  const [firstLang, setFirstLang] = useState<Lang>('en');
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -21,11 +22,16 @@ export function AreaPicker({ profileId, areaId }: { profileId: string; areaId: A
     setFailed(false);
     // The area's placement game opens by itself on the first visit (until its skill is recorded).
     const placement = Object.values(registry).find((d) => d.area === areaId && d.placement);
-    Promise.all([get('settings', profileId), placement ? get('skills', [profileId, placement.skillId]) : null])
-      .then(([s, placed]) => {
+    Promise.all([
+      get('settings', profileId), placement ? get('skills', [profileId, placement.skillId]) : null, get('profiles', profileId),
+    ])
+      .then(([s, placed, profile]) => {
         if (!alive) return;
         if (placement && !placed) go({ name: 'activity', profileId, activityId: placement.id });
-        else setRate(s?.voiceRate ?? 0.9);
+        else {
+          setFirstLang(profile?.firstLang ?? 'en');
+          setRate(s?.voiceRate ?? 0.9);
+        }
       })
       .catch((err) => {
         console.error('Could not load settings', err);
@@ -38,7 +44,8 @@ export function AreaPicker({ profileId, areaId }: { profileId: string; areaId: A
   if (rate === null) return <div data-screen="area" />;
 
   const area = AREAS[areaId];
-  const defs = Object.values(registry).filter((d) => d.area === areaId && !d.placement);
+  // e.g. in Writing, "Trace Arabic letters" comes before "Trace English letters" when Arabic comes first.
+  const defs = firstLangFirst(Object.values(registry).filter((d) => d.area === areaId && !d.placement), firstLang);
   const talk = (text: string) => void speak(text, 'en', { rate });
 
   return (

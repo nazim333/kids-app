@@ -1,18 +1,25 @@
 import { useEffect, useState } from 'preact/hooks';
 import { go } from '../app';
-import { registry, type ActivityDef } from '../activities/types';
+import { firstLangFirst, registry, type ActivityDef } from '../activities/types';
 import { say } from '../audio/clips';
 import { speak } from '../audio/speech';
 import { get, put } from '../data/db';
-import { AREA_IDS, type DayPlan } from '../data/types';
+import { AREA_IDS, type DayPlan, type Lang } from '../data/types';
 import { today } from '../logic/dates';
 import { LoadError } from '../ui/LoadError';
 
 const SUGGESTIONS = 6;
 const PICKS = 3;
 
-/** Up to 6 activities from enabled areas, one area at a time in turn, rotated by day so each day mixes differently. */
-export function suggestPlan(areasEnabled: Record<string, boolean>, date: string): ActivityDef[] {
+/**
+ * Up to 6 activities from enabled areas, one area at a time in turn, rotated by day so each day mixes
+ * differently. The child's first language's learning is put before the other language's (firstLangFirst).
+ */
+export function suggestPlan(areasEnabled: Record<string, boolean>, date: string, firstLang: Lang = 'en'): ActivityDef[] {
+  return firstLangFirst(mixedPlan(areasEnabled, date), firstLang);
+}
+
+function mixedPlan(areasEnabled: Record<string, boolean>, date: string): ActivityDef[] {
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
   const byArea = AREA_IDS.filter((a) => areasEnabled[a])
     .map((a) => Object.values(registry).filter((d) => d.area === a && !d.placement))
@@ -40,12 +47,12 @@ export function TodaysPlan({ profileId }: { profileId: string }) {
   useEffect(() => {
     let alive = true;
     setFailed(false);
-    Promise.all([get('settings', profileId), get('plans', [profileId, date])])
-      .then(([settings, existing]) => {
+    Promise.all([get('settings', profileId), get('plans', [profileId, date]), get('profiles', profileId)])
+      .then(([settings, existing, profile]) => {
         if (!alive) return;
         const enabled = settings?.areasEnabled ?? Object.fromEntries(AREA_IDS.map((a) => [a, true]));
         const rate = settings?.voiceRate ?? 0.9;
-        const options = suggestPlan(enabled, date);
+        const options = suggestPlan(enabled, date, profile?.firstLang ?? 'en');
         setState({ options, rate, existing });
         setChosen(existing?.activityIds.filter((id) => options.some((o) => o.id === id)) ?? []);
         if (options.length > 0) void speak('Pick three games for today!', 'en', { rate });

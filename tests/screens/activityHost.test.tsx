@@ -7,7 +7,7 @@ import { register, registry, type ActivityProps } from '../../src/activities/typ
 import { resetSessions } from '../../src/logic/session';
 import { limit } from '../../src/logic/timeLimit';
 import { today } from '../../src/logic/dates';
-import { wipe } from '../data/helpers';
+import { mkProfile, wipe } from '../data/helpers';
 
 vi.mock('../../src/audio/clips', () => ({ say: vi.fn(async () => {}), unlockAudio: vi.fn(async () => true) }));
 vi.mock('../../src/audio/speech', () => ({ speak: vi.fn(async () => {}) }));
@@ -18,7 +18,7 @@ function Dummy(p: ActivityProps) {
   const ids = p.reviewItemIds ?? ['d:new'];
   const result = () => ({ correct: ids.length, total: ids.length, itemResults: ids.map((itemId) => ({ itemId, correct: true })) });
   return (
-    <div data-dummy data-review={(p.reviewItemIds ?? []).join(',')}>
+    <div data-dummy data-lang={p.lang} data-review={(p.reviewItemIds ?? []).join(',')}>
       <button data-finish onClick={() => p.onDone(result())}>finish</button>
       <button data-double onClick={() => { p.onDone(result()); p.onDone(result()); }}>double</button>
     </div>
@@ -140,6 +140,27 @@ describe('activity host', () => {
     const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
     await waitFor(() => expect(screen.value).toEqual({ name: 'tomorrow', profileId: 'p' }));
     expect(container.querySelector('[data-dummy]')).toBeNull();
+  });
+
+  it("passes the child's first language as lang to the warm-up and the activity", async () => {
+    await putMany([
+      { store: 'settings', value: defaultSettings('p') },
+      { store: 'profiles', value: { ...mkProfile('p'), firstLang: 'ar' } },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'd:1', box: 0, due: '2000-01-01' } },
+    ]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(container.querySelector('[data-warmup] [data-dummy]')).not.toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('ar');
+    fireEvent.click(container.querySelector('[data-finish]')!);
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('ar');
+  });
+
+  it('lang is English for a child with English first (or no profile row)', async () => {
+    await putMany([{ store: 'settings', value: defaultSettings('p') }, { store: 'profiles', value: mkProfile('p') }]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(container.querySelector('[data-dummy]')).not.toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('en');
   });
 
   it('an unknown activity shows "ask a grown-up"', async () => {

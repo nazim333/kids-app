@@ -195,13 +195,18 @@ export function ChildSettings({ profileId, onDeleted }: { profileId: string; onD
 
       <Section title="Language and sound">
         <label style={{ display: 'block', margin: '6px 0' }}>
-          First language{' '}
+          Learning that comes first{' '}
           <select data-first-lang value={firstLang} onChange={(e) => setFirstLang((e.target as HTMLSelectElement).value as Lang)}
             style={{ fontSize: '20px', minHeight: '44px' }}>
-            <option value="en">English</option>
-            <option value="ar">Arabic</option>
+            <option value="en">English first</option>
+            <option value="ar">Arabic first</option>
           </select>
         </label>
+        <p data-first-lang-hint style={{ margin: '0 0 8px', fontSize: '16px', color: '#555' }}>
+          Arabic first puts the Arabic games (letters, sounds, Arabic tracing) before the English ones in today&apos;s
+          plan and in each area, and starts Listen and do and Memory pairs&apos; word cards in Arabic (the child can
+          switch Listen and do back). Menus, praise and instructions stay in English either way.
+        </p>
         <label style={{ display: 'block', margin: '6px 0' }}>
           Voice speed{' '}
           <select data-voice-rate value={String(draft.voiceRate)}

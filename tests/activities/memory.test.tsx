@@ -269,6 +269,18 @@ describe('memory and focus games', { timeout: 30_000 }, () => {
     expect(said.some((s) => s.lang === 'en' && s.text === word.textContent)).toBe(true);
   });
 
+  it('pairs with lang "ar" (Arabic first) shows Arabic word cards but keeps the instructions in English', async () => {
+    const { container } = render(<Pairs profileId="p" level={7} lang="ar" onDone={onDoneSpy()} rand={seeded(1)} />);
+    await until(() => qa(container, '[data-card]').length > 0, 'cards');
+    expect(said.some((s) => s.lang === 'en' && /find the pairs/i.test(s.text ?? ''))).toBe(true);
+    const word = qa(container, '[data-kind="word"]')[0];
+    fireEvent.click(word);
+    await tick(50);
+    expect(word.querySelector('[dir="rtl"][lang="ar"]')).not.toBeNull();
+    expect(said.some((s) => s.lang === 'ar')).toBe(true);
+    expect(said.filter((s) => s.lang === 'ar').every((s) => !/find|pairs|match/i.test(s.text ?? ''))).toBe(true);
+  });
+
   async function playMissingRound(c: Element, pickWrong: boolean) {
     await until(() => q(c, '[data-missing]')?.dataset.phase === 'look', 'look');
     const before = qa(c, '[data-obj]').map((o) => o.dataset.obj!);

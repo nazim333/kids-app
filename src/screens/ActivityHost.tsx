@@ -4,6 +4,7 @@ import { registry, type ActivityDef, type ActivityResult } from '../activities/t
 import { MoveBreak } from '../activities/MoveBreak';
 import { speak } from '../audio/speech';
 import { get } from '../data/db';
+import type { Lang } from '../data/types';
 import { today } from '../logic/dates';
 import { limit, loadLimitState } from '../logic/timeLimit';
 import {
@@ -31,7 +32,7 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
   const def = registry[activityId] as ActivityDef | undefined;
   const [phase, setPhase] = useState<Phase>({ k: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const setup = useRef<{ rate: number; level: number; warmUps: WarmUp[] }>({ rate: 0.9, level: 1, warmUps: [] });
+  const setup = useRef<{ rate: number; level: number; lang: Lang; warmUps: WarmUp[] }>({ rate: 0.9, level: 1, lang: 'en', warmUps: [] });
   const warmResults = useRef<ActivityResult['itemResults']>([]);
   const startedAt = useRef(0);
   /** This app session's activity count for the child, noted when the activity was saved. */
@@ -74,8 +75,8 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
         return 'ok' as const;
       });
       if (st === 'over') return null;
-      const [settings, level, due] = await Promise.all([
-        get('settings', profileId), currentLevel(profileId, def), warmUpItems(profileId, today()),
+      const [settings, level, due, profile] = await Promise.all([
+        get('settings', profileId), currentLevel(profileId, def), warmUpItems(profileId, today()), get('profiles', profileId),
       ]);
       const warmUps = await Promise.all(
         warmUpGroups(due).map(async (g) => {
@@ -83,7 +84,9 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
           return { def: d, level: await currentLevel(profileId, d), itemIds: g.itemIds };
         }),
       );
-      return { rate: settings?.voiceRate ?? 0.9, level, warmUps };
+      // The child's first language (which language's learning comes first) is the default language of the
+      // games played in either language (e.g. Listen and do); the app's own language stays English.
+      return { rate: settings?.voiceRate ?? 0.9, level, lang: profile?.firstLang ?? ('en' as Lang), warmUps };
     })()
       .then((s) => {
         if (!alive) return;
@@ -169,13 +172,13 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
     body = (
       <div data-warmup>
         <div aria-hidden="true" style={{ textAlign: 'center', fontSize: '64px' }}>{'☀️'}</div>
-        <C key={`warm-${phase.index}`} profileId={profileId} level={w.level} lang="en" reviewItemIds={w.itemIds}
+        <C key={`warm-${phase.index}`} profileId={profileId} level={w.level} lang={setup.current.lang} reviewItemIds={w.itemIds}
           onDone={(r) => onWarmUpDone(phase.index, r)} />
       </div>
     );
   } else if (phase.k === 'play' && def) {
     const C = def.component;
-    body = <C key="play" profileId={profileId} level={setup.current.level} lang="en" onDone={onPlayDone} />;
+    body = <C key="play" profileId={profileId} level={setup.current.level} lang={setup.current.lang} onDone={onPlayDone} />;
   } else if (phase.k === 'celebrate') {
     body = (
       <Celebrate choices={phase.choices} stickers={phase.stickers} planBonus={phase.bonus}

@@ -190,6 +190,20 @@ describe('listen and do', { timeout: 60_000 }, () => {
     expect(said.some((s) => s.text === describeSteps(rounds[1].steps, rounds[1].scene, 'en').spoken)).toBe(true);
   });
 
+  it('starts in Arabic when the host passes lang "ar" (the child put Arabic first); the switch goes to English', async () => {
+    const rounds = makeRounds(5, seeded(8));
+    const { container } = render(<ListenDo profileId="p" level={5} lang="ar" onDone={onDoneSpy()} rand={seeded(8)} />);
+    await waitToDo(container, 0);
+    expect(q(container, '[data-listendo]')!.dataset.lang).toBe('ar');
+    const ar = describeSteps(rounds[0].steps, rounds[0].scene, 'ar', 'boy').spoken;
+    expect(said.some((s) => s.text === ar && s.lang === 'ar')).toBe(true);
+    for (const s of rounds[0].steps) perform(container, s);
+    fireEvent.click(q(container, '[data-lang-toggle]')!);
+    await waitToDo(container, 1);
+    expect(q(container, '[data-listendo]')!.dataset.lang).toBe('en');
+    expect(said.some((s) => s.text === describeSteps(rounds[1].steps, rounds[1].scene, 'en').spoken)).toBe(true);
+  });
+
   it('a wrong tap on a movable thing is judged: it gives the hint (no sweeping through things unjudged)', async () => {
     for (const level of [1, 3]) {
       said.length = 0;

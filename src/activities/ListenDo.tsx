@@ -104,9 +104,10 @@ function StepCard({ s, k, lit, done, lang, text }: { s: Step; k: number; lit: bo
  * the cat on the chair, then tap the door."), said once (again on request up to level 3). Tap a
  * thing; tap a colour, then a thing to colour it; tap a thing, then a place to put it there. Right
  * only when every step is done in order; a wrong step gently shows each asked step and the game goes
- * on. English by default; the ع button plays it in Arabic. One result per instruction.
+ * on. Starts in the child's first language (the host's lang: English unless the parent put Arabic first);
+ * the toggle button switches between English and Arabic. One result per instruction.
  */
-export function ListenDo({ profileId, level, onDone, rand = Math.random }: GameProps) {
+export function ListenDo({ profileId, level, lang: startLang, onDone, rand = Math.random }: GameProps) {
   const { setup, failed, retry } = useArabicSetup(profileId, 'the listen and do game');
   const play = useVoice(setup?.rate ?? 0.9);
   const timers = useTimers();
@@ -115,7 +116,7 @@ export function ListenDo({ profileId, level, onDone, rand = Math.random }: GameP
   const [, setDraw] = useState(0);
   const redraw = () => setDraw((n) => n + 1);
   const g = useRef({
-    phase: 'intro' as Phase, round: 0, pos: 0, correct: 0, shown: -1, lang: 'en' as Lang,
+    phase: 'intro' as Phase, round: 0, pos: 0, correct: 0, shown: -1, lang: startLang as Lang,
     held: null as SceneObjectId | null, brush: null as ColorId | null,
     colors: {} as Partial<Record<SceneObjectId, ColorId>>, placed: {} as Partial<Record<SceneObjectId, SceneObjectId>>,
   });
