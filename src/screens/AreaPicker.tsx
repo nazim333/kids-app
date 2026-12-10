@@ -19,8 +19,14 @@ export function AreaPicker({ profileId, areaId }: { profileId: string; areaId: A
   useEffect(() => {
     let alive = true;
     setFailed(false);
-    get('settings', profileId)
-      .then((s) => alive && setRate(s?.voiceRate ?? 0.9))
+    // The area's placement game opens by itself on the first visit (until its skill is recorded).
+    const placement = Object.values(registry).find((d) => d.area === areaId && d.placement);
+    Promise.all([get('settings', profileId), placement ? get('skills', [profileId, placement.skillId]) : null])
+      .then(([s, placed]) => {
+        if (!alive) return;
+        if (placement && !placed) go({ name: 'activity', profileId, activityId: placement.id });
+        else setRate(s?.voiceRate ?? 0.9);
+      })
       .catch((err) => {
         console.error('Could not load settings', err);
         if (alive) setFailed(true);
@@ -32,7 +38,7 @@ export function AreaPicker({ profileId, areaId }: { profileId: string; areaId: A
   if (rate === null) return <div data-screen="area" />;
 
   const area = AREAS[areaId];
-  const defs = Object.values(registry).filter((d) => d.area === areaId);
+  const defs = Object.values(registry).filter((d) => d.area === areaId && !d.placement);
   const talk = (text: string) => void speak(text, 'en', { rate });
 
   return (

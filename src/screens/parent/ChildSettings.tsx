@@ -30,9 +30,11 @@ async function load(profileId: string): Promise<Loaded> {
   if (!profile) throw new Error(`No profile ${profileId}`);
   const s = settings ?? defaultSettings(profileId);
   const skills = allSkills.filter((x) => x.profileId === profileId);
+  // A placement's skill only records that the placement ran: it has no level to set.
+  const placementSkills = new Set(Object.values(registry).filter((d) => d.placement).map((d) => d.skillId));
   const skillIds = [...new Set([
     ...KNOWN_SKILLS, ...Object.values(registry).map((d) => d.skillId), ...skills.map((x) => x.skillId), ...Object.keys(s.startLevels),
-  ])].sort();
+  ])].filter((id) => !placementSkills.has(id)).sort();
   return { settings: s, profile, skills, skillIds };
 }
 

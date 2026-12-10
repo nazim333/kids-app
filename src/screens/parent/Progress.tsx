@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { registry } from '../../activities/types';
 import { AREAS } from '../../content/areas';
 import { ARABIC_LETTERS } from '../../content/arabicLetters';
 import { all } from '../../data/db';
@@ -51,7 +52,9 @@ export async function loadProgress(profileId: string, now = new Date()): Promise
     total: logs.filter((l) => l.area === a).length,
   }])) as ProgressData['areas'];
 
-  const skillRows = skills.map((s) => {
+  // A placement's skill only records that it ran (its score is what the child already knew, not a weakness).
+  const placementSkills = new Set(Object.values(registry).filter((d) => d.placement).map((d) => d.skillId));
+  const skillRows = skills.filter((s) => !placementSkills.has(s.skillId)).map((s) => {
     const recent = weekLogs.filter((l) => l.skillId === s.skillId);
     const total = recent.reduce((n, l) => n + l.total, 0);
     const correct = recent.reduce((n, l) => n + l.correct, 0);

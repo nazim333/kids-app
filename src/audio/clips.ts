@@ -57,8 +57,11 @@ export async function playClip(clipId: string): Promise<void> {
   });
 }
 
-/** Clip if `clipId` (falling back to speech with a logged warning if it fails), else speech. Never throws. */
-export async function say(item: { clipId?: string; text?: string; lang: Lang }): Promise<void> {
+/**
+ * Clip if `clipId` (falling back to speech with a logged warning if it fails), else speech. Never throws.
+ * `rate` (the child's voice speed) applies to the speech.
+ */
+export async function say(item: { clipId?: string; text?: string; lang: Lang; rate?: number }): Promise<void> {
   if (item.clipId) {
     try {
       await playClip(item.clipId);
@@ -67,7 +70,9 @@ export async function say(item: { clipId?: string; text?: string; lang: Lang }):
       console.warn(`Clip "${item.clipId}" failed`, err);
     }
   }
-  if (item.text) await speak(item.text, item.lang);
+  if (!item.text) return;
+  if (item.rate === undefined) await speak(item.text, item.lang);
+  else await speak(item.text, item.lang, { rate: item.rate });
 }
 
 const SILENT_WAV =

@@ -25,6 +25,11 @@ export interface ActivityDef {
   titleClip: { clipId?: string; text: string; lang: Lang };
   /** Review item ids starting with this prefix (e.g. 'ar:') are reviewed by this activity. */
   reviewPrefix?: string;
+  /**
+   * A placement game: it opens by itself on the child's first visit to its area (until a SkillState
+   * for its skillId exists) and is not offered as a choice in the area or in today's plan.
+   */
+  placement?: boolean;
   component: FunctionComponent<ActivityProps>;
 }
 

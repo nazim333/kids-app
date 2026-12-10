@@ -15,7 +15,7 @@ const PICKS = 3;
 export function suggestPlan(areasEnabled: Record<string, boolean>, date: string): ActivityDef[] {
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
   const byArea = AREA_IDS.filter((a) => areasEnabled[a])
-    .map((a) => Object.values(registry).filter((d) => d.area === a))
+    .map((a) => Object.values(registry).filter((d) => d.area === a && !d.placement))
     .filter((list) => list.length > 0)
     .map((list) => list.map((_, i) => list[(i + day) % list.length]));
   if (byArea.length === 0) return [];
