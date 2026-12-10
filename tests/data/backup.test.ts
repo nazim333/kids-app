@@ -1,8 +1,8 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { all, defaultSettings, get, put } from '../../src/data/db';
-import { exportAll, importAll } from '../../src/data/backup';
+import { all, DB_VERSION, defaultSettings, get, put, STORE_NAMES, STORE_SINCE } from '../../src/data/db';
+import { exportAll, importAll, requiredStores } from '../../src/data/backup';
 import { mkProfile, wipe } from './helpers';
 
 async function bytesOf(b: Blob): Promise<number[]> {
@@ -100,6 +100,75 @@ describe('backup', () => {
     await wipe();
     expect(await importAll(file)).toEqual({ ok: true });
     expect((await get('settings', 'a'))?.voiceRate).toBe(0.9);
+  });
+
+  /** A backup written by hand the way a version 1 app wrote it (not by today's exportAll). */
+  function version1File(overrides: Record<string, unknown> = {}): Blob {
+    const areas = { arabic: true, english: false, math: true, logic: true, memory: true, write: true, color: true, quran: true, discover: true, stories: true };
+    const stores: Record<string, unknown> = {
+      profiles: [{ id: 'old', name: 'Old', photo: null, grade: 1, firstLang: 'ar', createdAt: 5 }],
+      settings: [{ profileId: 'old', dailyLimitMin: 20, areasEnabled: areas, voiceRate: 0.8, music: true, startLevels: { 'arabic.letters': 3 } }],
+      island: [{ profileId: 'old', placed: [{ pieceId: 'tree', x: 10, y: 20 }], inventory: [], stickers: [], activitiesDone: 4 }],
+      skills: [{ profileId: 'old', skillId: 'arabic.letters', level: 3, upStreak: 1, downStreak: 0 }],
+      reviews: [{ profileId: 'old', itemId: 'ar:ba', box: 2, due: '2026-12-01' }],
+      logs: [],
+      usage: [{ profileId: 'old', date: '2026-12-01', secondsUsed: 60, extraMin: 0 }],
+      plans: [],
+      audio: [],
+      ...overrides,
+    };
+    return new Blob([JSON.stringify({ app: 'kids-app', version: 1, exportedAt: '2026-12-01T10:00:00.000Z', stores })]);
+  }
+
+  it('imports a version 1 backup', async () => {
+    await put('profiles', mkProfile('gone'));
+    expect(await importAll(version1File())).toEqual({ ok: true });
+    expect((await all('profiles')).map((p) => p.id)).toEqual(['old']);
+    expect((await get('settings', 'old'))?.areasEnabled.english).toBe(false);
+    expect((await get('reviews', ['old', 'ar:ba']))?.box).toBe(2);
+    expect((await get('island', 'old'))?.activitiesDone).toBe(4);
+  });
+
+  it('refuses a backup from a newer app version, or with no version', async () => {
+    await put('profiles', mkProfile('keep'));
+    for (const version of [DB_VERSION + 1, 0, 1.5, '1', undefined]) {
+      const r = await importAll(new Blob([JSON.stringify({ app: 'kids-app', version, stores: {} })]));
+      expect(r, String(version)).toEqual({ ok: false, reason: 'bad-version' });
+    }
+    expect((await all('profiles')).map((p) => p.id)).toEqual(['keep']);
+  });
+
+  it('a settings row missing an area (added after the backup) gets the default for it', async () => {
+    const areas = { arabic: false, english: true, math: true, logic: true, memory: true, write: true, color: true, quran: true, discover: true };
+    const settings = [{ profileId: 'old', dailyLimitMin: 20, areasEnabled: areas, voiceRate: 0.8, music: true, startLevels: {} }];
+    expect(await importAll(version1File({ settings }))).toEqual({ ok: true });
+    const s = await get('settings', 'old');
+    expect(s?.areasEnabled.stories).toBe(true);
+    expect(s?.areasEnabled.arabic).toBe(false);
+    await wipe();
+    await refuses((st) => { st.settings = [{ ...settings[0], areasEnabled: { ...areas, stories: 'yes' } }]; });
+  });
+
+  it('a store the file version already had must be present; one added later may be missing', async () => {
+    expect(requiredStores(1)).toEqual(STORE_NAMES);
+    expect(requiredStores(1, { ...STORE_SINCE, audio: 2 })).not.toContain('audio');
+    // Version 1 file without its audio section: refused, data kept (a missing section never wipes data).
+    await put('audio', { clipId: 'mine', blob: new Blob([new Uint8Array([1])]) });
+    const noAudio = version1File();
+    const json = JSON.parse(await noAudio.text());
+    delete json.stores.audio;
+    expect(await importAll(new Blob([JSON.stringify(json)]))).toEqual({ ok: false, reason: 'damaged' });
+    expect(await all('audio')).toHaveLength(1);
+    // Had the audio store come with version 2, the same version 1 file imports with audio empty.
+    const saved = STORE_SINCE.audio;
+    STORE_SINCE.audio = 2;
+    try {
+      expect(await importAll(new Blob([JSON.stringify(json)]))).toEqual({ ok: true });
+      expect(await all('audio')).toHaveLength(0);
+      expect((await all('profiles')).map((p) => p.id)).toEqual(['old']);
+    } finally {
+      STORE_SINCE.audio = saved;
+    }
   });
 
   describe('write-phase failure', () => {

@@ -34,19 +34,75 @@ export const STORE_NAMES = Object.keys(STORE_KEYS) as StoreName[];
 /** Stores whose rows belong to a profile via `profileId`. */
 const PROFILE_STORES = STORE_NAMES.filter((s) => s !== 'profiles' && s !== 'audio');
 
+export const DB_NAME = 'kids-app';
+/** The database version. Raise it by one with every change of stores or indexes (and add an upgrade step). */
+export const DB_VERSION = 1;
+/**
+ * The database version that added each store. Backup import uses it: a file made at version N must
+ * hold every store with `since <= N`; only stores added after N may be missing from it (they start empty).
+ */
+export const STORE_SINCE: Record<StoreName, number> = {
+  profiles: 1, settings: 1, island: 1, skills: 1, reviews: 1, logs: 1, usage: 1, plans: 1, audio: 1,
+};
+
+/**
+ * Brings a database at `oldVersion` up to DB_VERSION, one step per version, keeping every row.
+ * Never recreate a store that exists: each step only adds what its version added.
+ */
+export function upgradeDb(db: IDBPDatabase<KidsDb>, oldVersion: number): void {
+  if (oldVersion < 1) {
+    for (const name of STORE_NAMES.filter((s) => STORE_SINCE[s] === 1)) {
+      const store = db.createObjectStore(name, { keyPath: STORE_KEYS[name] }) as unknown as IDBObjectStore;
+      if (name === 'reviews') store.createIndex('byDue', ['profileId', 'due']);
+      if (name === 'logs') store.createIndex('byProfile', 'profileId');
+    }
+  }
+  // Version 2 goes here, for example:
+  // if (oldVersion < 2) {
+  //   db.createObjectStore('gallery', { keyPath: 'id' });            // a new store (STORE_SINCE.gallery = 2)
+  //   tx.objectStore('logs').createIndex('byDate', 'startedAt');     // or a new index (pass the upgrade tx in)
+  // }
+}
+
 let dbPromise: Promise<IDBPDatabase<KidsDb>> | null = null;
 
+/**
+ * The shared connection, opened once. The cached promise is dropped when the open fails, when the
+ * browser closes the connection abnormally, and when a newer app version (another tab or a new
+ * service worker) needs to upgrade the database, so the next call opens it again.
+ */
 export function openDb(): Promise<IDBPDatabase<KidsDb>> {
-  dbPromise ??= openDB<KidsDb>('kids-app', 1, {
-    upgrade(db) {
-      for (const name of STORE_NAMES) {
-        const store = db.createObjectStore(name, { keyPath: STORE_KEYS[name] }) as unknown as IDBObjectStore;
-        if (name === 'reviews') store.createIndex('byDue', ['profileId', 'due']);
-        if (name === 'logs') store.createIndex('byProfile', 'profileId');
-      }
+  if (dbPromise) return dbPromise;
+  const opening: Promise<IDBPDatabase<KidsDb>> = openDB<KidsDb>(DB_NAME, DB_VERSION, {
+    upgrade(db, oldVersion) {
+      upgradeDb(db, oldVersion);
     },
+    blocked(currentVersion, blockedVersion) {
+      console.warn(`The database upgrade to version ${blockedVersion} waits for an older open copy (version ${currentVersion}) to close`);
+    },
+    blocking(currentVersion, blockedVersion) {
+      // A newer version wants to upgrade (or delete) the database: let it, and reopen on the next call.
+      console.warn(`Closing the database (version ${currentVersion}) so version ${blockedVersion ?? 'none'} can open it`);
+      if (dbPromise === opening) dbPromise = null;
+      void opening.then((db) => db.close(), () => undefined);
+    },
+    terminated() {
+      console.error('The database connection was closed unexpectedly; it will reopen on next use');
+      if (dbPromise === opening) dbPromise = null;
+    },
+  }).catch((err: unknown) => {
+    if (dbPromise === opening) dbPromise = null;
+    throw err;
   });
-  return dbPromise;
+  dbPromise = opening;
+  return opening;
+}
+
+/** Closes the shared connection (the next call to openDb opens it again). Rejects if it had failed to open. */
+export async function closeDb(): Promise<void> {
+  const p = dbPromise;
+  dbPromise = null;
+  if (p) (await p).close();
 }
 
 export async function get<S extends StoreName>(store: S, key: StoreKey<KidsDb, S>): Promise<StoreValue<KidsDb, S> | undefined> {

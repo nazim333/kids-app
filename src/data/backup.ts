@@ -1,5 +1,18 @@
-import { openDb, STORE_KEYS, STORE_NAMES, type StoreName } from './db';
+import { DB_VERSION, defaultSettings, openDb, STORE_KEYS, STORE_NAMES, STORE_SINCE, type StoreName } from './db';
 import { AREA_IDS } from './types';
+
+/**
+ * Which backup files import, and how (the file's `version` is the database version that wrote it):
+ * - A version above DB_VERSION (made by a newer app) is refused: 'bad-version'.
+ * - A store the file's version already had (STORE_SINCE[store] <= version) MUST be in the file. If it
+ *   is missing the file is 'damaged' and nothing changes: a missing section never wipes data silently.
+ * - A store added after the file's version may be missing: it imports as empty (that version never had it).
+ * - A settings row missing an area (an area added later) gets that area's default (on); every other
+ *   field, and every row of every store, is still checked.
+ */
+export function requiredStores(fileVersion: number, since: Record<StoreName, number> = STORE_SINCE): StoreName[] {
+  return STORE_NAMES.filter((s) => since[s] <= fileVersion);
+}
 
 type ImportResult = { ok: true } | { ok: false; reason: 'not-our-file' | 'bad-version' | 'damaged' };
 
@@ -50,7 +63,7 @@ export async function exportAll(): Promise<Blob> {
   const db = await openDb();
   const stores: Record<string, unknown> = {};
   for (const name of STORE_NAMES) stores[name] = await encode(await db.getAll(name));
-  const json = JSON.stringify({ app: 'kids-app', version: 1, exportedAt: new Date().toISOString(), stores });
+  const json = JSON.stringify({ app: 'kids-app', version: DB_VERSION, exportedAt: new Date().toISOString(), stores });
   return new Blob([json], { type: 'application/json' });
 }
 
@@ -86,6 +99,15 @@ const CHECKS: Record<StoreName, (r: Row) => boolean> = {
   audio: (r) => str(r.clipId) && isBlob(r.blob),
 };
 
+/** Fills areas a settings row does not mention (added after the backup was made) with their defaults. */
+function withDefaultAreas(row: unknown): unknown {
+  if (!obj(row) || !obj(row.areasEnabled)) return row;
+  const defaults = defaultSettings('').areasEnabled;
+  const areas: Row = { ...row.areasEnabled };
+  for (const a of AREA_IDS) if (!(a in areas)) areas[a] = defaults[a];
+  return { ...row, areasEnabled: areas };
+}
+
 function rowOk(row: unknown, store: StoreName): boolean {
   if (!obj(row)) return false;
   const kp = STORE_KEYS[store];
@@ -102,15 +124,21 @@ export async function importAll(file: Blob): Promise<ImportResult> {
     return { ok: false, reason: 'damaged' };
   }
   if (!obj(data) || data.app !== 'kids-app') return { ok: false, reason: 'not-our-file' };
-  if (data.version !== 1) return { ok: false, reason: 'bad-version' };
+  const version = data.version;
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 1 || version > DB_VERSION) {
+    return { ok: false, reason: 'bad-version' };
+  }
   if (!obj(data.stores)) return { ok: false, reason: 'damaged' };
 
+  const required = new Set(requiredStores(version));
   const decoded = {} as Record<StoreName, unknown[]>;
   try {
     for (const name of STORE_NAMES) {
-      const rows = data.stores[name];
+      let rows = data.stores[name];
+      if (rows === undefined && !required.has(name)) rows = []; // added after this file was made
       if (!Array.isArray(rows)) return { ok: false, reason: 'damaged' };
-      const dec = rows.map(decode);
+      let dec = rows.map(decode);
+      if (name === 'settings') dec = dec.map(withDefaultAreas);
       if (!dec.every((r) => rowOk(r, name))) return { ok: false, reason: 'damaged' };
       decoded[name] = dec;
     }
