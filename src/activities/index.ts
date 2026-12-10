@@ -4,6 +4,7 @@ import { ArabicSounds, SOUNDS_MAX_LEVEL } from './ArabicSounds';
 import { FORMS_MAX_LEVEL, LetterFormsMatch } from './LetterFormsMatch';
 import { TRACE_MAX_LEVEL, TRACE_PREFIX, TraceArabic, TraceDigits, TraceLatin } from './Tracing';
 import { MAX_GAME_LEVEL } from './levels';
+import { ListenDo } from './ListenDo';
 import { Pairs } from './Pairs';
 import { Sequence } from './Sequence';
 import { StopGo } from './StopGo';
@@ -55,4 +56,8 @@ register({
 register({
   id: 'focus.stopgo', area: 'memory', skillId: 'focus.stopgo', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F63A}',
   titleClip: { text: 'Stop and go', lang: 'en' }, component: StopGo,
+});
+register({
+  id: 'memory.listendo', area: 'memory', skillId: 'multistep.listen', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F442}',
+  titleClip: { text: 'Listen and do', lang: 'en' }, component: ListenDo,
 });

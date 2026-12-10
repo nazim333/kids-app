@@ -48,6 +48,17 @@ export function missingConfig(level: number): MissingConfig {
   };
 }
 
+export interface ListenDoConfig { steps: number; objects: number; move: boolean }
+
+/**
+ * Listen and do: 1 step (levels 1–2) up to 5 steps (levels 9–10) in a room of 8 (level 1) to 12
+ * (levels 9–10) objects; "put X on Y" joins tapping and colouring from level 3.
+ */
+export function listenDoConfig(level: number): ListenDoConfig {
+  const l = clampLevel(level);
+  return { steps: Math.ceil(l / 2), objects: Math.min(12, 8 + Math.floor((l - 1) / 2)), move: l >= 3 };
+}
+
 export interface StopGoConfig { durationSec: number; goRatio: number; speedMs: number }
 
 /** Stop and go: a 30..90 s game; fewer awake animals (75 % → 60 %) coming faster (1400 → 700 ms). */
