@@ -30,19 +30,32 @@ export async function loadLimitState(profileId: string): Promise<LimitState> {
   return limitState(usage ?? emptyUsage(profileId, today()), settings);
 }
 
-const warned = new Set<string>();
+const warnedKey = (profileId: string) => `kids.warned.${profileId}.${today()}`;
 
-/** Spoken once per child per day (until the app is reloaded). */
+/** Spoken once per child per day; remembered in localStorage so a reload does not repeat it (memory if storage fails). */
+const warnedMemory = new Set<string>();
 function warnOnce(profileId: string, rate: number): void {
-  const key = `${profileId}|${today()}`;
-  if (warned.has(key)) return;
-  warned.add(key);
+  const key = warnedKey(profileId);
+  if (warnedMemory.has(key)) return;
+  warnedMemory.add(key);
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+  } catch (err) {
+    console.error('Could not remember the time warning', err);
+  }
   void speak('Two more minutes, then we will finish.', 'en', { rate });
 }
 
-/** Adds the time that passed to today's usage every 10 s, only while the page is visible. Returns the stop function. */
+/** Test helper: forget the in-memory part of the warning dedupe (as after an app reload). */
+export function resetWarned(): void {
+  warnedMemory.clear();
+}
+
+/** Adds the time that passed to today's usage every 10 s, counting only the time the page was visible. Returns the stop function. */
 export function startUsageClock(profileId: string): () => void {
   let last = Date.now();
+  let wasVisible = document.visibilityState === 'visible';
   let stopped = false;
   let chain: Promise<void> = Promise.resolve();
 
@@ -54,28 +67,36 @@ export function startUsageClock(profileId: string): () => void {
     if (state === 'warning') warnOnce(profileId, settings.voiceRate);
   };
 
-  const tick = async () => {
+  /** Seconds of visible time since the last call (capped), then notes the page's current visibility. */
+  const account = (): { sec: number; date: string } => {
     const now = Date.now();
-    const elapsed = Math.min(Math.max((now - last) / 1000, 0), MAX_TICK_SEC);
+    const sec = wasVisible ? Math.min(Math.max((now - last) / 1000, 0), MAX_TICK_SEC) : 0;
     last = now;
-    const date = today(new Date(now));
-    let usage = await get('usage', [profileId, date]);
-    if (document.visibilityState === 'visible' && elapsed > 0) {
-      usage = { ...(usage ?? emptyUsage(profileId, date)), secondsUsed: (usage?.secondsUsed ?? 0) + elapsed };
-      await put('usage', usage);
-    }
-    await evaluate(usage);
+    wasVisible = document.visibilityState === 'visible';
+    return { sec, date: today(new Date(now)) };
   };
 
-  const run = () => {
-    chain = chain.then(tick).catch((err) => console.error('Could not record play time', err));
+  const record = ({ sec, date }: { sec: number; date: string }) => {
+    chain = chain.then(async () => {
+      let usage = await get('usage', [profileId, date]);
+      if (stopped) return;
+      if (sec > 0) {
+        usage = { ...(usage ?? emptyUsage(profileId, date)), secondsUsed: (usage?.secondsUsed ?? 0) + sec };
+        await put('usage', usage);
+      }
+      await evaluate(usage);
+    }).catch((err) => console.error('Could not record play time', err));
   };
 
   chain = chain.then(async () => evaluate(await get('usage', [profileId, today()])))
     .catch((err) => console.error('Could not read play time', err));
-  const timer = setInterval(run, TICK_MS);
+  const timer = setInterval(() => record(account()), TICK_MS);
+  // Credit the time up to the moment the page was shown or hidden, so only visible time counts.
+  const onVisibility = () => record(account());
+  document.addEventListener('visibilitychange', onVisibility);
   return () => {
     stopped = true;
     clearInterval(timer);
+    document.removeEventListener('visibilitychange', onVisibility);
   };
 }
