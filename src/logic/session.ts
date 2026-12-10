@@ -56,15 +56,17 @@ export async function completeActivity(
     writes.push({ store: 'skills', value: nextSkill(skill, r.correct / r.total >= GOOD_RATIO, def.maxLevel) });
   }
 
-  const reviews = new Map<string, ReviewItem | undefined>();
+  // One review step per item per activity: the same item can be answered more than once (warm-up
+  // answers are merged in, and a lesson can ask again). It counts as right only if every answer was.
+  const answers = new Map<string, boolean>();
+  for (const { itemId, correct } of r.itemResults) answers.set(itemId, (answers.get(itemId) ?? true) && correct);
   let masteredItemId: string | undefined;
-  for (const { itemId, correct } of r.itemResults) {
-    const before = reviews.has(itemId) ? reviews.get(itemId) : await get('reviews', [profileId, itemId]);
+  for (const [itemId, correct] of answers) {
+    const before: ReviewItem | undefined = await get('reviews', [profileId, itemId]);
     const after = scheduleReview(before, profileId, itemId, correct, on);
     if (after.box === 4 && (before?.box ?? 0) < 4) masteredItemId ??= itemId;
-    reviews.set(itemId, after);
+    writes.push({ store: 'reviews', value: after });
   }
-  for (const value of reviews.values()) writes.push({ store: 'reviews', value });
 
   const before = (await get('island', profileId)) ?? emptyIsland(profileId);
   const counted: IslandState = { ...before, activitiesDone: before.activitiesDone + 1 };

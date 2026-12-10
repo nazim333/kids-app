@@ -49,6 +49,24 @@ describe('session', () => {
     expect(log.wrongItemIds).toEqual(['n:1', 'n:1']);
   });
 
+  it('an item answered right in the warm-up and again in the lesson moves up one box only', async () => {
+    const on = today(new Date(1000));
+    await put('reviews', { profileId: 'p', itemId: 'n:1', box: 1, due: on });
+    const r = { correct: 1, total: 1, itemResults: [{ itemId: 'n:1', correct: true }, { itemId: 'n:1', correct: true }] };
+    await completeActivity('p', def, r, 0, 1000);
+    expect((await get('reviews', ['p', 'n:1']))?.box).toBe(2);
+  });
+
+  it('an item answered right once and wrong once in one activity goes back to box 0', async () => {
+    const on = today(new Date(1000));
+    for (const pair of [[true, false], [false, true]]) {
+      await put('reviews', { profileId: 'p', itemId: 'n:1', box: 2, due: on });
+      const r = { correct: 1, total: 2, itemResults: pair.map((correct) => ({ itemId: 'n:1', correct })) };
+      await completeActivity('p', def, r, 0, 1000);
+      expect((await get('reviews', ['p', 'n:1']))?.box, String(pair)).toBe(0);
+    }
+  });
+
   it('a poor result counts as not correct for the skill', async () => {
     await completeActivity('p', def, { correct: 3, total: 5, itemResults: [] }, 0, 1000);
     expect(await get('skills', ['p', 'math.count'])).toMatchObject({ level: 1, upStreak: 0, downStreak: 1 });
