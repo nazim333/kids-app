@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { go, screen } from '../../src/app';
-import { defaultSettings, get, putMany } from '../../src/data/db';
+import { all, defaultSettings, get, putMany } from '../../src/data/db';
 import { register, registry, type ActivityProps } from '../../src/activities/types';
 import { resetSessions } from '../../src/logic/session';
 import { wipe } from '../data/helpers';
@@ -14,14 +14,11 @@ import { ActivityHost } from '../../src/screens/ActivityHost';
 
 function Dummy(p: ActivityProps) {
   const ids = p.reviewItemIds ?? ['d:new'];
+  const result = () => ({ correct: ids.length, total: ids.length, itemResults: ids.map((itemId) => ({ itemId, correct: true })) });
   return (
     <div data-dummy data-review={(p.reviewItemIds ?? []).join(',')}>
-      <button
-        data-finish
-        onClick={() => p.onDone({ correct: ids.length, total: ids.length, itemResults: ids.map((itemId) => ({ itemId, correct: true })) })}
-      >
-        finish
-      </button>
+      <button data-finish onClick={() => p.onDone(result())}>finish</button>
+      <button data-double onClick={() => { p.onDone(result()); p.onDone(result()); }}>double</button>
     </div>
   );
 }
@@ -39,6 +36,36 @@ describe('activity host', () => {
   afterEach(() => {
     cleanup();
     delete registry.dummy;
+    delete registry.dummy2;
+  });
+
+  it('onDone called twice in the same tick counts once, in the warm-up and in the activity', async () => {
+    register({ ...registry.dummy, id: 'dummy2', skillId: 'math.dummy2', reviewPrefix: 'e:' });
+    await putMany([
+      { store: 'settings', value: defaultSettings('p') },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'd:1', box: 0, due: '2000-01-01' } },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'e:1', box: 0, due: '2000-01-01' } },
+    ]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).not.toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-review')).toBe('d:1');
+
+    fireEvent.click(container.querySelector('[data-double]')!);
+    // The second warm-up group is shown, not skipped.
+    await waitFor(() => expect(container.querySelector('[data-dummy]')!.getAttribute('data-review')).toBe('e:1'));
+    expect(container.querySelector('[data-warmup]')).not.toBeNull();
+    fireEvent.click(container.querySelector('[data-finish]')!);
+
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).toBeNull());
+    fireEvent.click(container.querySelector('[data-double]')!);
+    await waitFor(() => expect(container.querySelector('[data-celebrate]')).not.toBeNull());
+    await new Promise((r) => setTimeout(r, 50));
+
+    expect((await all('logs')).length).toBe(1);
+    expect((await get('island', 'p'))?.activitiesDone).toBe(1);
+    expect(await get('skills', ['p', 'math.dummy'])).toMatchObject({ upStreak: 1 });
+    expect((await get('reviews', ['p', 'd:1']))?.box).toBe(1);
+    expect((await get('reviews', ['p', 'e:1']))?.box).toBe(1);
   });
 
   it('activity host shows the warm-up first when review items are due, then the chosen activity, then the celebration with piece choices', async () => {

@@ -35,9 +35,24 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
   const startedAt = useRef(0);
   /** This app session's activity count for the child, noted when the activity was saved. */
   const sessionCount = useRef(0);
+  /**
+   * The one step that may still report a result ('warm-0', 'play', 'celebrate'), cleared on the first report.
+   * A ref, not state, so a double tap calling onDone twice in the same tick is ignored the second time.
+   */
+  const step = useRef<string | null>(null);
+  const claim = (name: string) => {
+    if (step.current !== name) return false;
+    step.current = null;
+    return true;
+  };
 
+  const startWarmUp = (index: number) => {
+    step.current = `warm-${index}`;
+    setPhase({ k: 'warmup', index });
+  };
   const startPlay = () => {
     startedAt.current = Date.now();
+    step.current = 'play';
     setPhase({ k: 'play' });
   };
 
@@ -49,6 +64,7 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
       return;
     }
     setPhase({ k: 'loading' });
+    step.current = null;
     warmResults.current = [];
     (async () => {
       const [settings, level, due] = await Promise.all([
@@ -67,7 +83,7 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
         setup.current = s;
         if (s.warmUps.length > 0) {
           void speak("Let's warm up!", 'en', { rate: s.rate });
-          setPhase({ k: 'warmup', index: 0 });
+          startWarmUp(0);
         } else startPlay();
       })
       .catch((err) => {
@@ -78,19 +94,21 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
   }, [profileId, activityId, attempt]);
 
   const onWarmUpDone = (index: number, r: ActivityResult) => {
+    if (!claim(`warm-${index}`)) return;
     warmResults.current = [...warmResults.current, ...r.itemResults];
-    if (index + 1 < setup.current.warmUps.length) setPhase({ k: 'warmup', index: index + 1 });
+    if (index + 1 < setup.current.warmUps.length) startWarmUp(index + 1);
     else startPlay();
   };
 
   const onPlayDone = (r: ActivityResult) => {
-    if (!def) return;
+    if (!def || !claim('play')) return;
     setPhase({ k: 'saving' });
     // Warm-up answers are saved with this activity (one transaction); they do not change its score.
     const merged = { ...r, itemResults: [...warmResults.current, ...r.itemResults] };
     completeActivity(profileId, def, merged, startedAt.current, Date.now())
       .then((out) => {
         sessionCount.current = noteActivityDone(profileId);
+        step.current = 'celebrate';
         setPhase({ k: 'celebrate', choices: out.newPieceChoices, stickers: out.stickers, bonus: out.planBonus, busy: false });
       })
       .catch((err) => {
@@ -105,7 +123,7 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
   };
 
   const onPick = (pieceId: string | null) => {
-    if (phase.k !== 'celebrate' || phase.busy) return;
+    if (phase.k !== 'celebrate' || !claim('celebrate')) return;
     setPhase({ ...phase, busy: true });
     (pieceId ? choosePiece(profileId, pieceId) : Promise.resolve())
       .then(afterReward)
