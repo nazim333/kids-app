@@ -6,15 +6,31 @@ import { Avatar } from '../ui/Avatar';
 
 export function WhoIsPlaying() {
   const [profiles, setProfiles] = useState<Profile[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let alive = true;
+    setFailed(false);
     all('profiles')
       .then((p) => alive && setProfiles(p.sort((a, b) => a.createdAt - b.createdAt)))
-      .catch(() => alive && setProfiles([]));
+      .catch((err) => {
+        console.error('Could not load profiles', err);
+        if (alive) setFailed(true);
+      });
     return () => { alive = false; };
-  }, []);
+  }, [attempt]);
 
+  if (failed) {
+    return (
+      <div data-screen="who" data-error style={{ padding: '24px', textAlign: 'center' }}>
+        <h1 style={{ fontSize: '36px' }}>Something went wrong. Please ask a grown-up.</h1>
+        <button data-retry onClick={() => setAttempt((n) => n + 1)} style={{ fontSize: '28px' }}>
+          Try again
+        </button>
+      </div>
+    );
+  }
   if (profiles === null) return <div data-screen="who" />;
 
   const addChild = () => go({ name: 'profileEdit' });

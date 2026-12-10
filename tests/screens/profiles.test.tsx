@@ -1,13 +1,23 @@
-import { fireEvent, render, screen as rtl, waitFor } from '@testing-library/preact';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen as rtl, waitFor } from '@testing-library/preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { go, screen } from '../../src/app';
 import type { Profile } from '../../src/data/types';
 
-const store = vi.hoisted(() => ({ profiles: [] as unknown[], puts: [] as { store: string; value: any }[] }));
+const store = vi.hoisted(() => ({
+  profiles: [] as unknown[],
+  puts: [] as { store: string; value: any }[],
+  existing: undefined as unknown,
+  failAll: false,
+  failGet: false,
+  failPut: false,
+}));
 vi.mock('../../src/data/db', () => ({
-  all: vi.fn(async () => store.profiles),
-  get: vi.fn(async () => undefined),
-  put: vi.fn(async (s: string, value: unknown) => { store.puts.push({ store: s, value }); }),
+  all: vi.fn(async () => { if (store.failAll) throw new Error('boom'); return store.profiles; }),
+  get: vi.fn(async () => { if (store.failGet) throw new Error('boom'); return store.existing; }),
+  putMany: vi.fn(async (entries: { store: string; value: unknown }[]) => {
+    if (store.failPut) throw new Error('boom');
+    for (const e of entries) store.puts.push(e as { store: string; value: any });
+  }),
   defaultSettings: (profileId: string) => ({ profileId, dailyLimitMin: 30 }),
 }));
 vi.mock('../../src/ui/photo', () => ({
@@ -22,10 +32,16 @@ const mk = (id: string, name: string, photo: Blob | null): Profile => ({
 });
 
 describe('profiles', () => {
+  afterEach(cleanup);
   beforeEach(() => {
     go({ name: 'who' });
     store.profiles = [];
     store.puts = [];
+    store.existing = undefined;
+    store.failAll = false;
+    store.failGet = false;
+    store.failPut = false;
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     URL.createObjectURL = vi.fn(() => 'blob:fake');
     URL.revokeObjectURL = vi.fn();
   });
@@ -74,5 +90,73 @@ describe('profiles', () => {
     expect(store.puts.find((x) => x.store === 'island')!.value).toEqual({
       profileId: p.id, placed: [], inventory: [], stickers: [], activitiesDone: 0,
     });
+  });
+
+  it('who screen shows an error with retry (no plus) when loading fails', async () => {
+    store.failAll = true;
+    const { container } = render(<WhoIsPlaying />);
+    await waitFor(() => expect(container.querySelector('[data-error]')).not.toBeNull());
+    expect(container.querySelector('[data-add-profile]')).toBeNull();
+    store.failAll = false;
+    store.profiles = [mk('a', 'Lina', null)];
+    fireEvent.click(container.querySelector('[data-retry]')!);
+    await rtl.findByText('Lina');
+  });
+
+  it('edit mode loads the profile, saves with same id and createdAt, without rewriting settings/island', async () => {
+    store.existing = mk('a', 'Lina', null);
+    go({ name: 'profileEdit', profileId: 'a' });
+    const { container } = render(<ProfileEdit />);
+    const input = container.querySelector('input[type="text"]') as HTMLInputElement;
+    await waitFor(() => expect(input.value).toBe('Lina'));
+    fireEvent.input(input, { target: { value: 'Lina B' } });
+    fireEvent.click(container.querySelector('[data-save]')!);
+    await waitFor(() => expect(screen.value).toEqual({ name: 'who' }));
+    expect(store.puts.map((x) => x.store)).toEqual(['profiles']);
+    const p = store.puts[0].value as Profile;
+    expect(p.id).toBe('a');
+    expect(p.name).toBe('Lina B');
+    expect(p.createdAt).toBe(1);
+  });
+
+  it('cancel returns to the who screen without saving', () => {
+    go({ name: 'profileEdit' });
+    const { container } = render(<ProfileEdit />);
+    fireEvent.click(container.querySelector('[data-cancel]')!);
+    expect(screen.value).toEqual({ name: 'who' });
+    expect(store.puts).toEqual([]);
+  });
+
+  it('edit mode shows an error and cannot save when the profile fails to load', async () => {
+    store.failGet = true;
+    go({ name: 'profileEdit', profileId: 'a' });
+    const { container } = render(<ProfileEdit />);
+    await waitFor(() => expect(container.querySelector('[data-error]')).not.toBeNull());
+    expect(container.querySelector('[data-save]')).toBeNull();
+    expect(store.puts).toEqual([]);
+  });
+
+  it('a failed save shows feedback and re-enables the save button', async () => {
+    store.failPut = true;
+    go({ name: 'profileEdit' });
+    const { container } = render(<ProfileEdit />);
+    fireEvent.input(container.querySelector('input[type="text"]')!, { target: { value: 'Lina' } });
+    const save = container.querySelector('[data-save]') as HTMLButtonElement;
+    fireEvent.click(save);
+    await waitFor(() => expect(container.querySelector('[data-message]')).not.toBeNull());
+    expect(save.disabled).toBe(false);
+    expect(screen.value).toEqual({ name: 'profileEdit' });
+  });
+
+  it('a photo that cannot be processed shows a message and keeps the previous photo', async () => {
+    const { resizePhoto } = await import('../../src/ui/photo');
+    vi.mocked(resizePhoto).mockRejectedValueOnce(new Error('bad heic'));
+    go({ name: 'profileEdit' });
+    const { container } = render(<ProfileEdit />);
+    fireEvent.change(container.querySelector('input[type="file"]')!, {
+      target: { files: [new File(['x'], 'p.heic')] },
+    });
+    await waitFor(() => expect(container.querySelector('[data-message]')).not.toBeNull());
+    expect(container.querySelector('img')).toBeNull();
   });
 });

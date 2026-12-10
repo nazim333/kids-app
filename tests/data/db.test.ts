@@ -1,11 +1,20 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { all, defaultSettings, deleteProfileData, get, put } from '../../src/data/db';
+import { all, defaultSettings, deleteProfileData, get, put, putMany } from '../../src/data/db';
 import { mkProfile, wipe } from './helpers';
 
 describe('db', () => {
   beforeEach(wipe);
+
+  it('putMany writes rows to several stores in one go', async () => {
+    await putMany([
+      { store: 'profiles', value: mkProfile('z') },
+      { store: 'settings', value: defaultSettings('z') },
+    ]);
+    expect((await get('profiles', 'z'))?.name).toBe('z');
+    expect((await get('settings', 'z'))?.profileId).toBe('z');
+  });
 
   it('put then get returns the profile', async () => {
     await put('profiles', mkProfile('a'));

@@ -55,6 +55,14 @@ export async function get<S extends StoreName>(store: S, key: StoreKey<KidsDb, S
 export async function put<S extends StoreName>(store: S, value: StoreValue<KidsDb, S>): Promise<void> {
   await (await openDb()).put(store, value);
 }
+/** Writes several rows (possibly in different stores) in one transaction: all or nothing. */
+export async function putMany(entries: { store: StoreName; value: unknown }[]): Promise<void> {
+  const db = await openDb();
+  const names = [...new Set(entries.map((e) => e.store))];
+  const tx = db.transaction(names, 'readwrite');
+  for (const e of entries) void (tx.objectStore(e.store) as unknown as IDBObjectStore).put(e.value);
+  await tx.done;
+}
 export async function del<S extends StoreName>(store: S, key: StoreKey<KidsDb, S>): Promise<void> {
   await (await openDb()).delete(store, key);
 }
