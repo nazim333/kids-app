@@ -6,7 +6,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "clips": "node scripts/build-clips.mjs"
   },
   "type": "module",
   "dependencies": {
@@ -22,6 +23,7 @@
     "@testing-library/preact": "^3.2.6",
     "fake-indexeddb": "^6.2.9",
     "happy-dom": "^21.0.4",
+    "mpg123-decoder": "^1.0.3",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vite-plugin-pwa": "^2.0.0",

@@ -16,6 +16,12 @@ if (import.meta.env.DEV && location.hash.startsWith('#/dev/strokes')) {
     ({ DevStrokes }) => render(<DevStrokes />, root),
     (err) => console.error('Could not open the strokes dev page', err),
   );
+} else if (import.meta.env.DEV && location.hash.startsWith('#/dev/clips')) {
+  // Dev-only page to listen to every bundled clip and tick the bad ones; dropped from production builds.
+  import('./dev/DevClips').then(
+    ({ DevClips }) => render(<DevClips />, root),
+    (err) => console.error('Could not open the clips dev page', err),
+  );
 } else {
   registerSW({ immediate: true });
   render(<App />, root);
