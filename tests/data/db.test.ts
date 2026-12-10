@@ -1,4 +1,4 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { all, defaultSettings, deleteProfileData, get, put } from '../../src/data/db';

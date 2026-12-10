@@ -1,4 +1,4 @@
-﻿import { openDB, type DBSchema, type IDBPDatabase, type StoreNames, type StoreValue, type StoreKey } from 'idb';
+import { openDB, type DBSchema, type IDBPDatabase, type StoreNames, type StoreValue, type StoreKey } from 'idb';
 import {
   AREA_IDS, type ActivityLog, type AudioOverride, type ChildSettings, type DayPlan,
   type IslandState, type Profile, type ReviewItem, type SkillState, type UsageDay,

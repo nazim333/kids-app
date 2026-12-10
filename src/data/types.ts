@@ -1,4 +1,4 @@
-﻿export type Lang = 'en' | 'ar';
+export type Lang = 'en' | 'ar';
 export type AreaId =
   | 'arabic' | 'english' | 'math' | 'logic' | 'memory'
   | 'write' | 'color' | 'quran' | 'discover' | 'stories';

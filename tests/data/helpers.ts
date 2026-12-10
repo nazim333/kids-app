@@ -1,4 +1,4 @@
-﻿import { openDb } from '../../src/data/db';
+import { openDb } from '../../src/data/db';
 import type { Profile } from '../../src/data/types';
 
 export const mkProfile = (id: string, photo: Blob | null = null): Profile => ({

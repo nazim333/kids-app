@@ -1,7 +1,7 @@
-﻿// @vitest-environment node
+// @vitest-environment node
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { all, get, put } from '../../src/data/db';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { all, defaultSettings, get, put } from '../../src/data/db';
 import { exportAll, importAll } from '../../src/data/backup';
 import { mkProfile, wipe } from './helpers';
 
@@ -48,6 +48,72 @@ describe('backup', () => {
     expect(await importAll(new Blob([JSON.stringify({ app: 'kids-app', version: 1, stores: { profiles: 'x' } })]))).toEqual({ ok: false, reason: 'damaged' });
     expect((await all('profiles')).map((p) => p.id)).toEqual(['keep']);
   });
-});
 
+  it('round-trips a blob whose MIME type has parameters', async () => {
+    const type = 'audio/webm;codecs=opus';
+    await put('audio', { clipId: 'c', blob: new Blob([new Uint8Array([5, 6, 7])], { type }) });
+    const file = await exportAll();
+    await wipe();
+    expect(await importAll(file)).toEqual({ ok: true });
+    const b = (await get('audio', 'c'))!.blob;
+    expect(b.type).toBe(type);
+    expect(await bytesOf(b)).toEqual([5, 6, 7]);
+  });
 
+  async function refuses(mutate: (stores: Record<string, any>) => void) {
+    await put('profiles', mkProfile('keep'));
+    const json = JSON.parse(await (await exportAll()).text());
+    mutate(json.stores);
+    const r = await importAll(new Blob([JSON.stringify(json)]));
+    expect(r).toEqual({ ok: false, reason: 'damaged' });
+    expect((await all('profiles')).map((p) => p.id)).toEqual(['keep']);
+  }
+
+  it('refuses a file with missing store sections and keeps data', async () => {
+    await put('profiles', mkProfile('keep'));
+    const r = await importAll(new Blob([JSON.stringify({ app: 'kids-app', version: 1, stores: {} })]));
+    expect(r).toEqual({ ok: false, reason: 'damaged' });
+    expect((await all('profiles')).map((p) => p.id)).toEqual(['keep']);
+    await refuses((s) => { delete s.audio; });
+  });
+
+  it('refuses rows with missing or wrong-typed fields', async () => {
+    await refuses((s) => { s.profiles = [{ id: 'x', name: 'x', photo: 'nope', grade: 1, firstLang: 'en', createdAt: 1 }]; });
+    await refuses((s) => { s.settings = [{ profileId: 'x', dailyLimitMin: 30, voiceRate: 0.9, music: true, startLevels: {} }]; });
+    await refuses((s) => { s.reviews = [{ profileId: 'x', itemId: 'i', box: 1, due: 20260101 }]; });
+    await refuses((s) => { s.reviews = [{ profileId: 'x', itemId: 'i', box: 7, due: '2026-01-01' }]; });
+  });
+
+  it('accepts a full valid settings row', async () => {
+    await put('settings', defaultSettings('a'));
+    const file = await exportAll();
+    await wipe();
+    expect(await importAll(file)).toEqual({ ok: true });
+    expect((await get('settings', 'a'))?.voiceRate).toBe(0.9);
+  });
+
+  describe('write-phase failure', () => {
+    afterEach(() => vi.restoreAllMocks());
+    it('leaves existing data untouched and does not leak a rejection', async () => {
+      await put('profiles', mkProfile('keep'));
+      await put('settings', defaultSettings('keep'));
+      const file = await exportAll();
+      await put('profiles', mkProfile('extra'));
+      const orig = IDBObjectStore.prototype.put;
+      let n = 0;
+      vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, ...a: [unknown, IDBValidKey?]) {
+        if (++n === 2) throw new Error('boom');
+        return orig.apply(this, a);
+      });
+      const unhandled: unknown[] = [];
+      const h = (e: unknown) => unhandled.push(e);
+      process.on('unhandledRejection', h);
+      expect(await importAll(file)).toEqual({ ok: false, reason: 'damaged' });
+      await new Promise((r) => setTimeout(r, 20));
+      process.off('unhandledRejection', h);
+      vi.restoreAllMocks();
+      expect(unhandled).toEqual([]);
+      expect((await all('profiles')).map((p) => p.id).sort()).toEqual(['extra', 'keep']);
+      expect(await all('settings')).toHaveLength(1);
+    });
+  });});
