@@ -76,6 +76,8 @@ describe('profiles', () => {
     const { container } = render(<ProfileEdit />);
     fireEvent.input(container.querySelector('input[type="text"]')!, { target: { value: 'Lina' } });
     fireEvent.change(container.querySelector('select')!, { target: { value: 'ar' } });
+    fireEvent.click(container.querySelector('[data-gender="girl"]')!);
+    expect(container.querySelector('[data-gender="girl"]')!.getAttribute('aria-pressed')).toBe('true');
     const file = new File(['big'], 'p.jpg', { type: 'image/jpeg' });
     fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } });
     await waitFor(() => expect(container.querySelector('img')).not.toBeNull());
@@ -84,6 +86,7 @@ describe('profiles', () => {
     const p = store.puts.find((x) => x.store === 'profiles')!.value as Profile;
     expect(p.name).toBe('Lina');
     expect(p.firstLang).toBe('ar');
+    expect(p.gender).toBe('girl');
     expect(p.photo?.type).toBe('image/jpeg');
     expect(p.grade).toBe(1);
     expect(store.puts.some((x) => x.store === 'settings' && x.value.profileId === p.id)).toBe(true);

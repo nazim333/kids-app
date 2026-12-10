@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { go, screen } from '../app';
 import { defaultSettings, get, putMany } from '../data/db';
-import type { IslandState, Lang, Profile } from '../data/types';
+import type { Gender, IslandState, Lang, Profile } from '../data/types';
 import { Avatar } from '../ui/Avatar';
 import { resizePhoto } from '../ui/photo';
 
@@ -13,6 +13,7 @@ export function ProfileEdit() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [name, setName] = useState('');
   const [firstLang, setFirstLang] = useState<Lang>('en');
+  const [gender, setGender] = useState<Gender | undefined>(undefined);
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -29,6 +30,7 @@ export function ProfileEdit() {
         setExisting(p);
         setName(p.name);
         setFirstLang(p.firstLang);
+        setGender(p.gender);
         setPhoto(p.photo);
       })
       .catch((err) => {
@@ -60,6 +62,7 @@ export function ProfileEdit() {
       const id = existing?.id ?? crypto.randomUUID();
       const profile: Profile = {
         id, name: trimmed, photo, grade: 1, firstLang, createdAt: existing?.createdAt ?? Date.now(),
+        ...(gender ? { gender } : {}),
       };
       const entries: { store: 'profiles' | 'settings' | 'island'; value: unknown }[] = [
         { store: 'profiles', value: profile },
@@ -113,6 +116,17 @@ export function ProfileEdit() {
           <option value="ar">Arabic</option>
         </select>
       </label>
+      <div role="group" aria-label="Boy or girl" style={{ display: 'flex', gap: '24px', justifyContent: 'center', margin: '16px 0' }}>
+        {([['boy', '\u{1F466}', 'Boy'], ['girl', '\u{1F467}', 'Girl']] as const).map(([g, emoji, label]) => (
+          <button key={g} type="button" data-gender={g} aria-label={label} aria-pressed={gender === g} onClick={() => setGender(g)}
+            style={{
+              width: '110px', height: '110px', fontSize: '64px', borderRadius: '24px', cursor: 'pointer',
+              border: gender === g ? '8px solid #2a9d8f' : '4px solid #ccc', background: gender === g ? '#d8f3dc' : '#fff',
+            }}>
+            {emoji}
+          </button>
+        ))}
+      </div>
       {message && <p data-message role="alert" style={{ fontSize: '24px', color: '#b00020' }}>{message}</p>}
       <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
         <button data-cancel onClick={() => go({ name: 'who' })} style={{ fontSize: '24px' }}>Cancel</button>

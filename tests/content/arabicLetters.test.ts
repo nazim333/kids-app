@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ARABIC_LETTERS, nextLessonLetter, practiceLetters, spokenWord, syllable, unlockedLetterIds,
+  ARABIC_LETTERS, englishName, nextLessonLetter, practiceLetters, spokenWord, syllable, unlockedLetterIds,
 } from '../../src/content/arabicLetters';
 
-const ZWJ = '‍';
+const ZWJ = '\u200D';
 const IDS = [
   'alif', 'ba', 'ta', 'tha', 'jim', 'ha', 'kha', 'dal', 'dhal', 'ra', 'zay', 'sin', 'shin', 'sad',
   'dad', 'taa', 'zaa', 'ayn', 'ghayn', 'fa', 'qaf', 'kaf', 'lam', 'mim', 'nun', 'haa', 'waw', 'ya',
 ];
 const BASE = /[ء-ي]/;
-const MARK = /[ً-ْ]/;
+const MARK = /[\u064B-\u0652]/;
 
 /**
  * Every letter carries a haraka, except long-vowel letters: alif (not first), alif maqsura,
@@ -75,6 +75,15 @@ describe('Arabic letters', () => {
         expect(l.forms.medial).toBe(ZWJ + l.char);
       }
     }
+  });
+
+  it('every letter has a distinct English name for speech (ح Haa / ه Ha, ط Taa / ت Ta)', () => {
+    const names = ARABIC_LETTERS.map(englishName);
+    expect(new Set(names.map((n) => n.toLowerCase())).size).toBe(28);
+    for (const n of names) expect(n).toMatch(/^[A-Za-z]+$/);
+    const en = (id: string) => englishName(ARABIC_LETTERS.find((l) => l.id === id)!);
+    expect(en('ha')).not.toBe(en('haa'));
+    expect(en('ta')).not.toBe(en('taa'));
   });
 
   it('look-alike shape family ب ت ث ن ي shares one group', () => {

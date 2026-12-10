@@ -7,7 +7,12 @@ export const AREA_IDS: AreaId[] = [
   'arabic', 'english', 'math', 'logic', 'memory', 'write', 'color', 'quran', 'discover', 'stories',
 ];
 
-export interface Profile { id: string; name: string; photo: Blob | null; grade: 1; firstLang: Lang; createdAt: number }
+export type Gender = 'boy' | 'girl';
+export interface Profile {
+  id: string; name: string; photo: Blob | null; grade: 1; firstLang: Lang; createdAt: number;
+  /** Picks the Arabic word forms used to address the child (أَحْسَنْتَ / أَحْسَنْتِ). Unknown → boy forms. */
+  gender?: Gender;
+}
 export interface ChildSettings {
   profileId: string;
   dailyLimitMin: number;

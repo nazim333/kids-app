@@ -9,6 +9,7 @@ import {
   atMost, choiceStyle, instruction, nameClip, nameEn, nextStyle, praise, Progress, ReplayButton, useArabicSetup,
   useVoice, type Utt,
 } from './arabicKit';
+import type { Gender } from '../data/types';
 import type { ActivityProps, ActivityResult } from './types';
 
 export const LESSON_MAX_LEVEL = 5;
@@ -43,16 +44,16 @@ function newLessonQuestions(l: ArabicLetter, level: number): Question[] {
   ];
 }
 
-function questionIntro(q: Question, level: number): Utt[] {
+function questionIntro(q: Question, level: number, g?: Gender): Utt[] {
   const name = nameEn(q.letter);
   return q.k === 'pic'
-    ? [...instruction(level, 'touch', `Which picture starts with ${name}?`), nameClip(q.letter)]
-    : [...instruction(level, 'touch', `Find ${name}!`), nameClip(q.letter)];
+    ? [...instruction(level, 'touch', `Which picture starts with ${name}?`, g), nameClip(q.letter)]
+    : [...instruction(level, 'touch', `Find ${name}!`, g), nameClip(q.letter)];
 }
 
-function letterIntro(l: ArabicLetter, level: number): Utt[] {
+function letterIntro(l: ArabicLetter, level: number, g?: Gender): Utt[] {
   return [
-    ...instruction(level, 'listen', `This is ${nameEn(l)}.`),
+    ...instruction(level, 'listen', `This is ${nameEn(l)}.`, g),
     nameClip(l),
     ...HARAKAT.map((h): Utt => ({ clipId: `ar-sound-${l.id}-${h}`, text: syllable(l.id, h), lang: 'ar' })),
   ];
@@ -89,11 +90,11 @@ export function ArabicLetterLesson({ profileId, level, reviewItemIds, onDone }: 
       const questions = review.map((l): Question => ({ k: 'find', letter: l, options: findOptions(l, level) }));
       setPlan({ letter: null, questions });
       setQi(0);
-      if (questions.length > 0) void play(questionIntro(questions[0], level));
+      if (questions.length > 0) void play(questionIntro(questions[0], level, setup.gender));
     } else {
       const l = nextLessonLetter(setup.boxes);
       setPlan({ letter: l, questions: newLessonQuestions(l, level) });
-      void play(letterIntro(l, level));
+      void play(letterIntro(l, level, setup.gender));
     }
   }, [setup]);
 
@@ -119,12 +120,13 @@ export function ArabicLetterLesson({ profileId, level, reviewItemIds, onDone }: 
 
   if (failed) return <LoadError screen="arabic-lesson" onRetry={retry} />;
   if (!setup || !plan) return <div data-loading />;
+  const g = setup.gender;
 
   const goTo = (next: number, before: Utt[]) => {
     setWrong([]);
     if (next < plan.questions.length) {
       setQi(next);
-      void play([...before, ...questionIntro(plan.questions[next], level)]);
+      void play([...before, ...questionIntro(plan.questions[next], level, g)]);
     } else {
       finished.current = true;
       void atMost(play(before), 3000).then(report);
@@ -136,16 +138,19 @@ export function ArabicLetterLesson({ profileId, level, reviewItemIds, onDone }: 
     if (pickedId === q.letter.id) {
       answered.current = qi;
       if (wrong.length === 0) firstTry.current += 1;
-      goTo(qi + 1, [said, ...praise(level)]);
+      goTo(qi + 1, [said, ...praise(level, g)]);
       return;
     }
     missed.current.add(q.letter.id);
     setWrong((w) => (w.includes(pickedId) ? w : [...w, pickedId]));
+    // The hint names the tapped letter in Arabic (its name clip), not only in English.
     const other = letterById(pickedId)!;
-    const hint = q.k === 'pic'
-      ? `Nice try! That one starts with ${nameEn(other)}. Try again! Which picture starts with ${nameEn(q.letter)}?`
-      : `That is ${nameEn(other)}. Try again! Find ${nameEn(q.letter)}!`;
-    void play([said, { text: hint, lang: 'en' }, nameClip(q.letter)]);
+    const hint: Utt[] = q.k === 'pic'
+      ? [said, { text: 'Nice try! That one starts with', lang: 'en' }, nameClip(other),
+        { text: `Try again! Which picture starts with ${nameEn(q.letter)}?`, lang: 'en' }, nameClip(q.letter)]
+      : [{ text: 'Nice try! That one is', lang: 'en' }, nameClip(other),
+        { text: `Try again! Find ${nameEn(q.letter)}!`, lang: 'en' }, nameClip(q.letter)];
+    void play(hint);
   };
 
   if (qi < 0 && plan.letter) {
@@ -166,7 +171,7 @@ export function ArabicLetterLesson({ profileId, level, reviewItemIds, onDone }: 
           ))}
         </div>
         <div style={{ marginTop: '24px', display: 'flex', gap: '24px', justifyContent: 'center' }}>
-          <ReplayButton onClick={() => void play(letterIntro(l, level))} />
+          <ReplayButton onClick={() => void play(letterIntro(l, level, g))} />
           <button data-next aria-label="Next" style={nextStyle} onClick={() => goTo(0, [])}>{'▶️'}</button>
         </div>
       </div>
@@ -175,7 +180,7 @@ export function ArabicLetterLesson({ profileId, level, reviewItemIds, onDone }: 
 
   const q = plan.questions[qi];
   if (!q) return <div data-lesson />;
-  const replay = () => void play(questionIntro(q, level));
+  const replay = () => void play(questionIntro(q, level, g));
 
   return (
     <div data-lesson style={{ textAlign: 'center' }}>

@@ -2,29 +2,37 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { say } from '../audio/clips';
 import { type ArabicLetter, englishName, type LetterBoxes } from '../content/arabicLetters';
 import { all, get } from '../data/db';
-import type { ChildSettings, Lang } from '../data/types';
+import type { ChildSettings, Gender, Lang } from '../data/types';
 
 /** One thing to say: a clip (with text as the speech fallback) or plain speech. */
 export interface Utt { clipId?: string; text: string; lang: Lang }
 
 /** From this level of an Arabic skill, instructions start with one simple Arabic phrase, then the English. */
 export const ARABIC_PHRASES_FROM = 3;
+/** Imperatives addressed to the child: masculine for a boy (or unknown), feminine for a girl. */
 const PHRASES = {
-  listen: { ar: 'اِسْمَعْ', en: 'Listen!' },
-  touch: { ar: 'اِلْمِسْ', en: 'Touch!' },
+  listen: { boy: 'اِسْمَعْ', girl: 'اِسْمَعِي', en: 'Listen!' },
+  touch: { boy: 'اِلْمِسْ', girl: 'اِلْمِسِي', en: 'Touch!' },
+};
+const AHSANT = {
+  boy: { clipId: 'ui-ahsanta', text: 'أَحْسَنْتَ' },
+  girl: { clipId: 'ui-ahsanti', text: 'أَحْسَنْتِ' },
 };
 
-/** An English instruction; from level 3 it starts with اِسْمَعْ / اِلْمِسْ and its English ("Listen! …"). */
-export function instruction(level: number, kind: keyof typeof PHRASES, en: string): Utt[] {
+/**
+ * An English instruction; from level 3 it starts with اِسْمَعْ / اِلْمِسْ (اِسْمَعِي / اِلْمِسِي for a girl)
+ * and its English ("Listen! …").
+ */
+export function instruction(level: number, kind: keyof typeof PHRASES, en: string, gender?: Gender): Utt[] {
   if (level < ARABIC_PHRASES_FROM) return [{ text: en, lang: 'en' }];
   const p = PHRASES[kind];
-  return [{ text: p.ar, lang: 'ar' }, { text: `${p.en} ${en}`, lang: 'en' }];
+  return [{ text: gender === 'girl' ? p.girl : p.boy, lang: 'ar' }, { text: `${p.en} ${en}`, lang: 'en' }];
 }
 
-/** "Well done!"; from level 3 أَحْسَنْتَ first, then "Well done!". */
-export function praise(level: number): Utt[] {
+/** "Well done!"; from level 3 أَحْسَنْتَ (أَحْسَنْتِ for a girl) first, then "Well done!". */
+export function praise(level: number, gender?: Gender): Utt[] {
   const en: Utt = { clipId: 'ui-well-done', text: 'Well done!', lang: 'en' };
-  return level < ARABIC_PHRASES_FROM ? [en] : [{ clipId: 'ui-ahsanta', text: 'أَحْسَنْتَ', lang: 'ar' }, en];
+  return level < ARABIC_PHRASES_FROM ? [en] : [{ ...AHSANT[gender === 'girl' ? 'girl' : 'boy'], lang: 'ar' }, en];
 }
 
 /** The letter's name in Arabic (recorded clip, else Arabic speech). */
@@ -53,15 +61,15 @@ export function atMost(p: Promise<void>, ms: number): Promise<void> {
   return Promise.race([p, new Promise<void>((r) => setTimeout(r, ms))]);
 }
 
-export interface ArabicSetup { rate: number; boxes: LetterBoxes; settings: ChildSettings | undefined }
+export interface ArabicSetup { rate: number; boxes: LetterBoxes; settings: ChildSettings | undefined; gender?: Gender }
 
-/** The child's voice speed and letter boxes (from review items `ar:<id>`). */
+/** The child's voice speed, gender (for Arabic word forms) and letter boxes (from review items `ar:<id>`). */
 export async function loadArabicSetup(profileId: string): Promise<ArabicSetup> {
-  const [settings, reviews] = await Promise.all([get('settings', profileId), all('reviews')]);
+  const [settings, reviews, profile] = await Promise.all([get('settings', profileId), all('reviews'), get('profiles', profileId)]);
   const boxes: LetterBoxes = new Map(
     reviews.filter((r) => r.profileId === profileId && r.itemId.startsWith('ar:')).map((r) => [r.itemId.slice(3), r.box]),
   );
-  return { rate: settings?.voiceRate ?? 0.9, boxes, settings };
+  return { rate: settings?.voiceRate ?? 0.9, boxes, settings, gender: profile?.gender };
 }
 
 /** Loads the setup once; on failure logs it and reports `failed` so the activity can offer a retry. */

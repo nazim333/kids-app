@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { go, screen } from '../../src/app';
 import { defaultSettings, get, put, putMany } from '../../src/data/db';
 import { ARABIC_LETTERS } from '../../src/content/arabicLetters';
-import { wipe } from '../data/helpers';
+import { mkProfile, wipe } from '../data/helpers';
 
 const said = vi.hoisted(() => [] as { clipId?: string; text?: string; lang: string }[]);
 vi.mock('../../src/audio/clips', () => ({
@@ -108,6 +108,12 @@ describe('Arabic activities', () => {
     fireEvent.click(wrong);
     await waitFor(() => expect(said.some((s) => s.lang === 'en' && /try again/i.test(s.text ?? ''))).toBe(true));
     expect(said.some((s) => /wrong|no!/i.test(s.text ?? ''))).toBe(false);
+    // The hint names the tapped picture's letter in Arabic, then asks again for the target.
+    const tapped = wrong.getAttribute('data-pic')!;
+    const at = said.findIndex((s) => s.clipId === `ar-letter-${tapped}`);
+    expect(at).toBeGreaterThan(-1);
+    expect(said[at]).toMatchObject({ lang: 'ar', text: byId(tapped).nameAr });
+    expect(said.findIndex((s) => s.clipId === 'ar-letter-alif')).toBeGreaterThan(at);
     expect(wrong.disabled).toBe(true);
     // Still on the same question: the right picture can be tapped.
     await click(container, '[data-pic="alif"]');
@@ -201,6 +207,19 @@ describe('Arabic activities', () => {
     await waitFor(() => expect(said.some((s) => s.clipId === 'ui-ahsanta')).toBe(true));
     const p = said.findIndex((s) => s.clipId === 'ui-ahsanta');
     expect(said[p + 1]).toMatchObject({ text: 'Well done!', lang: 'en' });
+  });
+
+  it('a girl at level 3 hears the feminine Arabic phrases (اِسْمَعِي، اِلْمِسِي، أَحْسَنْتِ)', async () => {
+    await put('profiles', { ...mkProfile('p'), gender: 'girl' });
+    const { container } = renderLesson(3);
+    await waitFor(() => expect(said.length).toBeGreaterThan(1));
+    expect(said[0]).toMatchObject({ text: 'اِسْمَعِي', lang: 'ar' });
+    expect(said[1]).toMatchObject({ text: 'Listen! This is Alif.', lang: 'en' });
+    await click(container, '[data-next]');
+    await waitFor(() => expect(said.some((s) => s.text === 'اِلْمِسِي')).toBe(true));
+    await click(container, '[data-pic="alif"]');
+    await waitFor(() => expect(said.some((s) => s.clipId === 'ui-ahsanti' && s.text === 'أَحْسَنْتِ')).toBe(true));
+    expect(said.some((s) => s.text === 'اِسْمَعْ' || s.text === 'اِلْمِسْ' || s.clipId === 'ui-ahsanta')).toBe(false);
   });
 
   it('sounds: hears a syllable clip and taps the matching written syllable', async () => {

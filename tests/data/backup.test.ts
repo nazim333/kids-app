@@ -84,6 +84,16 @@ describe('backup', () => {
     await refuses((s) => { s.reviews = [{ profileId: 'x', itemId: 'i', box: 7, due: '2026-01-01' }]; });
   });
 
+  it('accepts a profile gender and refuses an invalid one', async () => {
+    await put('profiles', { ...mkProfile('g'), gender: 'girl' });
+    const file = await exportAll();
+    await wipe();
+    expect(await importAll(file)).toEqual({ ok: true });
+    expect((await get('profiles', 'g'))?.gender).toBe('girl');
+    await wipe();
+    await refuses((s) => { s.profiles = [{ ...s.profiles[0], gender: 'robot' }]; });
+  });
+
   it('accepts a full valid settings row', async () => {
     await put('settings', defaultSettings('a'));
     const file = await exportAll();

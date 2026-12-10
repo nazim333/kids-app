@@ -65,7 +65,8 @@ const strArr = (x: unknown) => Array.isArray(x) && x.every(str);
 const CHECKS: Record<StoreName, (r: Row) => boolean> = {
   profiles: (r) =>
     str(r.id) && str(r.name) && (r.photo === null || isBlob(r.photo)) && r.grade === 1 &&
-    (r.firstLang === 'en' || r.firstLang === 'ar') && num(r.createdAt),
+    (r.firstLang === 'en' || r.firstLang === 'ar') && num(r.createdAt) &&
+    (r.gender === undefined || r.gender === 'boy' || r.gender === 'girl'),
   settings: (r) =>
     str(r.profileId) && num(r.dailyLimitMin) && num(r.voiceRate) && bool(r.music) && obj(r.startLevels) &&
     obj(r.areasEnabled) && AREA_IDS.every((a) => bool((r.areasEnabled as Row)[a])),

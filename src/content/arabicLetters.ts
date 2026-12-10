@@ -19,6 +19,8 @@ export interface ArabicLetter {
   glyph: string;
   /** English spelling of the name, for parent screens. */
   name: string;
+  /** Name for English speech, distinct for every letter (ح Haa / ه Ha, ط Taa / ت Ta, ظ Dhaa). */
+  nameEn: string;
   /** Arabic name with harakat, e.g. بَاء (speech fallback for the name clip). */
   nameAr: string;
   /** Display forms, joined with ZWJ (U+200D). */
@@ -32,16 +34,27 @@ export interface ArabicLetter {
 
 export type Haraka = 'a' | 'i' | 'u';
 
-const ZWJ = '‍';
+const ZWJ = '\u200D';
 const NON_CONNECTING = new Set(['ا', 'د', 'ذ', 'ر', 'ز', 'و']);
+
+/** Names English speech says distinctly (the parent-screen 
+ame keeps the dotted spelling). */
+const EN_NAMES: Record<string, string> = {
+  alif: 'Alif', ba: 'Ba', ta: 'Ta', tha: 'Tha', jim: 'Jeem', ha: 'Haa', kha: 'Kha', dal: 'Dal', dhal: 'Dhal',
+  ra: 'Ra', zay: 'Zay', sin: 'Seen', shin: 'Sheen', sad: 'Saad', dad: 'Daad', taa: 'Taa', zaa: 'Dhaa',
+  ayn: 'Ayn', ghayn: 'Ghayn', fa: 'Fa', qaf: 'Qaf', kaf: 'Kaf', lam: 'Lam', mim: 'Meem', nun: 'Noon',
+  haa: 'Ha', waw: 'Waw', ya: 'Ya',
+};
 
 function letter(
   id: string, char: string, name: string, nameAr: string, group: number,
   words: [word: string, emoji: string, meaningEn: string][],
 ): ArabicLetter {
   const connectsLeft = !NON_CONNECTING.has(char);
+  const nameEn = EN_NAMES[id];
+  if (!nameEn) throw new Error(`No English name for letter "${id}"`);
   return {
-    id, char, glyph: char, name, nameAr, group, connectsLeft,
+    id, char, glyph: char, name, nameEn, nameAr, group, connectsLeft,
     forms: connectsLeft
       ? { isolated: char, initial: char + ZWJ, medial: ZWJ + char + ZWJ, final: ZWJ + char }
       : { isolated: char, initial: char, medial: ZWJ + char, final: ZWJ + char },
@@ -59,12 +72,12 @@ export const ARABIC_LETTERS: ArabicLetter[] = [
   letter('kha', 'خ', 'Kha', 'خَاء', 3, [['خَرُوفٌ', '🐑', 'sheep'], ['خُبْزٌ', '🍞', 'bread'], ['خِيَارٌ', '🥒', 'cucumber']]),
   letter('dal', 'د', 'Dal', 'دَال', 4, [['دُبٌّ', '🐻', 'bear'], ['دَجَاجَةٌ', '🐔', 'hen'], ['دَرَّاجَةٌ', '🚲', 'bicycle']]),
   letter('dhal', 'ذ', 'Dhal', 'ذَال', 4, [['ذِئْبٌ', '🐺', 'wolf'], ['ذُرَةٌ', '🌽', 'corn'], ['ذُبَابَةٌ', '🪰', 'fly']]),
-  letter('ra', 'ر', 'Ra', 'رَاء', 5, [['رَجُلٌ', '👨', 'man'], ['رِجْلٌ', '🦵', 'leg'], ['رِيشَةٌ', '🪶', 'feather']]),
+  letter('ra', 'ر', 'Ra', 'رَاء', 5, [['رَجُلٌ', '👨', 'man'], ['رُوبُوتٌ', '🤖', 'robot'], ['رِيشَةٌ', '🪶', 'feather']]),
   letter('zay', 'ز', 'Zay', 'زَاي', 5, [['زَرَافَةٌ', '🦒', 'giraffe'], ['زَهْرَةٌ', '🌸', 'flower'], ['زَيْتُونٌ', '🫒', 'olives']]),
   letter('sin', 'س', 'Sin', 'سِين', 6, [['سَمَكَةٌ', '🐟', 'fish'], ['سَيَّارَةٌ', '🚗', 'car'], ['سُلَحْفَاةٌ', '🐢', 'turtle']]),
   letter('shin', 'ش', 'Shin', 'شِين', 6, [['شَمْسٌ', '☀️', 'sun'], ['شَجَرَةٌ', '🌳', 'tree'], ['شَمْعَةٌ', '🕯️', 'candle']]),
   letter('sad', 'ص', 'Ṣad', 'صَاد', 7, [['صَارُوخٌ', '🚀', 'rocket'], ['صَابُونٌ', '🧼', 'soap'], ['صُنْدُوقٌ', '📦', 'box']]),
-  letter('dad', 'ض', 'Ḍad', 'ضَاد', 7, [['ضِفْدَعٌ', '🐸', 'frog'], ['ضِرْسٌ', '🦷', 'tooth'], ['ضَبٌّ', '🦎', 'lizard']]),
+  letter('dad', 'ض', 'Ḍad', 'ضَاد', 7, [['ضِفْدَعٌ', '🐸', 'frog'], ['ضِرْسٌ', '🦷', 'molar tooth'], ['ضَبٌّ', '🦎', 'lizard']]),
   letter('taa', 'ط', 'Ṭa', 'طَاء', 8, [['طَائِرَةٌ', '✈️', 'aeroplane'], ['طَبْلٌ', '🥁', 'drum'], ['طَاوُوسٌ', '🦚', 'peacock']]),
   letter('zaa', 'ظ', 'Ẓa', 'ظَاء', 8, [['ظَرْفٌ', '✉️', 'envelope'], ['ظَبْيٌ', '🦌', 'gazelle'], ['ظُفْرٌ', '💅', 'fingernail']]),
   letter('ayn', 'ع', 'Ayn', 'عَيْن', 9, [['عِنَبٌ', '🍇', 'grapes'], ['عَيْنٌ', '👁️', 'eye'], ['عَنْكَبُوتٌ', '🕷️', 'spider']]),
@@ -76,7 +89,7 @@ export const ARABIC_LETTERS: ArabicLetter[] = [
   letter('mim', 'م', 'Mim', 'مِيم', 13, [['مَوْزٌ', '🍌', 'banana'], ['مِفْتَاحٌ', '🔑', 'key'], ['مَسْجِدٌ', '🕌', 'mosque']]),
   letter('nun', 'ن', 'Nun', 'نُون', 2, [['نَحْلَةٌ', '🐝', 'bee'], ['نَجْمَةٌ', '⭐', 'star'], ['نَمِرٌ', '🐯', 'tiger']]),
   letter('haa', 'ه', 'Ha', 'هَاء', 14, [['هَاتِفٌ', '📱', 'phone'], ['هَدِيَّةٌ', '🎁', 'present'], ['هِلَالٌ', '🌙', 'crescent moon']]),
-  letter('waw', 'و', 'Waw', 'وَاو', 15, [['وَرْدَةٌ', '🌹', 'rose'], ['وَلَدٌ', '👦', 'boy'], ['وَرَقَةٌ', '🍁', 'leaf']]),
+  letter('waw', 'و', 'Waw', 'وَاو', 15, [['وَرْدَةٌ', '🌹', 'rose'], ['وَلَدٌ', '👦', 'boy'], ['وَرَقَةٌ', '🍃', 'leaf']]),
   letter('ya', 'ي', 'Ya', 'يَاء', 2, [['يَدٌ', '✋', 'hand'], ['يَقْطِينٌ', '🎃', 'pumpkin'], ['يَخْتٌ', '🛥️', 'yacht']]),
 ];
 
@@ -84,12 +97,12 @@ export function letterById(id: string): ArabicLetter | undefined {
   return ARABIC_LETTERS.find((l) => l.id === id);
 }
 
-/** The letter name as English speech can say it (no dots under letters): "Ḥa" → "Ha". */
+/** The letter name for English speech; distinct for every letter. */
 export function englishName(l: ArabicLetter): string {
-  return l.name.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return l.nameEn;
 }
 
-const HARAKA_MARK: Record<Haraka, string> = { a: 'َ', i: 'ِ', u: 'ُ' };
+const HARAKA_MARK: Record<Haraka, string> = { a: '\u064E', i: '\u0650', u: '\u064F' };
 
 /** A short syllable such as بَ / بِ / بُ. Alif carries a hamza: أَ / إِ / أُ. */
 export function syllable(letterId: string, h: Haraka): string {
@@ -101,7 +114,7 @@ export function syllable(letterId: string, h: Haraka): string {
 
 /** The word as said on its own (pause form): the final tanween is not pronounced. */
 export function spokenWord(word: string): string {
-  return word.replace(/[ً-ٍ](ّ?)$/u, '$1').replace(/ّ[ً-ٍ]$/u, 'ّ');
+  return word.replace(/[\u064B-\u064D](\u0651?)$/u, '$1').replace(/\u0651[\u064B-\u064D]$/u, '\u0651');
 }
 
 /** Box per letter id (from review items `ar:<id>`); a letter never seen is absent. */

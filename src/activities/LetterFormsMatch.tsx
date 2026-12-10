@@ -48,7 +48,7 @@ export function LetterFormsMatch({ profileId, level, onDone }: ActivityProps) {
   const missed = useRef(new Set<string>());
   const finished = useRef(false);
 
-  const intro = (): Utt[] => instruction(level, 'touch', 'Touch a letter, then touch the same letter inside a word.');
+  const intro = (): Utt[] => instruction(level, 'touch', 'Touch a letter, then touch the same letter inside a word.', setup?.gender);
 
   useEffect(() => {
     if (!setup || game) return;
@@ -88,7 +88,7 @@ export function LetterFormsMatch({ profileId, level, onDone }: ActivityProps) {
     }
     finished.current = true;
     const total = game.pairs.length;
-    void atMost(play([nameClip(p.letter), ...praise(level)]), 3000).then(() =>
+    void atMost(play([nameClip(p.letter), ...praise(level, setup.gender)]), 3000).then(() =>
       onDone({ correct: total - missed.current.size, total, itemResults: [] }));
   };
 

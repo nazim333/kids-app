@@ -26,6 +26,7 @@ export const CLIP_IDS: { id: string; label: string; group: ClipGroup }[] = [
   ...ENGLISH_SOUNDS.map((g) => ({ id: `en-sound-${g}`, label: `"${g}" — sound`, group: 'english-sounds' as const })),
   { id: 'ui-well-done', label: 'Well done!', group: 'praise' },
   { id: 'ui-try-again', label: 'Try again', group: 'praise' },
-  { id: 'ui-ahsanta', label: 'أحسنت — Well done! (Arabic)', group: 'praise' },
+  { id: 'ui-ahsanta', label: 'أَحْسَنْتَ — Well done! (Arabic, to a boy)', group: 'praise' },
+  { id: 'ui-ahsanti', label: 'أَحْسَنْتِ — Well done! (Arabic, to a girl)', group: 'praise' },
   { id: 'ui-try-again-ar', label: 'حاول مرة أخرى — Try again (Arabic)', group: 'praise' },
 ];

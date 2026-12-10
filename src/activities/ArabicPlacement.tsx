@@ -6,7 +6,7 @@ import { addDays, today } from '../logic/dates';
 import { INTERVALS } from '../logic/review';
 import { Ar } from '../ui/ArabicText';
 import { LoadError } from '../ui/LoadError';
-import { choiceStyle, nameClip, nameEn, Progress, ReplayButton, useArabicSetup, useVoice, type Utt } from './arabicKit';
+import { atMost, choiceStyle, nameClip, nameEn, Progress, ReplayButton, useArabicSetup, useVoice, type Utt } from './arabicKit';
 import type { ActivityProps } from './types';
 
 /** 8 common letters a child may already know. */
@@ -87,8 +87,8 @@ export function ArabicPlacement({ profileId, onDone }: ActivityProps) {
       void play([...said, ...ask(letters[ri + 1])]);
     } else {
       finished.current = true;
-      void play(said);
-      save();
+      // The last "Great!" / "Okay!" finishes (at most 3 s) before the placement is saved and ends.
+      void atMost(play(said), 3000).then(save);
     }
   };
   const tap = (l: ArabicLetter) => {

@@ -44,7 +44,7 @@ export function ArabicSounds({ profileId, level, onDone }: ActivityProps) {
   /** The round last answered right: a double tap on it is ignored. */
   const answered = useRef(-1);
 
-  const ask = (r: Round): Utt[] => [...instruction(level, 'listen', 'Tap the sound you hear.'), clip(r.target)];
+  const ask = (r: Round): Utt[] => [...instruction(level, 'listen', 'Tap the sound you hear.', setup?.gender), clip(r.target)];
 
   useEffect(() => {
     if (!setup || rounds) return;
@@ -69,11 +69,11 @@ export function ArabicSounds({ profileId, level, onDone }: ActivityProps) {
     setWrong([]);
     if (ri + 1 < rounds.length) {
       setRi(ri + 1);
-      void play([clip(s), ...praise(level), ...ask(rounds[ri + 1])]);
+      void play([clip(s), ...praise(level, setup.gender), ...ask(rounds[ri + 1])]);
       return;
     }
     finished.current = true;
-    void atMost(play([clip(s), ...praise(level)]), 3000).then(() =>
+    void atMost(play([clip(s), ...praise(level, setup.gender)]), 3000).then(() =>
       onDone({ correct: firstTry.current, total: rounds.length, itemResults: [] }));
   };
 
