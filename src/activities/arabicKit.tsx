@@ -74,7 +74,9 @@ export async function loadArabicSetup(profileId: string): Promise<ArabicSetup> {
 }
 
 /** Loads the setup once; on failure logs it and reports `failed` so the activity can offer a retry. */
-export function useArabicSetup(profileId: string): { setup: ArabicSetup | null; failed: boolean; retry(): void } {
+export function useArabicSetup(
+  profileId: string, what = 'the Arabic lesson',
+): { setup: ArabicSetup | null; failed: boolean; retry(): void } {
   const [setup, setSetup] = useState<ArabicSetup | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -84,7 +86,7 @@ export function useArabicSetup(profileId: string): { setup: ArabicSetup | null; 
     loadArabicSetup(profileId)
       .then((s) => alive && setSetup(s))
       .catch((err) => {
-        console.error('Could not load the Arabic lesson', err);
+        console.error(`Could not load ${what}`, err);
         if (alive) setFailed(true);
       });
     return () => { alive = false; };

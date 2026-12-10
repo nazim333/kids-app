@@ -3,6 +3,11 @@ import { ArabicPlacement, PLACEMENT_SKILL } from './ArabicPlacement';
 import { ArabicSounds, SOUNDS_MAX_LEVEL } from './ArabicSounds';
 import { FORMS_MAX_LEVEL, LetterFormsMatch } from './LetterFormsMatch';
 import { TRACE_MAX_LEVEL, TRACE_PREFIX, TraceArabic, TraceDigits, TraceLatin } from './Tracing';
+import { MAX_GAME_LEVEL } from './levels';
+import { Pairs } from './Pairs';
+import { Sequence } from './Sequence';
+import { StopGo } from './StopGo';
+import { WhatsMissing } from './WhatsMissing';
 import { register } from './types';
 
 /** Registers every activity; imported once at app start. */
@@ -33,4 +38,21 @@ register({
 register({
   id: 'write.trace.digits', area: 'write', skillId: 'write.digits', maxLevel: TRACE_MAX_LEVEL, icon: '3',
   titleClip: { text: 'Trace numbers', lang: 'en' }, reviewPrefix: TRACE_PREFIX.digits, component: TraceDigits,
+});
+// Memory and focus: skill id = activity id (the parent page reads `memory.sequence`: longest sequence = level + 1).
+register({
+  id: 'memory.sequence', area: 'memory', skillId: 'memory.sequence', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F4A1}',
+  titleClip: { text: 'Remember the order', lang: 'en' }, component: Sequence,
+});
+register({
+  id: 'memory.pairs', area: 'memory', skillId: 'memory.pairs', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F0CF}',
+  titleClip: { text: 'Memory pairs', lang: 'en' }, component: Pairs,
+});
+register({
+  id: 'memory.missing', area: 'memory', skillId: 'memory.missing', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F648}',
+  titleClip: { text: "What's missing?", lang: 'en' }, component: WhatsMissing,
+});
+register({
+  id: 'focus.stopgo', area: 'memory', skillId: 'focus.stopgo', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F63A}',
+  titleClip: { text: 'Stop and go', lang: 'en' }, component: StopGo,
 });
