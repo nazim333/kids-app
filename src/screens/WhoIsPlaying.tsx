@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { go } from '../app';
 import { all } from '../data/db';
 import type { Profile } from '../data/types';
+import { unlockAudio } from '../audio/clips';
 import { Avatar } from '../ui/Avatar';
 
 export function WhoIsPlaying() {
@@ -36,7 +37,7 @@ export function WhoIsPlaying() {
   const addChild = () => go({ name: 'profileEdit' });
 
   return (
-    <div data-screen="who" style={{ padding: '24px', textAlign: 'center' }}>
+    <div data-screen="who" onPointerDown={unlockAudio} style={{ padding: '24px', textAlign: 'center' }}>
       <h1 style={{ fontSize: '44px', margin: '16px 0 32px' }}>Who is playing?</h1>
       <div style={{ display: 'flex', gap: '32px', justifyContent: 'center', flexWrap: 'wrap' }}>
         {profiles.map((p) => (
