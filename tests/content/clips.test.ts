@@ -44,6 +44,13 @@ describe('audio clips', () => {
     expect(missing).toEqual([]);
   });
 
+  it('all clip files together stay within 6 MB', () => {
+    const total = readdirSync(CLIP_DIR)
+      .filter((f) => f.endsWith('.mp3'))
+      .reduce((sum, f) => sum + statSync(join(CLIP_DIR, f)).size, 0);
+    expect(total).toBeLessThanOrEqual(6 * 1024 * 1024);
+  });
+
   it('every clip id written as a literal in src exists in CLIP_IDS', () => {
     const known = new Set(ids);
     const literal = /['"`]((?:ui|ar-letter|ar-sound|en-sound)-[a-z-]+)['"`]/g;

@@ -1,9 +1,7 @@
 {
   "count": 176,
-  "totalBytes": 667296,
-  "flagged": [
-    "ar-sound-taa-u"
-  ],
+  "totalBytes": 644400,
+  "flagged": [],
   "clips": [
     {
       "id": "ar-letter-alif",
@@ -12,6 +10,7 @@
       "rate": "-10%",
       "seconds": 0.696,
       "voiced": 0.49,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -22,6 +21,7 @@
       "rate": "-10%",
       "seconds": 0.744,
       "voiced": 0.53,
+      "segments": 1,
       "bytes": 4464,
       "flags": []
     },
@@ -32,6 +32,7 @@
       "rate": "-10%",
       "seconds": 0.696,
       "voiced": 0.48,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -42,6 +43,7 @@
       "rate": "-10%",
       "seconds": 0.72,
       "voiced": 0.49,
+      "segments": 1,
       "bytes": 4320,
       "flags": []
     },
@@ -52,6 +54,7 @@
       "rate": "-10%",
       "seconds": 0.816,
       "voiced": 0.6,
+      "segments": 1,
       "bytes": 4896,
       "flags": []
     },
@@ -62,6 +65,7 @@
       "rate": "-10%",
       "seconds": 0.72,
       "voiced": 0.49,
+      "segments": 1,
       "bytes": 4320,
       "flags": []
     },
@@ -72,6 +76,7 @@
       "rate": "-10%",
       "seconds": 0.696,
       "voiced": 0.47,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -82,6 +87,7 @@
       "rate": "-10%",
       "seconds": 0.792,
       "voiced": 0.57,
+      "segments": 1,
       "bytes": 4752,
       "flags": []
     },
@@ -92,6 +98,7 @@
       "rate": "-10%",
       "seconds": 0.984,
       "voiced": 0.76,
+      "segments": 1,
       "bytes": 5904,
       "flags": []
     },
@@ -102,6 +109,7 @@
       "rate": "-10%",
       "seconds": 0.672,
       "voiced": 0.45,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -112,6 +120,7 @@
       "rate": "-10%",
       "seconds": 0.744,
       "voiced": 0.53,
+      "segments": 1,
       "bytes": 4464,
       "flags": []
     },
@@ -122,6 +131,7 @@
       "rate": "-10%",
       "seconds": 0.864,
       "voiced": 0.64,
+      "segments": 1,
       "bytes": 5184,
       "flags": []
     },
@@ -132,6 +142,7 @@
       "rate": "-10%",
       "seconds": 0.816,
       "voiced": 0.61,
+      "segments": 1,
       "bytes": 4896,
       "flags": []
     },
@@ -142,6 +153,7 @@
       "rate": "-10%",
       "seconds": 0.768,
       "voiced": 0.54,
+      "segments": 2,
       "bytes": 4608,
       "flags": []
     },
@@ -152,6 +164,7 @@
       "rate": "-10%",
       "seconds": 0.72,
       "voiced": 0.49,
+      "segments": 1,
       "bytes": 4320,
       "flags": []
     },
@@ -162,6 +175,7 @@
       "rate": "-10%",
       "seconds": 0.696,
       "voiced": 0.49,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -172,6 +186,7 @@
       "rate": "-10%",
       "seconds": 0.744,
       "voiced": 0.53,
+      "segments": 1,
       "bytes": 4464,
       "flags": []
     },
@@ -182,6 +197,7 @@
       "rate": "-10%",
       "seconds": 0.792,
       "voiced": 0.57,
+      "segments": 1,
       "bytes": 4752,
       "flags": []
     },
@@ -192,6 +208,7 @@
       "rate": "-10%",
       "seconds": 0.84,
       "voiced": 0.6,
+      "segments": 1,
       "bytes": 5040,
       "flags": []
     },
@@ -202,6 +219,7 @@
       "rate": "-10%",
       "seconds": 0.672,
       "voiced": 0.46,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -212,6 +230,7 @@
       "rate": "-10%",
       "seconds": 0.672,
       "voiced": 0.44,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -222,6 +241,7 @@
       "rate": "-10%",
       "seconds": 0.696,
       "voiced": 0.47,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -232,6 +252,7 @@
       "rate": "-10%",
       "seconds": 0.816,
       "voiced": 0.61,
+      "segments": 1,
       "bytes": 4896,
       "flags": []
     },
@@ -242,6 +263,7 @@
       "rate": "-10%",
       "seconds": 0.792,
       "voiced": 0.57,
+      "segments": 1,
       "bytes": 4752,
       "flags": []
     },
@@ -252,6 +274,7 @@
       "rate": "-10%",
       "seconds": 0.768,
       "voiced": 0.56,
+      "segments": 1,
       "bytes": 4608,
       "flags": []
     },
@@ -262,6 +285,7 @@
       "rate": "-10%",
       "seconds": 0.816,
       "voiced": 0.6,
+      "segments": 1,
       "bytes": 4896,
       "flags": []
     },
@@ -272,6 +296,7 @@
       "rate": "-10%",
       "seconds": 0.648,
       "voiced": 0.42,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -282,29 +307,35 @@
       "rate": "-10%",
       "seconds": 0.768,
       "voiced": 0.54,
+      "segments": 1,
       "bytes": 4608,
       "flags": []
     },
     {
       "id": "ar-sound-alif-a",
-      "text": "أَ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.528,
-      "voiced": 0.31,
-      "bytes": 3168,
+      "text": "أَ، أَ",
+      "voice": "ar-SA-ZariyahNeural",
+      "cut": "gap",
+      "seconds": 0.552,
+      "voiced": 0.42,
+      "segments": 1,
+      "bytes": 3312,
       "flags": [],
       "tried": [
         {
           "text": "أَ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.672,
-          "voiced": 0.45
+          "voiced": 0.45,
+          "segments": 1
         },
         {
-          "text": "أَ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.528,
-          "voiced": 0.31
+          "text": "أَ، أَ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.552,
+          "voiced": 0.42,
+          "segments": 1
         }
       ]
     },
@@ -314,6 +345,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.408,
       "voiced": 0.2,
+      "segments": 1,
       "bytes": 2448,
       "flags": []
     },
@@ -323,6 +355,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.38,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -332,6 +365,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.38,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -341,6 +375,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.48,
       "voiced": 0.26,
+      "segments": 1,
       "bytes": 2880,
       "flags": []
     },
@@ -350,6 +385,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.432,
       "voiced": 0.21,
+      "segments": 1,
       "bytes": 2592,
       "flags": []
     },
@@ -359,6 +395,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.42,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -368,6 +405,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -377,6 +415,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.432,
       "voiced": 0.2,
+      "segments": 1,
       "bytes": 2592,
       "flags": []
     },
@@ -386,6 +425,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.408,
       "voiced": 0.2,
+      "segments": 1,
       "bytes": 2448,
       "flags": []
     },
@@ -395,6 +435,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.27,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -404,6 +445,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -413,6 +455,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -422,6 +465,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -431,6 +475,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.44,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -440,6 +485,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -449,6 +495,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -458,6 +505,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.768,
       "voiced": 0.53,
+      "segments": 1,
       "bytes": 4608,
       "flags": []
     },
@@ -467,6 +515,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.41,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -476,29 +525,35 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.38,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
     {
       "id": "ar-sound-ha-a",
-      "text": "حَ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.48,
-      "voiced": 0.25,
-      "bytes": 2880,
+      "text": "حَ، حَ",
+      "voice": "ar-SA-ZariyahNeural",
+      "cut": "gap",
+      "seconds": 0.408,
+      "voiced": 0.26,
+      "segments": 1,
+      "bytes": 2448,
       "flags": [],
       "tried": [
         {
           "text": "حَ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.672,
-          "voiced": 0.45
+          "voiced": 0.45,
+          "segments": 1
         },
         {
-          "text": "حَ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.48,
-          "voiced": 0.25
+          "text": "حَ، حَ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.408,
+          "voiced": 0.26,
+          "segments": 1
         }
       ]
     },
@@ -508,6 +563,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -517,6 +573,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.43,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -526,6 +583,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -535,6 +593,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.36,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -544,6 +603,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -553,6 +613,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.36,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -562,6 +623,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -571,6 +633,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -580,6 +643,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.432,
       "voiced": 0.21,
+      "segments": 1,
       "bytes": 2592,
       "flags": []
     },
@@ -589,6 +653,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.42,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -598,6 +663,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -607,6 +673,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -616,6 +683,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -625,6 +693,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.696,
       "voiced": 0.47,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -634,6 +703,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -643,6 +713,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -652,6 +723,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -661,6 +733,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -670,6 +743,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -679,6 +753,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.36,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -688,29 +763,35 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
     {
       "id": "ar-sound-zay-u",
-      "text": "زُ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.384,
-      "voiced": 0.17,
-      "bytes": 2304,
+      "text": "زُ، زُ",
+      "voice": "ar-SA-ZariyahNeural",
+      "cut": "gap",
+      "seconds": 0.408,
+      "voiced": 0.28,
+      "segments": 1,
+      "bytes": 2448,
       "flags": [],
       "tried": [
         {
           "text": "زُ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.72,
-          "voiced": 0.5
+          "voiced": 0.5,
+          "segments": 1
         },
         {
-          "text": "زُ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.384,
-          "voiced": 0.17
+          "text": "زُ، زُ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.408,
+          "voiced": 0.28,
+          "segments": 1
         }
       ]
     },
@@ -720,6 +801,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -729,6 +811,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -738,6 +821,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -747,6 +831,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.744,
       "voiced": 0.51,
+      "segments": 1,
       "bytes": 4464,
       "flags": []
     },
@@ -756,6 +841,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.36,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -765,6 +851,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -774,6 +861,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -783,6 +871,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.41,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -792,29 +881,35 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
     {
       "id": "ar-sound-sad-a",
-      "text": "صَ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.48,
-      "voiced": 0.25,
-      "bytes": 2880,
+      "text": "صَ، صَ",
+      "voice": "ar-SA-ZariyahNeural",
+      "cut": "gap",
+      "seconds": 0.456,
+      "voiced": 0.32,
+      "segments": 1,
+      "bytes": 2736,
       "flags": [],
       "tried": [
         {
           "text": "صَ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.816,
-          "voiced": 0.6
+          "voiced": 0.6,
+          "segments": 1
         },
         {
-          "text": "صَ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.48,
-          "voiced": 0.25
+          "text": "صَ، صَ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.456,
+          "voiced": 0.32,
+          "segments": 1
         }
       ]
     },
@@ -824,6 +919,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -833,6 +929,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.672,
       "voiced": 0.45,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -842,6 +939,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -851,6 +949,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -860,6 +959,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -869,6 +969,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.41,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -878,6 +979,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -887,6 +989,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -896,6 +999,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.432,
       "voiced": 0.2,
+      "segments": 1,
       "bytes": 2592,
       "flags": []
     },
@@ -903,24 +1007,35 @@
       "id": "ar-sound-taa-u",
       "text": "طُ",
       "voice": "ar-SA-ZariyahNeural",
-      "seconds": 0.672,
-      "voiced": 0.45,
-      "bytes": 4032,
-      "flags": [
-        "as long as the letter name (voice 0.45 s vs 0.49 s)"
-      ],
+      "rate": "+25%",
+      "seconds": 0.552,
+      "voiced": 0.34,
+      "segments": 1,
+      "bytes": 3312,
+      "flags": [],
       "tried": [
         {
           "text": "طُ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.672,
-          "voiced": 0.45
+          "voiced": 0.45,
+          "segments": 1
+        },
+        {
+          "text": "طُ، طُ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.816,
+          "voiced": 0.58,
+          "segments": 1
         },
         {
           "text": "طُ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.336,
-          "voiced": 0.11
+          "voice": "ar-SA-ZariyahNeural",
+          "rate": "+25%",
+          "seconds": 0.552,
+          "voiced": 0.34,
+          "segments": 1
         }
       ]
     },
@@ -930,6 +1045,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -939,6 +1055,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -948,6 +1065,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -957,6 +1075,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.672,
       "voiced": 0.46,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -966,6 +1085,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -975,6 +1095,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.27,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -984,6 +1105,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -993,6 +1115,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.672,
       "voiced": 0.45,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -1002,6 +1125,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1011,6 +1135,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1020,6 +1145,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.29,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1029,6 +1155,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.36,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1038,6 +1165,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.648,
       "voiced": 0.44,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -1047,6 +1175,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1056,29 +1185,43 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
     {
       "id": "ar-sound-fa-u",
       "text": "فُ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.48,
-      "voiced": 0.26,
-      "bytes": 2880,
+      "voice": "ar-SA-ZariyahNeural",
+      "rate": "+25%",
+      "seconds": 0.552,
+      "voiced": 0.34,
+      "segments": 1,
+      "bytes": 3312,
       "flags": [],
       "tried": [
         {
           "text": "فُ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.648,
-          "voiced": 0.42
+          "voiced": 0.42,
+          "segments": 1
+        },
+        {
+          "text": "فُ، فُ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.936,
+          "voiced": 0.7,
+          "segments": 1
         },
         {
           "text": "فُ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.48,
-          "voiced": 0.26
+          "voice": "ar-SA-ZariyahNeural",
+          "rate": "+25%",
+          "seconds": 0.552,
+          "voiced": 0.34,
+          "segments": 1
         }
       ]
     },
@@ -1088,6 +1231,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1097,6 +1241,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.23,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -1106,6 +1251,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.408,
       "voiced": 0.18,
+      "segments": 1,
       "bytes": 2448,
       "flags": []
     },
@@ -1115,6 +1261,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1124,6 +1271,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.27,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -1133,6 +1281,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.384,
       "voiced": 0.17,
+      "segments": 1,
       "bytes": 2304,
       "flags": []
     },
@@ -1142,6 +1291,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.384,
       "voiced": 0.17,
+      "segments": 1,
       "bytes": 2304,
       "flags": []
     },
@@ -1151,6 +1301,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.25,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -1160,6 +1311,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -1169,6 +1321,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1178,6 +1331,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1187,6 +1341,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.672,
       "voiced": 0.47,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -1196,6 +1351,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1205,6 +1361,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -1214,6 +1371,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.29,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1223,6 +1381,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
@@ -1232,6 +1391,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1241,6 +1401,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1250,6 +1411,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1259,6 +1421,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1268,6 +1431,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.672,
       "voiced": 0.45,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
@@ -1277,6 +1441,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -1286,6 +1451,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.456,
       "voiced": 0.24,
+      "segments": 1,
       "bytes": 2736,
       "flags": []
     },
@@ -1295,6 +1461,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1304,6 +1471,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.42,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1313,6 +1481,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1322,6 +1491,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.576,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
@@ -1331,6 +1501,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.33,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1340,6 +1511,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.552,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1349,6 +1521,7 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
@@ -1358,29 +1531,35 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.504,
       "voiced": 0.28,
+      "segments": 1,
       "bytes": 3024,
       "flags": []
     },
     {
       "id": "ar-sound-ya-u",
-      "text": "يُ",
-      "voice": "ar-SA-HamedNeural",
-      "seconds": 0.432,
-      "voiced": 0.22,
-      "bytes": 2592,
+      "text": "يُ، يُ",
+      "voice": "ar-SA-ZariyahNeural",
+      "cut": "gap",
+      "seconds": 0.528,
+      "voiced": 0.37,
+      "segments": 1,
+      "bytes": 3168,
       "flags": [],
       "tried": [
         {
           "text": "يُ",
           "voice": "ar-SA-ZariyahNeural",
           "seconds": 0.744,
-          "voiced": 0.54
+          "voiced": 0.54,
+          "segments": 1
         },
         {
-          "text": "يُ",
-          "voice": "ar-SA-HamedNeural",
-          "seconds": 0.432,
-          "voiced": 0.22
+          "text": "يُ، يُ",
+          "voice": "ar-SA-ZariyahNeural",
+          "cut": "gap",
+          "seconds": 0.528,
+          "voiced": 0.37,
+          "segments": 1
         }
       ]
     },
@@ -1390,16 +1569,19 @@
       "voice": "ar-SA-ZariyahNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
     {
       "id": "en-sound-a",
-      "text": "ah",
+      "text": "at",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.624,
-      "voiced": 0.4,
-      "bytes": 3744,
+      "cut": "gap",
+      "seconds": 0.36,
+      "voiced": 0.21,
+      "segments": 1,
+      "bytes": 2160,
       "flags": []
     },
     {
@@ -1408,6 +1590,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1417,6 +1600,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1426,6 +1610,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.648,
       "voiced": 0.41,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -1435,16 +1620,18 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.576,
       "voiced": 0.34,
+      "segments": 1,
       "bytes": 3456,
       "flags": []
     },
     {
       "id": "en-sound-f",
-      "text": "fff",
+      "text": "fuh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.128,
-      "voiced": 0.9,
-      "bytes": 6768,
+      "seconds": 0.672,
+      "voiced": 0.45,
+      "segments": 1,
+      "bytes": 4032,
       "flags": []
     },
     {
@@ -1453,6 +1640,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1462,6 +1650,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.552,
       "voiced": 0.32,
+      "segments": 1,
       "bytes": 3312,
       "flags": []
     },
@@ -1471,8 +1660,26 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.576,
       "voiced": 0.35,
+      "segments": 1,
       "bytes": 3456,
-      "flags": []
+      "flags": [],
+      "tried": [
+        {
+          "text": "it",
+          "voice": "en-GB-SoniaNeural",
+          "cut": "gap",
+          "seconds": 0.288,
+          "voiced": 0.13,
+          "segments": 1
+        },
+        {
+          "text": "ih",
+          "voice": "en-GB-SoniaNeural",
+          "seconds": 0.576,
+          "voiced": 0.35,
+          "segments": 1
+        }
+      ]
     },
     {
       "id": "en-sound-j",
@@ -1480,6 +1687,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.4,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1489,16 +1697,18 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
     {
       "id": "en-sound-l",
-      "text": "lll",
+      "text": "luh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.08,
-      "voiced": 0.86,
-      "bytes": 6480,
+      "seconds": 0.624,
+      "voiced": 0.41,
+      "segments": 1,
+      "bytes": 3744,
       "flags": []
     },
     {
@@ -1507,34 +1717,40 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.528,
       "voiced": 0.3,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
     {
       "id": "en-sound-n",
-      "text": "nnn",
+      "text": "nuh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.008,
-      "voiced": 0.77,
-      "bytes": 6048,
+      "seconds": 0.576,
+      "voiced": 0.36,
+      "segments": 1,
+      "bytes": 3456,
       "flags": []
     },
     {
       "id": "en-sound-o",
-      "text": "o",
+      "text": "ot",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.6,
-      "voiced": 0.38,
-      "bytes": 3600,
+      "cut": "gap",
+      "seconds": 0.312,
+      "voiced": 0.16,
+      "segments": 1,
+      "bytes": 1872,
       "flags": []
     },
     {
       "id": "en-sound-p",
       "text": "puh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.96,
-      "voiced": 0.73,
-      "bytes": 5760,
+      "cut": "gap",
+      "seconds": 0.648,
+      "voiced": 0.51,
+      "segments": 1,
+      "bytes": 3888,
       "flags": []
     },
     {
@@ -1543,6 +1759,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.696,
       "voiced": 0.47,
+      "segments": 1,
       "bytes": 4176,
       "flags": []
     },
@@ -1552,16 +1769,18 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.792,
       "voiced": 0.56,
+      "segments": 1,
       "bytes": 4752,
       "flags": []
     },
     {
       "id": "en-sound-s",
-      "text": "sss",
+      "text": "suh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.056,
-      "voiced": 0.83,
-      "bytes": 6336,
+      "seconds": 0.672,
+      "voiced": 0.45,
+      "segments": 1,
+      "bytes": 4032,
       "flags": []
     },
     {
@@ -1570,25 +1789,29 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
     {
       "id": "en-sound-u",
-      "text": "uh",
+      "text": "up",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.552,
-      "voiced": 0.33,
-      "bytes": 3312,
+      "cut": "gap",
+      "seconds": 0.312,
+      "voiced": 0.16,
+      "segments": 1,
+      "bytes": 1872,
       "flags": []
     },
     {
       "id": "en-sound-v",
-      "text": "vvv",
+      "text": "vuh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.008,
-      "voiced": 0.77,
-      "bytes": 6048,
+      "seconds": 0.672,
+      "voiced": 0.44,
+      "segments": 1,
+      "bytes": 4032,
       "flags": []
     },
     {
@@ -1597,16 +1820,18 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.672,
       "voiced": 0.44,
+      "segments": 1,
       "bytes": 4032,
       "flags": []
     },
     {
       "id": "en-sound-x",
-      "text": "ks",
+      "text": "kuhs",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.816,
-      "voiced": 0.6,
-      "bytes": 4896,
+      "seconds": 0.744,
+      "voiced": 0.51,
+      "segments": 1,
+      "bytes": 4464,
       "flags": []
     },
     {
@@ -1615,16 +1840,18 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.6,
       "voiced": 0.37,
+      "segments": 1,
       "bytes": 3600,
       "flags": []
     },
     {
       "id": "en-sound-z",
-      "text": "zzz",
+      "text": "zuh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 1.152,
-      "voiced": 0.93,
-      "bytes": 6912,
+      "seconds": 0.648,
+      "voiced": 0.43,
+      "segments": 1,
+      "bytes": 3888,
       "flags": []
     },
     {
@@ -1633,6 +1860,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.648,
       "voiced": 0.44,
+      "segments": 1,
       "bytes": 3888,
       "flags": []
     },
@@ -1642,24 +1870,27 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.528,
       "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
     {
       "id": "en-sound-th",
-      "text": "thh",
+      "text": "thuh",
       "voice": "en-GB-SoniaNeural",
-      "seconds": 0.792,
-      "voiced": 0.57,
-      "bytes": 4752,
+      "seconds": 0.672,
+      "voiced": 0.44,
+      "segments": 1,
+      "bytes": 4032,
       "flags": []
     },
     {
       "id": "en-sound-ng",
-      "text": "ng",
+      "text": "ing",
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.528,
-      "voiced": 0.29,
+      "voiced": 0.31,
+      "segments": 1,
       "bytes": 3168,
       "flags": []
     },
@@ -1669,6 +1900,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.624,
       "voiced": 0.39,
+      "segments": 1,
       "bytes": 3744,
       "flags": []
     },
@@ -1678,6 +1910,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.864,
       "voiced": 0.66,
+      "segments": 2,
       "bytes": 5184,
       "flags": []
     },
@@ -1687,6 +1920,7 @@
       "voice": "en-GB-SoniaNeural",
       "seconds": 0.984,
       "voiced": 0.75,
+      "segments": 2,
       "bytes": 5904,
       "flags": []
     },
@@ -1695,9 +1929,10 @@
       "text": "أَحْسَنْتَ",
       "voice": "ar-SA-ZariyahNeural",
       "rate": "-10%",
-      "seconds": 1.032,
-      "voiced": 0.82,
-      "bytes": 6192,
+      "seconds": 1.08,
+      "voiced": 0.85,
+      "segments": 2,
+      "bytes": 6480,
       "flags": []
     },
     {
@@ -1707,6 +1942,7 @@
       "rate": "-10%",
       "seconds": 1.056,
       "voiced": 0.84,
+      "segments": 2,
       "bytes": 6336,
       "flags": []
     },
@@ -1717,6 +1953,7 @@
       "rate": "-10%",
       "seconds": 1.848,
       "voiced": 1.62,
+      "segments": 4,
       "bytes": 11088,
       "flags": []
     }

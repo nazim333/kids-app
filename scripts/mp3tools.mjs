@@ -69,9 +69,22 @@ async function decode(buf) {
  * Decodes the MP3 and finds where the voice starts and ends: the first and last 10 ms window whose RMS is
  * above `threshold` (relative to the loudest window). The default 0.5% (about -46 dB) keeps quiet final
  * consonants such as the f of قَاف (around 1-2% of the peak); the service's silence sits near 0.1%.
- * Returns seconds { total, start, end, voiced }.
+ *
+ * `cutAtGap`: end the span at the first pause (at least GAP_S below GAP_LEVEL of the peak) after the voice
+ * starts. Used to keep only the vowel of a word such as "at" (the pause is the t closure) or the first
+ * syllable of "صَ، صَ".
+ *
+ * Returns seconds { total, start, end, voiced, segments, cut }, where `segments` counts the loud parts (at
+ * least LOUD_LEVEL of the peak) inside the span separated by a dip (DIP_WINS windows below DIP_LEVEL): one
+ * sound such as "fuh" has 1; "fff" read as letter names ("ef ef ef") has 3.
  */
-export async function voicedSpan(buf, threshold = 0.005) {
+const GAP_LEVEL = 0.02;
+const GAP_S = 0.05;
+const LOUD_LEVEL = 0.4;
+const DIP_LEVEL = 0.15;
+const DIP_WINS = 2;
+
+export async function voicedSpan(buf, { threshold = 0.005, cutAtGap = false } = {}) {
   const { channelData, samplesDecoded, sampleRate, errors } = await decode(buf);
   if (errors?.length) throw new Error(`MP3 decode errors: ${errors.map((e) => e.message).join('; ')}`);
   if (!samplesDecoded) throw new Error('MP3 decoded to no samples');
@@ -85,26 +98,62 @@ export async function voicedSpan(buf, threshold = 0.005) {
   }
   const peak = Math.max(...rms);
   const total = pcm.length / sampleRate;
-  if (peak === 0) return { total, start: 0, end: 0, voiced: 0 };
-  const loud = rms.map((r) => r / peak >= threshold);
-  const first = loud.indexOf(true);
-  const last = loud.lastIndexOf(true);
+  if (peak === 0) return { total, start: 0, end: 0, voiced: 0, segments: 0, cut: false };
+  const level = rms.map((r) => r / peak);
+  const first = level.findIndex((v) => v >= threshold);
+  let last = level.findLastIndex((v) => v >= threshold);
+  const gapWins = Math.round(GAP_S / 0.01);
+  /** Index of the first window of a pause (gapWins quiet windows) after `from`, or -1. */
+  const pauseAfter = (from, to) => {
+    let run = 0;
+    for (let i = from; i <= to; i++) {
+      run = level[i] < GAP_LEVEL ? run + 1 : 0;
+      if (run >= gapWins) return i - run + 1;
+    }
+    return -1;
+  };
+  let cut = false;
+  if (cutAtGap) {
+    const firstLoud = level.findIndex((v) => v >= LOUD_LEVEL);
+    const gap = pauseAfter(firstLoud, last);
+    if (gap > 0) {
+      last = gap - 1;
+      while (last > first && level[last] < threshold) last--;
+      cut = true;
+    }
+  }
+  let segments = 0;
+  let inLoud = false;
+  let quiet = 0;
+  for (let i = first; i <= last; i++) {
+    if (level[i] >= LOUD_LEVEL) {
+      if (!inLoud) segments++;
+      inLoud = true;
+      quiet = 0;
+    } else if (level[i] < DIP_LEVEL) {
+      quiet++;
+      if (quiet >= DIP_WINS) inLoud = false;
+    } else {
+      quiet = 0;
+    }
+  }
   const start = first * 0.01;
   const end = (last + 1) * 0.01;
-  return { total, start, end, voiced: end - start };
+  return { total, start, end, voiced: end - start, segments, cut };
 }
 
 /**
- * Cuts whole frames of leading and trailing silence, keeping `margin` seconds around the voiced span.
- * Frame-level cut (no re-encoding); the margin keeps any bit-reservoir glitch in the first kept frame silent.
+ * Cuts whole frames of leading and trailing silence, keeping `margin` seconds before the voiced span and
+ * `endMargin` after it. Frame-level cut (no re-encoding); the margin keeps any bit-reservoir glitch in the
+ * first kept frame silent.
  */
-export function trimFrames(buf, span, margin = 0.1) {
+export function trimFrames(buf, span, margin = 0.1, endMargin = margin) {
   const frames = mp3Frames(buf);
   let t = 0;
   const kept = [];
   for (const f of frames) {
     const d = f.samples / f.sampleRate;
-    if (t + d >= span.start - margin && t <= span.end + margin) kept.push(f);
+    if (t + d >= span.start - margin && t <= span.end + endMargin) kept.push(f);
     t += d;
   }
   if (kept.length === 0) throw new Error('Trimming would leave no frames');

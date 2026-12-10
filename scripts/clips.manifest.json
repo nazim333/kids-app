@@ -4,364 +4,196 @@
     "source": "tts",
     "text": "أَلِف",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "أَلِف",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ba",
     "source": "tts",
     "text": "بَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "بَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ta",
     "source": "tts",
     "text": "تَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "تَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-tha",
     "source": "tts",
     "text": "ثَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "ثَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-jim",
     "source": "tts",
     "text": "جِيم",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "جِيم",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ha",
     "source": "tts",
     "text": "حَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "حَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-kha",
     "source": "tts",
     "text": "خَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "خَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-dal",
     "source": "tts",
     "text": "دَال",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "دَال",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-dhal",
     "source": "tts",
     "text": "ذَال",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "ذَال",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ra",
     "source": "tts",
     "text": "رَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "رَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-zay",
     "source": "tts",
     "text": "زَاي",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "زَاي",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-sin",
     "source": "tts",
     "text": "سِين",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "سِين",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-shin",
     "source": "tts",
     "text": "شِين",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "شِين",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-sad",
     "source": "tts",
     "text": "صَاد",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "صَاد",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-dad",
     "source": "tts",
     "text": "ضَاد",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "ضَاد",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-taa",
     "source": "tts",
     "text": "طَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "طَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-zaa",
     "source": "tts",
     "text": "ظَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "ظَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ayn",
     "source": "tts",
     "text": "عَيْن",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "عَيْن",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ghayn",
     "source": "tts",
     "text": "غَيْن",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "غَيْن",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-fa",
     "source": "tts",
     "text": "فَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "فَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-qaf",
     "source": "tts",
     "text": "قَاف",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "قَاف",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-kaf",
     "source": "tts",
     "text": "كَاف",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "كَاف",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-lam",
     "source": "tts",
     "text": "لَام",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "لَام",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-mim",
     "source": "tts",
     "text": "مِيم",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "مِيم",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-nun",
     "source": "tts",
     "text": "نُون",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "نُون",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-haa",
     "source": "tts",
     "text": "هَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "هَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-waw",
     "source": "tts",
     "text": "وَاو",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "وَاو",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-letter-ya",
     "source": "tts",
     "text": "يَاء",
     "voice": "ar-SA-ZariyahNeural",
-    "rate": "-10%",
-    "alt": [
-      {
-        "text": "يَاء",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "rate": "-10%"
   },
   {
     "id": "ar-sound-alif-a",
@@ -370,8 +202,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "أَ، أَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "أَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -382,8 +220,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "إِ، إِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "إِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -394,8 +238,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "أُ، أُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "أُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -404,12 +254,6 @@
     "source": "tts",
     "text": "رَأْ",
     "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "رَأْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ],
     "note": "Alif cannot carry sukun; uses the resting hamza after ra (as in ra's)."
   },
   {
@@ -419,8 +263,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "بَ، بَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "بَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -431,8 +281,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "بِ، بِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "بِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -443,8 +299,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "بُ، بُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "بُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -452,13 +314,7 @@
     "id": "ar-sound-ba-sukun",
     "source": "tts",
     "text": "أَبْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَبْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ta-a",
@@ -467,8 +323,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "تَ، تَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "تَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -479,8 +341,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "تِ، تِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "تِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -491,8 +359,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "تُ، تُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "تُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -500,13 +374,7 @@
     "id": "ar-sound-ta-sukun",
     "source": "tts",
     "text": "أَتْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَتْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-tha-a",
@@ -515,8 +383,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ثَ، ثَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ثَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -527,8 +401,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ثِ، ثِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ثِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -539,8 +419,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ثُ، ثُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ثُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -548,13 +434,7 @@
     "id": "ar-sound-tha-sukun",
     "source": "tts",
     "text": "أَثْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَثْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-jim-a",
@@ -563,8 +443,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "جَ، جَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "جَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -575,8 +461,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "جِ، جِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "جِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -587,8 +479,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "جُ، جُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "جُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -596,13 +494,7 @@
     "id": "ar-sound-jim-sukun",
     "source": "tts",
     "text": "أَجْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَجْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ha-a",
@@ -611,8 +503,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "حَ، حَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "حَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -623,8 +521,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "حِ، حِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "حِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -635,8 +539,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "حُ، حُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "حُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -644,13 +554,7 @@
     "id": "ar-sound-ha-sukun",
     "source": "tts",
     "text": "أَحْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَحْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-kha-a",
@@ -659,8 +563,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "خَ، خَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "خَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -671,8 +581,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "خِ، خِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "خِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -683,8 +599,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "خُ، خُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "خُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -692,13 +614,7 @@
     "id": "ar-sound-kha-sukun",
     "source": "tts",
     "text": "أَخْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَخْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-dal-a",
@@ -707,8 +623,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "دَ، دَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "دَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -719,8 +641,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "دِ، دِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "دِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -731,8 +659,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "دُ، دُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "دُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -740,13 +674,7 @@
     "id": "ar-sound-dal-sukun",
     "source": "tts",
     "text": "أَدْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَدْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-dhal-a",
@@ -755,8 +683,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ذَ، ذَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ذَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -767,8 +701,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ذِ، ذِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ذِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -779,8 +719,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ذُ، ذُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ذُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -788,13 +734,7 @@
     "id": "ar-sound-dhal-sukun",
     "source": "tts",
     "text": "أَذْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَذْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ra-a",
@@ -803,8 +743,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "رَ، رَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "رَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -815,8 +761,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "رِ، رِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "رِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -827,8 +779,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "رُ، رُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "رُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -836,13 +794,7 @@
     "id": "ar-sound-ra-sukun",
     "source": "tts",
     "text": "أَرْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَرْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-zay-a",
@@ -851,8 +803,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "زَ، زَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "زَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -863,8 +821,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "زِ، زِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "زِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -875,8 +839,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "زُ، زُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "زُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -884,13 +854,7 @@
     "id": "ar-sound-zay-sukun",
     "source": "tts",
     "text": "أَزْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَزْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-sin-a",
@@ -899,8 +863,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "سَ، سَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "سَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -911,8 +881,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "سِ، سِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "سِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -923,8 +899,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "سُ، سُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "سُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -932,13 +914,7 @@
     "id": "ar-sound-sin-sukun",
     "source": "tts",
     "text": "أَسْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَسْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-shin-a",
@@ -947,8 +923,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "شَ، شَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "شَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -959,8 +941,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "شِ، شِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "شِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -971,8 +959,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "شُ، شُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "شُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -980,13 +974,7 @@
     "id": "ar-sound-shin-sukun",
     "source": "tts",
     "text": "أَشْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَشْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-sad-a",
@@ -995,8 +983,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "صَ، صَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "صَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1007,8 +1001,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "صِ، صِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "صِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1019,8 +1019,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "صُ، صُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "صُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1028,13 +1034,7 @@
     "id": "ar-sound-sad-sukun",
     "source": "tts",
     "text": "أَصْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَصْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-dad-a",
@@ -1043,8 +1043,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ضَ، ضَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ضَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1055,8 +1061,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ضِ، ضِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ضِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1067,8 +1079,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ضُ، ضُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ضُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1076,13 +1094,7 @@
     "id": "ar-sound-dad-sukun",
     "source": "tts",
     "text": "أَضْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَضْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-taa-a",
@@ -1091,8 +1103,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "طَ، طَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "طَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1103,8 +1121,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "طِ، طِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "طِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1115,8 +1139,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "طُ، طُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "طُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1124,13 +1154,7 @@
     "id": "ar-sound-taa-sukun",
     "source": "tts",
     "text": "أَطْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَطْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-zaa-a",
@@ -1139,8 +1163,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ظَ، ظَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ظَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1151,8 +1181,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ظِ، ظِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ظِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1163,8 +1199,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "ظُ، ظُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "ظُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1172,13 +1214,7 @@
     "id": "ar-sound-zaa-sukun",
     "source": "tts",
     "text": "أَظْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَظْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ayn-a",
@@ -1187,8 +1223,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "عَ، عَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "عَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1199,8 +1241,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "عِ، عِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "عِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1211,8 +1259,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "عُ، عُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "عُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1220,13 +1274,7 @@
     "id": "ar-sound-ayn-sukun",
     "source": "tts",
     "text": "أَعْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَعْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ghayn-a",
@@ -1235,8 +1283,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "غَ، غَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "غَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1247,8 +1301,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "غِ، غِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "غِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1259,8 +1319,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "غُ، غُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "غُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1268,13 +1334,7 @@
     "id": "ar-sound-ghayn-sukun",
     "source": "tts",
     "text": "أَغْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَغْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-fa-a",
@@ -1283,8 +1343,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "فَ، فَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "فَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1295,8 +1361,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "فِ، فِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "فِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1307,8 +1379,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "فُ، فُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "فُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1316,13 +1394,7 @@
     "id": "ar-sound-fa-sukun",
     "source": "tts",
     "text": "أَفْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَفْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-qaf-a",
@@ -1331,8 +1403,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "قَ، قَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "قَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1343,8 +1421,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "قِ، قِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "قِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1355,8 +1439,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "قُ، قُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "قُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1364,13 +1454,7 @@
     "id": "ar-sound-qaf-sukun",
     "source": "tts",
     "text": "أَقْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَقْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-kaf-a",
@@ -1379,8 +1463,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "كَ، كَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "كَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1391,8 +1481,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "كِ، كِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "كِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1403,8 +1499,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "كُ، كُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "كُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1412,13 +1514,7 @@
     "id": "ar-sound-kaf-sukun",
     "source": "tts",
     "text": "أَكْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَكْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-lam-a",
@@ -1427,8 +1523,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "لَ، لَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "لَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1439,8 +1541,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "لِ، لِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "لِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1451,8 +1559,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "لُ، لُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "لُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1460,13 +1574,7 @@
     "id": "ar-sound-lam-sukun",
     "source": "tts",
     "text": "أَلْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَلْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-mim-a",
@@ -1475,8 +1583,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "مَ، مَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "مَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1487,8 +1601,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "مِ، مِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "مِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1499,8 +1619,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "مُ، مُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "مُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1508,13 +1634,7 @@
     "id": "ar-sound-mim-sukun",
     "source": "tts",
     "text": "أَمْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَمْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-nun-a",
@@ -1523,8 +1643,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "نَ، نَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "نَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1535,8 +1661,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "نِ، نِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "نِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1547,8 +1679,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "نُ، نُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "نُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1556,13 +1694,7 @@
     "id": "ar-sound-nun-sukun",
     "source": "tts",
     "text": "أَنْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَنْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-haa-a",
@@ -1571,8 +1703,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "هَ، هَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "هَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1583,8 +1721,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "هِ، هِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "هِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1595,8 +1739,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "هُ، هُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "هُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1604,13 +1754,7 @@
     "id": "ar-sound-haa-sukun",
     "source": "tts",
     "text": "أَهْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَهْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-waw-a",
@@ -1619,8 +1763,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "وَ، وَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "وَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1631,8 +1781,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "وِ، وِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "وِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1643,8 +1799,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "وُ، وُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "وُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1652,13 +1814,7 @@
     "id": "ar-sound-waw-sukun",
     "source": "tts",
     "text": "أَوْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَوْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "ar-sound-ya-a",
@@ -1667,8 +1823,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "يَ، يَ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "يَ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1679,8 +1841,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "يِ، يِ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "يِ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1691,8 +1859,14 @@
     "voice": "ar-SA-ZariyahNeural",
     "alt": [
       {
+        "text": "يُ، يُ",
+        "voice": "ar-SA-ZariyahNeural",
+        "cut": "gap"
+      },
+      {
         "text": "يُ",
-        "voice": "ar-SA-HamedNeural"
+        "voice": "ar-SA-ZariyahNeural",
+        "rate": "+25%"
       }
     ]
   },
@@ -1700,22 +1874,17 @@
     "id": "ar-sound-ya-sukun",
     "source": "tts",
     "text": "أَيْ",
-    "voice": "ar-SA-ZariyahNeural",
-    "alt": [
-      {
-        "text": "أَيْ",
-        "voice": "ar-SA-HamedNeural"
-      }
-    ]
+    "voice": "ar-SA-ZariyahNeural"
   },
   {
     "id": "en-sound-a",
     "source": "tts",
-    "text": "ah",
+    "text": "at",
     "voice": "en-GB-SoniaNeural",
+    "cut": "gap",
     "alt": [
       {
-        "text": "aa",
+        "text": "ah",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -1771,14 +1940,8 @@
   {
     "id": "en-sound-f",
     "source": "tts",
-    "text": "fff",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "ff",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "fuh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-g",
@@ -1807,11 +1970,12 @@
   {
     "id": "en-sound-i",
     "source": "tts",
-    "text": "ih",
+    "text": "it",
     "voice": "en-GB-SoniaNeural",
+    "cut": "gap",
     "alt": [
       {
-        "text": "ihh",
+        "text": "ih",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -1843,14 +2007,8 @@
   {
     "id": "en-sound-l",
     "source": "tts",
-    "text": "lll",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "luh",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "luh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-m",
@@ -1867,21 +2025,21 @@
   {
     "id": "en-sound-n",
     "source": "tts",
-    "text": "nnn",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "nn",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "nuh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-o",
     "source": "tts",
-    "text": "o",
+    "text": "ot",
     "voice": "en-GB-SoniaNeural",
+    "cut": "gap",
     "alt": [
+      {
+        "voice": "en-GB-SoniaNeural",
+        "text": "odd",
+        "cut": "gap"
+      },
       {
         "text": "aw",
         "voice": "en-GB-SoniaNeural"
@@ -1893,9 +2051,10 @@
     "source": "tts",
     "text": "puh",
     "voice": "en-GB-SoniaNeural",
+    "cut": "gap",
     "alt": [
       {
-        "text": "ph",
+        "text": "pah",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -1927,14 +2086,8 @@
   {
     "id": "en-sound-s",
     "source": "tts",
-    "text": "sss",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "ss",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "suh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-t",
@@ -1951,11 +2104,12 @@
   {
     "id": "en-sound-u",
     "source": "tts",
-    "text": "uh",
+    "text": "up",
     "voice": "en-GB-SoniaNeural",
+    "cut": "gap",
     "alt": [
       {
-        "text": "uhh",
+        "text": "uh",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -1963,14 +2117,8 @@
   {
     "id": "en-sound-v",
     "source": "tts",
-    "text": "vvv",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "vuh",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "vuh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-w",
@@ -1987,11 +2135,11 @@
   {
     "id": "en-sound-x",
     "source": "tts",
-    "text": "ks",
+    "text": "kuhs",
     "voice": "en-GB-SoniaNeural",
     "alt": [
       {
-        "text": "ksss",
+        "text": "ks",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -2011,14 +2159,8 @@
   {
     "id": "en-sound-z",
     "source": "tts",
-    "text": "zzz",
-    "voice": "en-GB-SoniaNeural",
-    "alt": [
-      {
-        "text": "zz",
-        "voice": "en-GB-SoniaNeural"
-      }
-    ]
+    "text": "zuh",
+    "voice": "en-GB-SoniaNeural"
   },
   {
     "id": "en-sound-sh",
@@ -2047,11 +2189,11 @@
   {
     "id": "en-sound-th",
     "source": "tts",
-    "text": "thh",
+    "text": "thuh",
     "voice": "en-GB-SoniaNeural",
     "alt": [
       {
-        "text": "th",
+        "text": "thh",
         "voice": "en-GB-SoniaNeural"
       }
     ]
@@ -2059,11 +2201,11 @@
   {
     "id": "en-sound-ng",
     "source": "tts",
-    "text": "ng",
+    "text": "ing",
     "voice": "en-GB-SoniaNeural",
     "alt": [
       {
-        "text": "nng",
+        "text": "ng",
         "voice": "en-GB-SoniaNeural"
       }
     ]

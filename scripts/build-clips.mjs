@@ -7,8 +7,10 @@
 //   node scripts/build-clips.mjs --only a,b      (re)build just these ids (implies --force for them)
 //
 // Each clip is trimmed of the voice service's leading/trailing silence (whole MP3 frames, no re-encoding).
-// Suspicious lengths are flagged; a flagged clip is retried with the entry's `alt` texts/voices and the best
-// candidate is kept. Writes scripts/clips.report.json and the clip entry in src/content/credits.ts.
+// A candidate with `cut: 'gap'` keeps only the sound before its first pause (the a of "at", the first صَ of
+// "صَ، صَ"). Suspicious clips are flagged (lengths, several separate sounds where one is expected = maybe
+// spelled out, a syllable as long as its letter name); a flagged clip is retried with the entry's `alt`
+// candidates ({ text, voice?, rate?, cut? }) and the best one is kept. Writes scripts/clips.report.json and the clip entry in src/content/credits.ts.
 // Set PYTHON to choose the Python executable (default `python`).
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -52,22 +54,29 @@ const nameIdOf = (id) => {
   return m ? `ar-letter-${m[1]}` : undefined;
 };
 
-function flagsFor(id, seconds, voiced, nameVoiced) {
+/** Clips that should be one sound: phonics sounds and one-vowel syllables (several loud parts = spelled out). */
+const oneSound = (id) => id.startsWith('en-sound-') || SYLLABLE.test(id);
+
+/** `m`: { seconds, voiced, segments, noPause } of a trimmed candidate. */
+function flagsFor(id, m, nameVoiced) {
   const { max, min } = limits(id);
   const flags = [];
-  if (seconds > max) flags.push(`long (${seconds.toFixed(2)} s > ${max} s)`);
-  if (voiced < min) flags.push(`short (voice ${voiced.toFixed(2)} s < ${min} s)`);
-  if (nameVoiced && voiced >= NAME_RATIO * nameVoiced) {
-    flags.push(`as long as the letter name (voice ${voiced.toFixed(2)} s vs ${nameVoiced.toFixed(2)} s)`);
+  if (m.seconds > max) flags.push(`long (${m.seconds.toFixed(2)} s > ${max} s)`);
+  if (m.voiced < min) flags.push(`short (voice ${m.voiced.toFixed(2)} s < ${min} s)`);
+  if (oneSound(id) && m.segments > 1) flags.push(`${m.segments} separate sounds (maybe spelled out)`);
+  if (m.noPause) flags.push('no pause found to cut at');
+  if (nameVoiced && m.voiced >= NAME_RATIO * nameVoiced) {
+    flags.push(`as long as the letter name (voice ${m.voiced.toFixed(2)} s vs ${nameVoiced.toFixed(2)} s)`);
   }
   return flags;
 }
 
 /** How far outside the allowed range a candidate is (0 = fine). */
-function badness(id, seconds, voiced, nameVoiced) {
+function badness(id, m, nameVoiced) {
   const { max, min } = limits(id);
-  const nameExcess = nameVoiced ? Math.max(0, voiced - NAME_RATIO * nameVoiced + 0.001) : 0;
-  return Math.max(0, seconds - max) + Math.max(0, min - voiced) + nameExcess;
+  const nameExcess = nameVoiced ? Math.max(0, m.voiced - NAME_RATIO * nameVoiced + 0.001) : 0;
+  const extraSounds = oneSound(id) ? Math.max(0, m.segments - 1) : 0;
+  return Math.max(0, m.seconds - max) + Math.max(0, min - m.voiced) + nameExcess + extraSounds + (m.noPause ? 1 : 0);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -108,21 +117,34 @@ async function writeWithRetry(file, data) {
 }
 
 /** Generates every candidate until one passes the checks; keeps the best. */
+/** The settings a candidate is generated with: its own, else the entry's. */
+const settings = (c, entry) => ({
+  text: c.text, voice: c.voice ?? entry.voice, rate: c.rate ?? entry.rate, cut: c.cut,
+});
+
+/**
+ * Generates every candidate until one passes the checks; keeps the best.
+ * A candidate with `cut: 'gap'` keeps only the sound before its first pause ("at" → the a of at).
+ */
 async function build(entry, nameVoiced) {
-  const candidates = [{ text: entry.text, voice: entry.voice }, ...(entry.alt ?? [])];
+  const candidates = [
+    settings({ text: entry.text, voice: entry.voice, rate: entry.rate, cut: entry.cut }, entry),
+    ...(entry.alt ?? []).map((a) => settings(a, entry)),
+  ];
   const tmp = join(tmpdir(), `clip-${process.pid}-${entry.id}.mp3`);
   let best;
   const tried = [];
   try {
     for (const c of candidates) {
-      const raw = await tts(c.text, c.voice, entry.rate, tmp);
-      const span = await voicedSpan(raw);
+      const raw = await tts(c.text, c.voice, c.rate, tmp);
+      const span = await voicedSpan(raw, { cutAtGap: c.cut === 'gap' });
       if (span.voiced === 0) throw new Error(`"${c.text}" [${c.voice}] came back silent`);
-      const mp3 = trimFrames(raw, span);
-      const seconds = mp3Duration(mp3);
-      const score = badness(entry.id, seconds, span.voiced, nameVoiced);
-      tried.push({ text: c.text, voice: c.voice, seconds: round(seconds), voiced: round(span.voiced) });
-      if (!best || score < best.score) best = { ...c, mp3, seconds, voiced: span.voiced, score };
+      // After a cut, stop just past the sound so the next one (the t of "at") stays out.
+      const mp3 = trimFrames(raw, span, 0.1, span.cut ? 0.02 : 0.1);
+      const m = { seconds: mp3Duration(mp3), voiced: span.voiced, segments: span.segments, noPause: c.cut === 'gap' && !span.cut };
+      const score = badness(entry.id, m, nameVoiced);
+      tried.push({ ...describe(c), seconds: round(m.seconds), voiced: round(m.voiced), segments: m.segments });
+      if (!best || score < best.score) best = { c, mp3, m, score };
       if (score === 0) break;
     }
   } finally {
@@ -130,20 +152,34 @@ async function build(entry, nameVoiced) {
   }
   await writeWithRetry(join(OUT_DIR, `${entry.id}.mp3`), best.mp3);
   return {
-    id: entry.id, text: best.text, voice: best.voice, ...(entry.rate ? { rate: entry.rate } : {}),
-    seconds: round(best.seconds), voiced: round(best.voiced), bytes: best.mp3.length,
-    flags: flagsFor(entry.id, best.seconds, best.voiced, nameVoiced), ...(tried.length > 1 ? { tried } : {}),
+    id: entry.id, ...describe(best.c),
+    seconds: round(best.m.seconds), voiced: round(best.m.voiced), segments: best.m.segments, bytes: best.mp3.length,
+    flags: flagsFor(entry.id, best.m, nameVoiced), ...(tried.length > 1 ? { tried } : {}),
   };
 }
 
-/** Re-measures a clip that is already on disk (kept from an earlier run). */
+/** text/voice/rate/cut of a candidate, without empty fields. */
+const describe = (c) => ({
+  text: c.text, voice: c.voice, ...(c.rate ? { rate: c.rate } : {}), ...(c.cut ? { cut: c.cut } : {}),
+});
+
+/**
+ * Re-measures a clip that is already on disk (kept from an earlier run). What it was made from comes from
+ * the previous report; without one that is unknown (the manifest text may not be the take that was kept),
+ * so it is flagged instead of guessed.
+ */
 async function measure(entry, previous) {
   const mp3 = readFileSync(join(OUT_DIR, `${entry.id}.mp3`));
-  const seconds = mp3Duration(mp3);
-  const { voiced } = await voicedSpan(mp3);
+  const span = await voicedSpan(mp3);
+  const m = { seconds: mp3Duration(mp3), voiced: span.voiced, segments: span.segments, noPause: false };
+  const source = previous
+    ? describe(previous)
+    : { text: '(unknown)', voice: '(unknown)' };
   return {
-    ...(previous ?? { id: entry.id, text: entry.text, voice: entry.voice, ...(entry.rate ? { rate: entry.rate } : {}) }),
-    seconds: round(seconds), voiced: round(voiced), bytes: mp3.length, flags: flagsFor(entry.id, seconds, voiced),
+    id: entry.id, ...source,
+    seconds: round(m.seconds), voiced: round(m.voiced), segments: m.segments, bytes: mp3.length,
+    flags: [...flagsFor(entry.id, m), ...(previous ? [] : ['not in the report: source unknown, rebuild with --only'])],
+    ...(previous?.tried ? { tried: previous.tried } : {}),
   };
 }
 
@@ -160,7 +196,7 @@ function writeCredits(voices) {
     '  {',
     "    what: 'Letter and sound clips',",
     `    author: 'Generated with Microsoft Edge neural text-to-speech (voices ${voices.join(', ')})',`,
-    "    licence: 'Generated for this family\\'s personal use (no outside recordings)',",
+    "    licence: 'Voice clips generated with Microsoft Edge text-to-speech for this family\\'s private use (no outside recordings)',",
     '  },',
     CLIP_CREDIT_END,
   ].join('\n');
@@ -229,9 +265,10 @@ async function main() {
   for (const entry of manifest) {
     const r = results.get(entry.id);
     const nameVoiced = results.get(nameIdOf(entry.id) ?? '')?.voiced;
-    if (!r || !nameVoiced) continue;
-    r.flags = flagsFor(entry.id, r.seconds, r.voiced, nameVoiced);
-    if (r.flags.length && rebuilt.has(entry.id)) retry.push({ entry, nameVoiced });
+    if (!r || !nameVoiced || r.voiced < NAME_RATIO * nameVoiced) continue;
+    r.flags = [...r.flags.filter((f) => !f.startsWith('as long as the letter name')),
+      `as long as the letter name (voice ${r.voiced.toFixed(2)} s vs ${nameVoiced.toFixed(2)} s)`];
+    if (rebuilt.has(entry.id)) retry.push({ entry, nameVoiced });
   }
   if (retry.length) console.log(`\nRetrying ${retry.length} syllable(s) that are as long as their letter name:`);
   await pool(retry, async ({ entry, nameVoiced }) => {
@@ -245,7 +282,7 @@ async function main() {
   const totalBytes = clips.reduce((s, c) => s + c.bytes, 0);
   const flagged = clips.filter((c) => c.flags.length);
   writeFileSync(REPORT, `${JSON.stringify({ count: clips.length, totalBytes, flagged: flagged.map((c) => c.id), clips }, null, 2)}\n`, 'utf8');
-  if (failures.length === 0 && missing.length === 0) writeCredits([...new Set(clips.map((c) => c.voice))].sort());
+  if (failures.length === 0 && missing.length === 0) writeCredits([...new Set(clips.map((c) => c.voice).filter((v) => v !== '(unknown)'))].sort());
 
   console.log(`\nBuilt ${built}, ${clips.length} clips, ${(totalBytes / 1024 / 1024).toFixed(2)} MB total.`);
   if (flagged.length) {
