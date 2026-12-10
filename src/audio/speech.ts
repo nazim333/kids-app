@@ -1,4 +1,5 @@
 import type { Lang } from '../data/types';
+import { registerStopper, stopAll } from './stop';
 
 /** en: prefer British (en-GB), else any en-*. ar: prefer ar-SA, else any ar-*. */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | null {
@@ -32,6 +33,8 @@ function getSynth(): SpeechSynthesis | null {
   return typeof speechSynthesis === 'undefined' ? null : speechSynthesis;
 }
 
+registerStopper(() => getSynth()?.cancel());
+
 /** Resolves when speech ends. Never throws: with no voice it logs and resolves immediately. */
 export async function speak(text: string, lang: Lang, opts: { rate?: number } = {}): Promise<void> {
   const synth = getSynth();
@@ -51,10 +54,11 @@ export async function speak(text: string, lang: Lang, opts: { rate?: number } = 
     u.rate = opts.rate ?? 0.9;
     u.onend = () => resolve();
     u.onerror = (e) => {
-      console.warn('Speech error', e);
+      const reason = (e as { error?: string }).error;
+      if (reason !== 'canceled' && reason !== 'interrupted') console.warn('Speech error', e);
       resolve();
     };
-    synth.cancel();
+    stopAll(); // silences any playing clip and cancels earlier speech
     synth.speak(u);
   });
 }

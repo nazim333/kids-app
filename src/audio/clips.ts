@@ -1,6 +1,7 @@
 import { get } from '../data/db';
 import type { Lang } from '../data/types';
 import { speak } from './speech';
+import { registerStopper, stopAll } from './stop';
 
 let audio: HTMLAudioElement | null = null;
 /** Settles the clip currently playing (resolves it), so a new sound can take over. */
@@ -11,6 +12,8 @@ function el(): HTMLAudioElement {
   return audio;
 }
 
+registerStopper(() => stopCurrent?.());
+
 /**
  * Plays a clip: the parent's recording if stored, else /audio/clips/<clipId>.mp3.
  * Stops any current sound first (the stopped one resolves). Resolves when playback ends.
@@ -18,7 +21,7 @@ function el(): HTMLAudioElement {
  */
 export async function playClip(clipId: string): Promise<void> {
   const override = await get('audio', clipId);
-  stopCurrent?.();
+  stopAll(); // stops the current clip and any speech
   const a = el();
   const url = override ? URL.createObjectURL(override.blob) : `/audio/clips/${clipId}.mp3`;
   return new Promise<void>((resolve, reject) => {
@@ -70,21 +73,33 @@ export async function say(item: { clipId?: string; text?: string; lang: Lang }):
 const SILENT_WAV =
   'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let unlocked = false;
+let unlocking: Promise<boolean> | null = null;
 
-/** Call from the first user tap: iOS only allows sound after a gesture. Safe to call repeatedly. */
-export function unlockAudio(): void {
-  if (unlocked) return;
-  unlocked = true;
-  try {
-    const a = el();
-    a.src = SILENT_WAV;
-    void a.play()?.catch((e) => console.warn('Audio unlock was blocked', e));
-    if (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
-      const u = new SpeechSynthesisUtterance('');
-      u.volume = 0;
-      speechSynthesis.speak(u);
+/**
+ * Call from a tap's click handler (iOS only grants audio permission on click/touchend, not pointerdown).
+ * Uses its own throwaway element so it never interferes with real playback.
+ * Resolves true once unlocked. Stays re-armed (can be retried by the next tap) if it was blocked.
+ */
+export function unlockAudio(): Promise<boolean> {
+  if (unlocked) return Promise.resolve(true);
+  if (unlocking) return unlocking;
+  unlocking = (async () => {
+    try {
+      const a = new Audio();
+      a.src = SILENT_WAV;
+      await a.play();
+      if (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
+        const u = new SpeechSynthesisUtterance('');
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      }
+      unlocked = true;
+    } catch (e) {
+      console.warn('Audio unlock was blocked; will retry on the next tap', e);
+    } finally {
+      unlocking = null;
     }
-  } catch (e) {
-    console.warn('Audio unlock failed', e);
-  }
+    return unlocked;
+  })();
+  return unlocking;
 }
