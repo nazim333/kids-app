@@ -26,7 +26,7 @@ Push the changes to `main`. When the iPad is online and the app is opened, it fe
 
 On the "Who is playing" screen tap **Parents**. Answer the multiplication question (a wrong answer goes back to the children). Tabs:
 
-- **Progress** and **Settings** (play-time limit, language, levels).
+- **Progress** and **Settings** (play-time limit, learning areas, first language and voice speed, levels).
 - **Record my voice**: replace any spoken sound with your own recording.
 - **Backup**: export everything to a file (save it in Files or iCloud Drive), or import a backup. Importing replaces everything on the iPad.
 
@@ -34,7 +34,7 @@ New Arabic letters unlock after two correct runs of the earlier ones.
 
 ## Check the voice clips (computer only)
 
-Run `npm install`, then `npm run dev`, and open `http://localhost:5173/#/dev/clips`. Listen to every clip and tick any that sound wrong. Then re-record those in the parent area (**Record my voice**). This page is not in the published app.
+This needs Node.js installed on a computer. Run `npm install`, then `npm run dev`, and open `http://localhost:5173/#/dev/clips`. Listen to every clip and tick any that sound wrong. Then re-record those in the parent area (**Record my voice**). This page is not in the published app.
 
 ## Check on the iPad (airplane mode on)
 

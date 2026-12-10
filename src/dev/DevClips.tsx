@@ -66,7 +66,7 @@ export function DevClips() {
     audio.current = a;
     a.onended = () => resolve();
     a.onpause = () => resolve();
-    a.onerror = () => reject(new Error(`Could not load /audio/clips/${id}.mp3`));
+    a.onerror = () => reject(new Error(`Could not load ${clipUrl(id)}`));
     a.play().catch(reject);
   });
 
