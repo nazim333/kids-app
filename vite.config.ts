@@ -14,7 +14,8 @@ export default defineConfig({
   plugins: [
     preact(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': a new version waits until the app is on the "Who is playing" screen (src/logic/appUpdate.ts).
+      registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
         name: 'Learn & Play',

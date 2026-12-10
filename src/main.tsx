@@ -5,8 +5,11 @@ import { registerSW } from 'virtual:pwa-register';
 import '@fontsource/noto-naskh-arabic/arabic-400.css';
 import '@fontsource/andika/latin-400.css';
 import './activities';
-import { App } from './app';
+import { effect } from '@preact/signals';
+import { App, screen } from './app';
+import { screenShown, updateWaiting } from './logic/appUpdate';
 import { notifyOfflineReady } from './logic/offlineReady';
+import { requestPersistentStorage } from './logic/persistStorage';
 import './styles.css';
 
 const root = document.getElementById('app')!;
@@ -24,6 +27,15 @@ if (import.meta.env.DEV && location.hash.startsWith('#/dev/strokes')) {
     (err) => console.error('Could not open the clips dev page', err),
   );
 } else {
-  registerSW({ immediate: true, onOfflineReady: notifyOfflineReady });
+  // A new version is downloaded in the background and switched to only on the "Who is playing"
+  // screen (see logic/appUpdate), so a reload never interrupts a child's activity.
+  const updateSW = registerSW({
+    immediate: true,
+    onOfflineReady: notifyOfflineReady,
+    onNeedRefresh: () => updateWaiting(updateSW),
+    onRegisterError: (err: unknown) => console.error('Could not register the offline service worker', err),
+  });
+  effect(() => screenShown(screen.value.name));
+  void requestPersistentStorage();
   render(<App />, root);
 }

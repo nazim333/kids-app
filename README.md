@@ -20,13 +20,14 @@ The tests run first. If one fails, nothing is published and the old version stay
 
 ## Update later
 
-Push the changes to `main`. When the iPad is online and the app is opened, it fetches the new version by itself (it can take one more open to switch over). Children's data is kept.
+Push the changes to `main`. When the iPad is online and the app is opened, it downloads the new version by itself, but only switches to it on the "Who is playing" screen (the app reloads there for a moment), never in the middle of a game. If it is downloaded while a child is playing, it switches the next time anyone goes back to "Who is playing" or opens the app. Children's data is kept.
 
 ## Parent area
 
 On the "Who is playing" screen tap **Parents**. Answer the multiplication question (a wrong answer goes back to the children). Tabs:
 
-- **Progress** and **Settings** (play-time limit, learning areas, first language and voice speed, levels).
+- **Progress** and **Settings** (play-time limit, learning areas, which learning comes first, voice speed, levels).
+- **Learning that comes first** (English first or Arabic first) does not change the app's language: menus, praise and instructions are always in English. Arabic first puts the Arabic games before the English ones in today's plan and in each area, and makes Listen and do and the memory word cards start in Arabic (the child can switch Listen and do back to English).
 - **Record my voice**: replace any spoken sound with your own recording.
 - **Backup**: export everything to a file (save it in Files or iCloud Drive), or import a backup. Importing replaces everything on the iPad.
 
