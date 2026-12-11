@@ -220,8 +220,8 @@ export function ChildSettings({ profileId, onDeleted }: { profileId: string; onD
         </label>
         <p data-first-lang-hint style={{ margin: '0 0 8px', fontSize: '16px', color: '#555' }}>
           Arabic first puts the Arabic games (letters, sounds, Arabic tracing) before the English ones in today&apos;s
-          plan and in each area, and starts Listen and do and Memory pairs&apos; word cards in Arabic (the child can
-          switch Listen and do back). Menus, praise and instructions stay in English either way.
+          plan and in each area, and makes Listen and do start in Arabic (the child can switch it back). Menus,
+          praise and instructions, and every other game, stay in English either way.
         </p>
         <label style={{ display: 'block', margin: '6px 0' }}>
           Voice speed{' '}

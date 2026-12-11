@@ -84,8 +84,8 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
           return { def: d, level: await currentLevel(profileId, d), itemIds: g.itemIds };
         }),
       );
-      // The child's first language (which language's learning comes first) is the default language of the
-      // games played in either language (e.g. Listen and do); the app's own language stays English.
+      // The child's first language (which language's learning comes first) is the starting language of
+      // activities marked followsFirstLang (Listen and do); every other activity gets 'en'.
       return { rate: settings?.voiceRate ?? 0.9, level, lang: profile?.firstLang ?? ('en' as Lang), warmUps };
     })()
       .then((s) => {
@@ -165,6 +165,8 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
     </button>
   );
 
+  const langFor = (d: ActivityDef): Lang => (d.followsFirstLang ? setup.current.lang : 'en');
+
   let body = null;
   if (phase.k === 'warmup') {
     const w = setup.current.warmUps[phase.index];
@@ -172,13 +174,13 @@ export function ActivityHost({ profileId, activityId }: { profileId: string; act
     body = (
       <div data-warmup>
         <div aria-hidden="true" style={{ textAlign: 'center', fontSize: '64px' }}>{'☀️'}</div>
-        <C key={`warm-${phase.index}`} profileId={profileId} level={w.level} lang={setup.current.lang} reviewItemIds={w.itemIds}
+        <C key={`warm-${phase.index}`} profileId={profileId} level={w.level} lang={langFor(w.def)} reviewItemIds={w.itemIds}
           onDone={(r) => onWarmUpDone(phase.index, r)} />
       </div>
     );
   } else if (phase.k === 'play' && def) {
     const C = def.component;
-    body = <C key="play" profileId={profileId} level={setup.current.level} lang={setup.current.lang} onDone={onPlayDone} />;
+    body = <C key="play" profileId={profileId} level={setup.current.level} lang={langFor(def)} onDone={onPlayDone} />;
   } else if (phase.k === 'celebrate') {
     body = (
       <Celebrate choices={phase.choices} stickers={phase.stickers} planBonus={phase.bonus}

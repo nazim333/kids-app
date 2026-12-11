@@ -59,5 +59,5 @@ register({
 });
 register({
   id: 'memory.listendo', area: 'memory', skillId: 'multistep.listen', maxLevel: MAX_GAME_LEVEL, icon: '\u{1F442}',
-  titleClip: { text: 'Listen and do', lang: 'en' }, component: ListenDo,
+  titleClip: { text: 'Listen and do', lang: 'en' }, followsFirstLang: true, component: ListenDo,
 });

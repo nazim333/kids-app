@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { cleanup, fireEvent, render } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultSettings, put } from '../../src/data/db';
-import { wipe } from '../data/helpers';
+import { mkProfile, wipe } from '../data/helpers';
 
 const said = vi.hoisted(() => [] as { clipId?: string; text?: string; lang: string }[]);
 vi.mock('../../src/audio/clips', () => ({
@@ -21,6 +21,7 @@ import { MISSING_ROUNDS, WhatsMissing } from '../../src/activities/WhatsMissing'
 import { StopGo } from '../../src/activities/StopGo';
 import { pairsConfig, stopGoConfig } from '../../src/activities/levels';
 import { unlockedLetterIds } from '../../src/content/arabicLetters';
+import { ActivityHost } from '../../src/screens/ActivityHost';
 
 /**
  * A real macrotask turn (setImmediate is not faked; a real 0 ms timeout is ~15 ms on Windows): lets
@@ -269,16 +270,18 @@ describe('memory and focus games', { timeout: 30_000 }, () => {
     expect(said.some((s) => s.lang === 'en' && s.text === word.textContent)).toBe(true);
   });
 
-  it('pairs with lang "ar" (Arabic first) shows Arabic word cards but keeps the instructions in English', async () => {
-    const { container } = render(<Pairs profileId="p" level={7} lang="ar" onDone={onDoneSpy()} rand={seeded(1)} />);
+  it('pairs stays English for an Arabic-first child: the host passes lang "en" to it', async () => {
+    await put('profiles', { ...mkProfile('p'), firstLang: 'ar' });
+    await put('skills', { profileId: 'p', skillId: 'memory.pairs', level: 7, upStreak: 0, downStreak: 0 });
+    expect(registry['memory.pairs'].followsFirstLang).toBeFalsy();
+    const { container } = render(<ActivityHost profileId="p" activityId="memory.pairs" />);
     await until(() => qa(container, '[data-card]').length > 0, 'cards');
-    expect(said.some((s) => s.lang === 'en' && /find the pairs/i.test(s.text ?? ''))).toBe(true);
     const word = qa(container, '[data-kind="word"]')[0];
     fireEvent.click(word);
     await tick(50);
-    expect(word.querySelector('[dir="rtl"][lang="ar"]')).not.toBeNull();
-    expect(said.some((s) => s.lang === 'ar')).toBe(true);
-    expect(said.filter((s) => s.lang === 'ar').every((s) => !/find|pairs|match/i.test(s.text ?? ''))).toBe(true);
+    expect(word.querySelector('[lang="ar"]')).toBeNull();
+    expect(said.some((s) => s.lang === 'en' && s.text === word.textContent)).toBe(true);
+    expect(said.some((s) => s.lang === 'ar')).toBe(false);
   });
 
   async function playMissingRound(c: Element, pickWrong: boolean) {

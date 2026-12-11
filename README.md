@@ -27,7 +27,7 @@ Push the changes to `main`. When the iPad is online and the app is opened, it do
 On the "Who is playing" screen tap **Parents**. Answer the multiplication question (a wrong answer goes back to the children). Tabs:
 
 - **Progress** and **Settings** (play-time limit, learning areas, which learning comes first, voice speed, levels).
-- **Learning that comes first** (English first or Arabic first) does not change the app's language: menus, praise and instructions are always in English. Arabic first puts the Arabic games before the English ones in today's plan and in each area, and makes Listen and do and the memory word cards start in Arabic (the child can switch Listen and do back to English).
+- **Learning that comes first** (English first or Arabic first) does not change the app's language: menus, praise and instructions are always in English. Arabic first puts the Arabic games before the English ones in today's plan and in each area, and makes Listen and do start in Arabic (the child can switch it back to English). Every other game stays in English.
 - **Record my voice**: replace any spoken sound with your own recording.
 - **Backup**: export everything to a file (save it in Files or iCloud Drive), or import a backup. Importing replaces everything on the iPad.
 

@@ -142,7 +142,8 @@ describe('activity host', () => {
     expect(container.querySelector('[data-dummy]')).toBeNull();
   });
 
-  it("passes the child's first language as lang to the warm-up and the activity", async () => {
+  it("passes the child's first language as lang to an activity marked followsFirstLang, warm-up included", async () => {
+    registry.dummy.followsFirstLang = true;
     await putMany([
       { store: 'settings', value: defaultSettings('p') },
       { store: 'profiles', value: { ...mkProfile('p'), firstLang: 'ar' } },
@@ -154,6 +155,26 @@ describe('activity host', () => {
     fireEvent.click(container.querySelector('[data-finish]')!);
     await waitFor(() => expect(container.querySelector('[data-warmup]')).toBeNull());
     expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('ar');
+  });
+
+  it('an activity without followsFirstLang gets lang "en" even for an Arabic-first child, warm-up included', async () => {
+    await putMany([
+      { store: 'settings', value: defaultSettings('p') },
+      { store: 'profiles', value: { ...mkProfile('p'), firstLang: 'ar' } },
+      { store: 'reviews', value: { profileId: 'p', itemId: 'd:1', box: 0, due: '2000-01-01' } },
+    ]);
+    const { container } = render(<ActivityHost profileId="p" activityId="dummy" />);
+    await waitFor(() => expect(container.querySelector('[data-warmup] [data-dummy]')).not.toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('en');
+    fireEvent.click(container.querySelector('[data-finish]')!);
+    await waitFor(() => expect(container.querySelector('[data-warmup]')).toBeNull());
+    expect(container.querySelector('[data-dummy]')!.getAttribute('data-lang')).toBe('en');
+  });
+
+  it('only Listen and do follows the first language among the real activities', async () => {
+    await import('../../src/activities');
+    const flagged = Object.values(registry).filter((d) => d.followsFirstLang).map((d) => d.id);
+    expect(flagged).toEqual(['memory.listendo']);
   });
 
   it('lang is English for a child with English first (or no profile row)', async () => {

@@ -5,9 +5,9 @@ export interface ActivityProps {
   profileId: string;
   level: number;
   /**
-   * The child's first language (Profile.firstLang): the starting language of games played in either
-   * language (Listen and do's instructions, Memory pairs' word cards). Never the app's own language:
-   * menus, praise and instructions elsewhere stay English.
+   * 'en' unless the activity's def has `followsFirstLang`: then the child's first language
+   * (Profile.firstLang), its starting language. Never the app's own language: menus, praise and
+   * instructions elsewhere stay English.
    */
   lang: Lang;
   /** When set, the activity runs as a warm-up review of exactly these items. */
@@ -40,6 +40,12 @@ export interface ActivityDef {
    * English areas (e.g. tracing). Activities of the 'arabic' / 'english' areas need not set it.
    */
   teaches?: Lang;
+  /**
+   * The host passes the child's first language as `lang` (else always 'en'). Only Listen and do: its
+   * instructions start in that language and the child can switch. Not Memory pairs: Arabic word cards
+   * would turn a memory game into a vocabulary test for beginners.
+   */
+  followsFirstLang?: boolean;
   component: FunctionComponent<ActivityProps>;
 }
 

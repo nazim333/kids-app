@@ -116,8 +116,8 @@ export function ProfileEdit() {
           <option value="ar">Arabic first</option>
         </select>
         <span style={{ display: 'block', fontSize: '16px', color: '#555' }}>
-          Puts this language&apos;s games first in today&apos;s plan and in each area, and is the language Listen and do and the
-          memory word cards start in. The app itself still speaks English.
+          Puts this language&apos;s games first in today&apos;s plan and in each area, and is the language Listen and do
+          starts in. The app itself still speaks English.
         </span>
       </label>
       <div role="group" aria-label="Boy or girl" style={{ display: 'flex', gap: '24px', justifyContent: 'center', margin: '16px 0' }}>
