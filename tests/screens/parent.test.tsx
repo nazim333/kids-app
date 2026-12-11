@@ -273,23 +273,62 @@ describe('child settings', () => {
     expect(container.querySelector('[data-voice-warning="en"]')).toBeNull();
   });
 
-  it('saves areas, voice speed, music, first language and start level', async () => {
+  it('saves areas, voice speed, first language and start level', async () => {
     seedChild();
     const { container } = await openParent('settings');
     await waitFor(() => expect(container.querySelector('[data-area="math"]')).not.toBeNull());
     fireEvent.click(container.querySelector('[data-area="math"]')!);
     fireEvent.change(container.querySelector('[data-voice-rate]')!, { target: { value: '0.7' } });
-    fireEvent.click(container.querySelector('[data-music]')!);
     fireEvent.change(container.querySelector('[data-first-lang]')!, { target: { value: 'ar' } });
     fireEvent.input(container.querySelector('[data-start-level="memory.sequence"]')!, { target: { value: '3' } });
     fireEvent.click(container.querySelector('[data-save-settings]')!);
-    await waitFor(() => expect(mem.s('settings').get(mem.k('p')).music).toBe(false));
+    await waitFor(() => expect(mem.s('settings').get(mem.k('p')).voiceRate).toBe(0.7));
     const s = mem.s('settings').get(mem.k('p'));
     expect(s.areasEnabled.math).toBe(false);
     expect(s.areasEnabled.arabic).toBe(true);
     expect(s.voiceRate).toBe(0.7);
     expect(s.startLevels['memory.sequence']).toBe(3);
     expect(mem.s('profiles').get(mem.k('p')).firstLang).toBe('ar');
+  });
+
+  it('has no Music switch in stage 1, and saving keeps the stored music setting', async () => {
+    seed('profiles', mkProfile('p', 'Lina'));
+    seed('settings', { ...defaultSettings('p'), music: false });
+    const { container } = await openParent('settings');
+    await waitFor(() => expect(container.querySelector('[data-save-settings]')).not.toBeNull());
+    expect(container.querySelector('[data-music]')).toBeNull();
+    expect(container.textContent).not.toMatch(/music/i);
+    fireEvent.input(container.querySelector('[data-daily-limit]')!, { target: { value: '40' } });
+    fireEvent.click(container.querySelector('[data-save-settings]')!);
+    await waitFor(() => expect(mem.s('settings').get(mem.k('p')).dailyLimitMin).toBe(40));
+    expect(mem.s('settings').get(mem.k('p')).music).toBe(false);
+  });
+
+  it('levels are labelled with game names, not skill ids', async () => {
+    seedChild();
+    const { container } = await openParent('settings');
+    await waitFor(() => expect(container.querySelector('[data-start-level="multistep.listen"]')).not.toBeNull());
+    const label = (id: string) => container.querySelector(`[data-start-level="${id}"]`)!.closest('label')!.textContent!;
+    expect(label('multistep.listen')).toContain('Listen and do');
+    expect(label('memory.sequence')).toContain('Remember the order');
+    expect(label('arabic.letters')).toContain('Arabic letters');
+    expect(container.querySelector('[data-settings]')!.textContent).not.toContain('multistep.listen');
+  });
+
+  it('a second save compares levels with what the first save wrote', async () => {
+    seedChild();
+    seed('skills', { profileId: 'p', skillId: 'memory.sequence', level: 2, upStreak: 1, downStreak: 0 });
+    const { container } = await openParent('settings');
+    await waitFor(() => expect(container.querySelector('[data-start-level="memory.sequence"]')).not.toBeNull());
+    const level = container.querySelector('[data-start-level="memory.sequence"]')!;
+    const skill = () => mem.s('skills').get(mem.k(['p', 'memory.sequence']));
+    fireEvent.input(level, { target: { value: '3' } });
+    fireEvent.click(container.querySelector('[data-save-settings]')!);
+    await waitFor(() => expect(skill().level).toBe(3));
+    await waitFor(() => expect((container.querySelector('[data-save-settings]') as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.input(level, { target: { value: '2' } });
+    fireEvent.click(container.querySelector('[data-save-settings]')!);
+    await waitFor(() => expect(skill().level).toBe(2));
   });
 
   it('delete profile asks twice before deleting everything of that child', async () => {

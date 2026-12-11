@@ -18,6 +18,16 @@ const RATES = [
 ];
 const VOICE_NAMES: Record<Lang, string> = { ar: 'Arabic', en: 'British English' };
 
+/** Parent-friendly names of the skills the games use (the game's title where it has one). */
+const SKILL_NAMES: Record<string, string> = {
+  'arabic.letters': 'Arabic letters', 'arabic.forms': 'Arabic letter shapes', 'arabic.harakat': 'Arabic letter sounds',
+  'write.arabic': 'Trace Arabic letters', 'write.latin': 'Trace English letters', 'write.digits': 'Trace numbers',
+  'memory.sequence': 'Remember the order', 'memory.pairs': 'Memory pairs', 'memory.missing': "What's missing?",
+  'focus.stopgo': 'Stop and go', 'multistep.listen': 'Listen and do',
+};
+const skillName = (skillId: string) =>
+  SKILL_NAMES[skillId] ?? Object.values(registry).find((d) => d.skillId === skillId)?.titleClip.text ?? skillId;
+
 const maxLevel = (skillId: string) =>
   Object.values(registry).find((d) => d.skillId === skillId)?.maxLevel ?? DEFAULT_MAX_LEVEL;
 
@@ -98,16 +108,21 @@ export function ChildSettings({ profileId, onDeleted }: { profileId: string; onD
     }
     const startLevels: Settings['startLevels'] = { ...draft.startLevels };
     const writes: { store: StoreName; value: unknown }[] = [];
+    const skills = [...data.skills];
     for (const id of data.skillIds) {
       const lv = Number(levels[id]);
       if (!Number.isInteger(lv) || lv < 1 || lv > maxLevel(id)) {
-        setMsg({ text: `The level for ${id} must be from 1 to ${maxLevel(id)}.`, error: true });
+        setMsg({ text: `The level for ${skillName(id)} must be from 1 to ${maxLevel(id)}.`, error: true });
         return;
       }
       const saved = data.skills.find((x) => x.skillId === id);
       if (saved) {
         // Already playing: move the current level (and start fresh streaks).
-        if (saved.level !== lv) writes.push({ store: 'skills', value: { ...saved, level: lv, upStreak: 0, downStreak: 0 } });
+        if (saved.level !== lv) {
+          const moved: SkillState = { ...saved, level: lv, upStreak: 0, downStreak: 0 };
+          writes.push({ store: 'skills', value: moved });
+          skills[skills.indexOf(saved)] = moved;
+        }
       } else if (lv !== 1 || startLevels[id] !== undefined) {
         startLevels[id] = lv;
       }
@@ -118,7 +133,8 @@ export function ChildSettings({ profileId, onDeleted }: { profileId: string; onD
     setBusy(true);
     try {
       await putMany(writes);
-      setData({ ...data, settings, profile: { ...data.profile, firstLang } });
+      // Keep what was just saved (skills too), so the next save compares with it, not with the old rows.
+      setData({ ...data, settings, skills, profile: { ...data.profile, firstLang } });
       setMsg({ text: 'Saved.' });
     } catch (err) {
       console.error('Could not save settings', err);
@@ -215,18 +231,14 @@ export function ChildSettings({ profileId, onDeleted }: { profileId: string; onD
             {RATES.map((r) => <option key={r.value} value={String(r.value)}>{r.name}</option>)}
           </select>
         </label>
-        <label style={{ display: 'block', margin: '6px 0' }}>
-          <input data-music type="checkbox" checked={draft.music} style={{ width: '24px', height: '24px' }}
-            onChange={(e) => setDraft({ ...draft, music: (e.target as HTMLInputElement).checked })} />
-          {' '}Music
-        </label>
+        {/* Stage 1 has no music, so its on/off switch is hidden; `music` stays in the settings data for later. */}
       </Section>
 
       <Section title="Levels">
         <p style={{ marginTop: 0 }}>The level a game starts at (or is at now, once played). Games still move it up and down on their own.</p>
         {data.skillIds.map((id) => (
           <label key={id} style={{ display: 'block', margin: '6px 0' }}>
-            {id}{' '}
+            {skillName(id)}{' '}
             <input data-start-level={id} type="number" min={1} max={maxLevel(id)} value={levels[id]}
               onInput={(e) => setLevels({ ...levels, [id]: (e.target as HTMLInputElement).value })}
               style={{ fontSize: '20px', width: '80px' }} />
